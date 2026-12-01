@@ -242,6 +242,23 @@ Harga Beli: HB = Harga Jual ÷ (1 + %Untung) atau HB = Harga Jual ÷ (1 - %Rugi)
           tacticalShortcut: 'Cek digit terakhir: 7 × 8 = 56 (digit terakhir 6). Opsi yang berakhiran 6 hanya B! Langsung pilih B dalam 3 detik.',
           timeSaved: 'Hemat 1 menit 50 detik'
         }
+      },
+      {
+        name: '19. Tipe Soal Kecukupan Data (TIU HOTS 2026)',
+        description: 'Format soal terbaru TIU 2026: menguji apakah Pernyataan (1) dan/atau (2) cukup untuk menjawab pertanyaan tanpa selalu harus menghitung hasil akhir.',
+        formulaOrRule: `Uji Terpisah! Jangan langsung digabung:
+A: (1) SAJA cukup, (2) SAJA tidak cukup.
+B: (2) SAJA cukup, (1) SAJA tidak cukup.
+C: DUA pernyataan BERSAMA-SAMA cukup, SATU saja tidak.
+D: (1) SAJA cukup DAN (2) SAJA cukup.
+E: (1) dan (2) TIDAK CUKUP.`,
+        mentalModel: 'Saat menguji Pernyataan (2), LUPAKAN dulu informasi dari Pernyataan (1)! Cek jumlah variabel vs jumlah persamaan independen.',
+        example: {
+          question: 'Berapakah usia ayah saat ini? (1) 4 tahun lalu usia ayah 7x anak, 8 tahun lagi 3x anak. (2) Usia ayah 36 tahun lebih tua dari anak.',
+          normalMethod: 'Menyelesaikan sistem persamaan linear lengkap lalu bingung memilih opsi.',
+          tacticalShortcut: '(1) punya 2 persamaan untuk 2 variabel -> CUKUP. (2) hanya 1 persamaan (A - K = 36) untuk 2 variabel -> TIDAK CUKUP. Jawab A dalam 12 detik!',
+          timeSaved: 'Hemat 1 menit 15 detik'
+        }
       }
     ]
   },
@@ -326,6 +343,21 @@ Pasal 33: Perekonomian disusun atas asas kekeluargaan (ayat 1); Cabang produksi 
           tacticalShortcut: 'Tindakan menolak gratifikasi mencerminkan nilai Integritas JUJUR dan BERANI.',
           timeSaved: 'Analisis 10 detik'
         }
+      },
+      {
+        name: '5. Peta Pasal Kunci UUD 1945 & Bela Negara (Pasca-Amandemen)',
+        description: 'Rujukan cepat pasal-pasal UUD 1945 yang paling sering muncul di soal TWK HOTS 2024–2026.',
+        formulaOrRule: `• Pasal 1(3): Negara Hukum | Pasal 27(1): Kedudukan sama di hukum & pemerintahan
+• Pasal 27(3): Hak & kewajiban Bela Negara | Pasal 30(1-2): Pertahanan & keamanan (Sishankamrata)
+• Pasal 28A–28J: HAM | Pasal 29: Agama | Pasal 31: Pendidikan | Pasal 33–34: Ekonomi & Fakir Miskin
+• Pasal 35–36C: Bendera (Merah Putih), Bahasa (Indonesia), Lambang (Garuda), Lagu (Indonesia Raya)`,
+        mentalModel: 'Bedakan: Pasal 27(3) = Bela Negara oleh setiap warga; Pasal 30 = Sistem Pertahanan & Keamanan (TNI alat pertahanan, Polri alat keamanan).',
+        example: {
+          question: 'Warga sipil ikut menjaga ketahanan siber dan menolak disinformasi yang mengancam kedaulatan digital. Landasan konstitusinya adalah...',
+          normalMethod: 'Bingung memilih antara Pasal 27(3) dan Pasal 30(1).',
+          tacticalShortcut: 'Peran serta warga dalam upaya bela negara non-militer berlandaskan Pasal 27 ayat (3) UUD 1945!',
+          timeSaved: 'Analisis 8 detik'
+        }
       }
     ]
   },
@@ -370,6 +402,22 @@ Pasal 33: Perekonomian disusun atas asas kekeluargaan (ayat 1); Cabang produksi 
           normalMethod: 'Mengusulkan kembali ke absensi manual fingerprint.',
           tacticalShortcut: 'Mempelajari sistem tersebut dan membuatkan panduan ringkas satu lembar serta membantu melatih pegawai senior. (Skor 5)',
           timeSaved: 'Skor 5 terjamin'
+        }
+      },
+      {
+        name: '4. Kartu Sakti TKP: Kata Kunci Level 5 Semua Aspek',
+        description: 'Panduan cepat membedakan jawaban Skor 5 vs Skor 4 dari Kartu Sakti TKP berdasarkan indikator kompetensi ASN.',
+        formulaOrRule: `• Pelayanan Publik: Cari alternatif terbaik memuaskan kebutuhan pelanggan + proaktif & ramah.
+• Jejaring Kerja: Bangun situasi kondusif, bantu rekan kesulitan, beri umpan balik konstruktif.
+• Profesionalisme: Telaah kegagalan untuk perbaikan, pantau kualitas sesuai SOP, hadapi tekanan positif.
+• Sosial Budaya: Hormati keberagaman tanpa diskriminasi & adaptif terhadap norma setempat.
+• Anti-Radikalisme: Tabayyun/klarifikasi, lapor saluran resmi, tolak ujaran kebencian & ideologi anti-Pancasila.`,
+        mentalModel: 'Jika dua opsi sama-sama baik, pilih opsi yang: (1) berdampak paling luas/jangka panjang, (2) melibatkan kolaborasi/solusi konkret, dan (3) tetap patuh SOP.',
+        example: {
+          question: 'Rekan tim kesulitan menyelesaikan laporan digital karena belum paham fitur baru saat tenggat semakin dekat.',
+          normalMethod: 'Mengerjakan bagian sendiri saja atau mengambil alih semua pekerjaannya.',
+          tacticalShortcut: 'Mengajari cara cepat menggunakan fitur tersebut sambil memantau kualitas agar selesai tepat waktu sesuai prosedur. (Skor 5)',
+          timeSaved: 'Skor 5 konsisten'
         }
       }
     ]
