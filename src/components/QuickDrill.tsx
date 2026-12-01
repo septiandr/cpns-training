@@ -166,6 +166,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
     setSecondsSpent(0);
     setTimerActive(true);
     setCurrentIndex(prev => (prev + 1) % Math.max(1, shuffledQuestions.length));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [shuffledQuestions.length]);
 
   // Keyboard Shortcuts (A, B, C, D, E for answer, Enter / Right Arrow for next)
@@ -300,7 +301,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
           </div>
 
           {/* Mode Selector: Belum Dijawab (Anti-Berulang) vs Semua vs Salah */}
-          <div className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/60 text-xs font-semibold overflow-x-auto scrollbar-none shrink-0">
+          <div className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/60 text-xs font-semibold overflow-x-auto scrollbar-none max-w-full shrink-0">
             <button
               onClick={() => setStatusFilter('UNANSWERED')}
               className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap ${

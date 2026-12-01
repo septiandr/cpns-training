@@ -169,7 +169,7 @@ export const App: React.FC = () => {
       </header>
 
       {/* Main Content Area with full responsive width & bottom safe padding for mobile dock */}
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-8 pb-24 lg:pb-12 animate-fade-in">
+      <main className="flex-1 min-w-0 max-w-[1600px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 pb-24 lg:pb-12 animate-fade-in">
         {activeTab === 'DRILL' && (
           <QuickDrill 
             questions={questions} 

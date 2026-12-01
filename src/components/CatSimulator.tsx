@@ -252,6 +252,13 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
   const doubtfulCount = Object.values(doubtful).filter(Boolean).length;
   const progressPercent = examQuestions.length > 0 ? Math.round((answeredCount / examQuestions.length) * 100) : 0;
 
+  // Scroll back to top whenever question changes during active exam
+  useEffect(() => {
+    if (examStarted && !examCompleted) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [currentIndex, examStarted, examCompleted]);
+
   // Pre-flight briefing screen
   if (!examStarted) {
     return (
@@ -642,7 +649,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
   return (
     <div className="w-full space-y-6 pb-20 animate-fade-in">
       {/* Real CAT Sticky Header Bar */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 md:p-5 sticky top-4 z-40 shadow-md flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 md:p-5 sticky top-2 sm:top-4 z-40 shadow-md flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
         <div className="flex items-center gap-3">
           <div className="px-3 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 font-mono text-xs font-bold uppercase">
             {activeQuestion?.category} ({activeQuestion?.subCategory})
@@ -695,7 +702,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Main Question Interface (Left 3 cols) */}
-        <div className="lg:col-span-3 bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm">
+        <div className="lg:col-span-3 min-w-0 bg-white border border-slate-200/90 rounded-3xl p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 shadow-sm">
           {/* Question Text */}
           <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] whitespace-pre-line min-h-[80px]">
             {activeQuestion?.question}
@@ -748,31 +755,32 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
           </div>
 
           {/* Navigation Controls */}
-          <div className="flex items-center justify-between gap-3 pt-6 border-t border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pt-5 sm:pt-6 border-t border-slate-200">
             <button
               disabled={currentIndex === 0}
               onClick={() => setCurrentIndex(prev => prev - 1)}
-              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 cursor-pointer active:scale-[0.96] transition-transform"
+              className="px-3.5 sm:px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 cursor-pointer active:scale-[0.96] transition-transform"
             >
               <ChevronLeft className="w-4 h-4" /> Sebelumnya
             </button>
 
             <button
               onClick={handleToggleDoubt}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 border active:scale-[0.96] transition-all cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 sm:gap-2 border active:scale-[0.96] transition-all cursor-pointer ${
                 isCurrentDoubt
                   ? 'bg-amber-100 text-amber-900 border-amber-300 font-extrabold'
                   : 'bg-slate-100 text-slate-600 border-slate-200 hover:text-slate-900'
               }`}
             >
               <Flag className={`w-3.5 h-3.5 ${isCurrentDoubt ? 'fill-current text-amber-600' : ''}`} />
-              {isCurrentDoubt ? 'Ditandai Ragu' : 'Tandai Ragu-Ragu [R]'}
+              <span>{isCurrentDoubt ? 'Ditandai Ragu' : 'Ragu-Ragu'}</span>
+              <span className="hidden sm:inline">[R]</span>
             </button>
 
             <button
               disabled={currentIndex === examQuestions.length - 1}
               onClick={() => setCurrentIndex(prev => prev + 1)}
-              className="ps-5 pe-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 shadow-xs active:scale-[0.96] transition-transform cursor-pointer"
+              className="ps-4 sm:ps-5 pe-3.5 sm:pe-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 shadow-xs active:scale-[0.96] transition-transform cursor-pointer"
             >
               Selanjutnya <ChevronRight className="w-4 h-4" />
             </button>
