@@ -1,7 +1,7 @@
 import { Question, QuizResult } from '../types/quiz';
 import { generateMegaBank } from '../data/megaBank';
 
-const STORAGE_KEY_QUESTIONS = 'cpns_drill_questions_v8_kepmen2026_674';
+const STORAGE_KEY_QUESTIONS = 'cpns_drill_questions_v10_kepmen2026_5000';
 const STORAGE_KEY_RESULTS = 'cpns_drill_results_v4';
 const STORAGE_KEY_BOOKMARKS = 'cpns_drill_bookmarks_v4';
 const STORAGE_KEY_DRILL_HISTORY = 'cpns_drill_history_v1';

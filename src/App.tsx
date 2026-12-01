@@ -76,7 +76,7 @@ export const App: React.FC = () => {
 
   const secondaryNavItems = [
     { id: 'TAKTIK' as Tab, label: 'Arsenal Taktis', desc: 'Rumus Kilat, Kausa Pancasila & Logika Silogisme', icon: BookOpen },
-    { id: 'BANK_SOAL' as Tab, label: 'Bank Soal 1500+', desc: 'Audit, Search & Manajemen Vault Soal', icon: Layers, badge: `${questions.length || 1500}` },
+    { id: 'BANK_SOAL' as Tab, label: 'Bank Soal 5000+', desc: 'Audit, Search & Manajemen Vault Soal', icon: Layers, badge: `${questions.length || 5000}` },
     { id: 'RADAR' as Tab, label: 'Radar Evaluasi', desc: 'Analisis Passing Grade & Prediksi Ranking 3x', icon: BarChart3 },
   ];
 

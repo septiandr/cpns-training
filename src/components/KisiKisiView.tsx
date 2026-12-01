@@ -447,6 +447,76 @@ export const COMPREHENSIVE_KISI_KISI: KisiKisiTopic[] = [
     ],
     speedHack: '95/2018 = SPBE; 39/2019 = Satu Data; UU 27/2022 = Data Pribadi; 5/2020 = Manajemen Risiko.',
     matchingSubCategories: ['Tata Kelola SPBE & Regulasi TIK Nasional']
+  },
+  {
+    id: 'tiu-verbal-disjungtif',
+    category: 'TIU',
+    title: 'Verbal: Silogisme Disjungtif & Implikasi Negatif (HOTS)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Pengembangan Logika Deduktif',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & Riset HOTS CAT BKN Terbaru',
+    competencyDesc: 'Menguji penarikan kesimpulan dari premis pengandaian disjungtif ("A atau B") ketika salah satu syarat terbukti tidak terpenuhi.',
+    theoryPoints: [
+      'Bentuk Umum: Jika P maka (A atau B). Fakta menunjukkan subjek adalah P dan bukan B (~B).',
+      'Kesimpulan Mutlak: Agar aturan tetap sah, subjek pasti wajib memenuhi A.'
+    ],
+    speedHack: 'P -> (A atau B), ternyata Bukan B -> Kesimpulan pasti: Wajib A!',
+    matchingSubCategories: ['Silogisme']
+  },
+  {
+    id: 'tiu-numerik-pencacahan-peluang',
+    category: 'TIU',
+    title: 'Numerik: Kaidah Pencacahan (Permutasi, Kombinasi & Peluang)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Soal Cerita Kuantitatif Lanjutan',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/TIU SUB PELUANG.pdf',
+    competencyDesc: 'Membedakan penyusunan jabatan berurutan (Permutasi), pembentukan tim tanpa urutan (Kombinasi), dan peluang pengambilan objek acak.',
+    theoryPoints: [
+      'Permutasi P(n, r) = n! / (n - r)! untuk jabatan berbeda (Ketua, Sekretaris, Bendahara).',
+      'Kombinasi C(n, r) = n! / [r!(n - r)!] untuk memilih anggota kelompok/sub-tim atau bola acak.'
+    ],
+    speedHack: 'Jabatan berbeda = Permutasi (kali berurutan); Tim tanpa jabatan = Kombinasi; Kata hubung DAN = KALI.',
+    matchingSubCategories: ['Soal Cerita']
+  },
+  {
+    id: 'tiu-numerik-rasio-tiga',
+    category: 'TIU',
+    title: 'Numerik: Perbandingan Rasio 3 Variabel Bertingkat (A:B & B:C)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Perbandingan Kuantitatif & Soal Cerita',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & Riset Soal Cerita HOTS',
+    competencyDesc: 'Menyatukan dua perbandingan terpisah melalui variabel penghubung yang sama untuk mencari selisih atau jumlah keseluruhan.',
+    theoryPoints: [
+      'Samakan angka rasio variabel penghubung (B) menggunakan KPK sebelum menjumlah atau mengurangkan bagian.',
+      'Gunakan nilai selisih nyata dibagi selisih rasio untuk menemukan nilai 1 bagian.'
+    ],
+    speedHack: 'Kunci variabel tengah (samakan B), gabung A:B:C, lalu kalikan 1 bagian dengan total rasio.',
+    matchingSubCategories: ['Soal Cerita', 'Perbandingan Kuantitatif']
+  },
+  {
+    id: 'twk-bela-negara-digital',
+    category: 'TWK',
+    title: 'Bela Negara Digital: Perlindungan Data Warga & Anti-Hoaks',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Bela Negara Kontekstual Ruang Siber',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & Riset TWK Penalaran Terbaru',
+    competencyDesc: 'Mengukur kesiapan bela negara non-militer dalam mengamankan kebocoran data publik (NIK/bansos) serta melawan cyber warfare hoaks adu domba.',
+    theoryPoints: [
+      'Kebocoran Data Publik: Jangan menyebarkan tangkapan layar tautan terbuka; segera lapor instansi berwenang untuk menutup akses.',
+      'Perang Informasi: Lawan disinformasi SARA dengan literasi digital (saring sebelum sharing) dan konten persatuan.'
+    ],
+    speedHack: 'Celah data -> Lapor & tutup akses (jangan diviralkan!); Hoaks -> Literasi digital & klarifikasi fakta.',
+    matchingSubCategories: ['Bela Negara']
+  },
+  {
+    id: 'twk-nasionalisme-global',
+    category: 'TWK',
+    title: 'Nasionalisme Era Globalisasi: Adaptasi Budaya & Identitas',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Aktualisasi Nasionalisme Modern',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & Riset TWK HOTS Terbaru',
+    competencyDesc: 'Menilai kemampuan menjaga jati diri bangsa dan seni/bahasa daerah secara kreatif di tengah arus budaya pop global tanpa bersikap anti-asing ekstrem.',
+    theoryPoints: [
+      'Inovasi Kebudayaan: Kolaborasi seniman tradisi dan kreator digital muda agar budaya lokal diminati lintas generasi.',
+      'Kedaulatan Bahasa: Mengutamakan Bahasa Indonesia baku pada papan layanan publik dan tata naskah resmi.'
+    ],
+    speedHack: 'Tolak opsi ekstrem ("blokir total internet/bahasa asing") dan opsi pasif; pilih inovasi pelestarian adaptif.',
+    matchingSubCategories: ['Nasionalisme']
   }
 ];
 
