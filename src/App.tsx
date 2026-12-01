@@ -12,7 +12,9 @@ import {
   Compass,
   Menu,
   X,
-  ChevronRight
+  ChevronRight,
+  Moon,
+  Sun
 } from 'lucide-react';
 import { getStoredQuestions, getStoredResults } from './utils/storage';
 import { Question, QuizResult } from './types/quiz';
@@ -29,6 +31,13 @@ type Tab = 'DRILL' | 'SIMULASI' | 'KISI_KISI' | 'DOC_2026' | 'TAKTIK' | 'BANK_SO
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<Tab>('DRILL');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [comfortDark, setComfortDark] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('cpns_comfort_dark') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [questions, setQuestions] = useState<Question[]>([]);
   const [results, setResults] = useState<QuizResult[]>([]);
 
@@ -37,6 +46,18 @@ export const App: React.FC = () => {
     setResults(getStoredResults());
   }, []);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (comfortDark) {
+      root.classList.add('dark-comfort');
+    } else {
+      root.classList.remove('dark-comfort');
+    }
+    try {
+      localStorage.setItem('cpns_comfort_dark', String(comfortDark));
+    } catch {}
+  }, [comfortDark]);
+
   const handleQuestionsUpdated = (updated: Question[]) => {
     setQuestions(updated);
   };
@@ -44,13 +65,13 @@ export const App: React.FC = () => {
   const highestScore = results.length > 0 ? Math.max(...results.map(r => r.totalScore)) : 0;
 
   const navItems = [
-    { id: 'DRILL' as Tab, label: 'Drill Kilat', icon: Zap, badge: `${questions.length || 1500}+` },
-    { id: 'KISI_KISI' as Tab, label: 'Kisi-Kisi BKN', icon: Compass, badge: 'Resmi' },
+    { id: 'DRILL' as Tab, label: 'Drill Kilat', icon: Zap },
+    { id: 'KISI_KISI' as Tab, label: 'Kisi-Kisi', icon: Compass },
     { id: 'SIMULASI' as Tab, label: 'Simulasi CAT', icon: Target },
-    { id: 'DOC_2026' as Tab, label: 'Modul Dokumen', icon: FileText, badge: 'FR' },
+    { id: 'DOC_2026' as Tab, label: 'Modul Dokumen', icon: FileText },
     { id: 'TAKTIK' as Tab, label: 'Arsenal Taktis', icon: BookOpen },
-    { id: 'BANK_SOAL' as Tab, label: 'Bank Soal', icon: Layers, badge: `${questions.length || 1500}` },
-    { id: 'RADAR' as Tab, label: 'Radar Evaluasi', icon: BarChart3 },
+    { id: 'BANK_SOAL' as Tab, label: 'Bank Soal', icon: Layers },
+    { id: 'RADAR' as Tab, label: 'Radar', icon: BarChart3 },
   ];
 
   const secondaryNavItems = [
@@ -66,20 +87,20 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans selection:bg-slate-900 selection:text-white">
+    <div className="min-h-screen bg-[#F4F4F2] text-slate-800 flex flex-col font-sans selection:bg-slate-900 selection:text-white">
       {/* Top Editorial Navigation Bar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-15 flex items-center justify-between gap-4">
+        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-4">
           
           {/* Brand & Monogram */}
           <div 
-            className="flex items-center gap-2.5 cursor-pointer select-none group"
+            className="flex items-center gap-2.5 cursor-pointer select-none group shrink-0"
             onClick={() => handleSelectTab('DRILL')}
           >
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold shadow-xs group-hover:bg-slate-800 transition-colors">
+            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold shadow-xs group-hover:bg-slate-800 transition-colors shrink-0">
               <Terminal className="w-4 h-4 stroke-[2.2]" />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 whitespace-nowrap">
               <span className="font-bold text-sm tracking-tight text-slate-900">
                 CPNS Tactical
               </span>
@@ -90,7 +111,7 @@ export const App: React.FC = () => {
           </div>
 
           {/* Concentric Segmented Tab Navigation (Desktop >= lg) */}
-          <nav className="hidden lg:flex items-center gap-0.5 bg-slate-100/80 border border-slate-200/70 p-1 rounded-xl">
+          <nav className="hidden lg:flex items-center gap-1 bg-slate-100/80 border border-slate-200/70 p-1 rounded-xl overflow-x-auto scrollbar-none">
             {navItems.map(item => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -98,57 +119,57 @@ export const App: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => handleSelectTab(item.id)}
-                  className={`ps-3 pe-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 cursor-pointer select-none transition-all duration-150 ease-out active:scale-[0.96] ${
+                  className={`px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer select-none transition-colors duration-150 ease-out active:scale-[0.96] ${
                     isActive
                       ? 'bg-white text-slate-900 font-semibold shadow-tab-active border border-slate-200/50'
                       : 'text-slate-500 hover:text-slate-900 hover:bg-white/50 font-medium'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 stroke-[2] ${isActive ? 'text-slate-900' : 'text-slate-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 stroke-[2] shrink-0 ${isActive ? 'text-slate-900' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
-                  {item.badge && (
-                    <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-semibold ${
-                      isActive 
-                        ? 'bg-blue-50 text-blue-700 border border-blue-200/60' 
-                        : 'bg-slate-200/70 text-slate-600'
-                    }`}>
-                      {item.badge}
-                    </span>
-                  )}
                 </button>
               );
             })}
           </nav>
 
           {/* Right Action Elements */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Eye-Comfort Mode Toggle (Warm Light / Low-Glare Night) */}
+            <button
+              onClick={() => setComfortDark(d => !d)}
+              className="p-2 rounded-lg border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 active:scale-[0.95] transition-colors cursor-pointer shrink-0"
+              title={comfortDark ? 'Beralih ke Mode Kertas Hangat (Terang)' : 'Beralih ke Mode Malam Nyaman (Anti Silau)'}
+              aria-label="Toggle Eye-Comfort Mode"
+            >
+              {comfortDark ? <Sun className="w-4 h-4 text-amber-400 stroke-[2]" /> : <Moon className="w-4 h-4 stroke-[2]" />}
+            </button>
+
             {/* Live Target Pill */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg border border-slate-200/80 bg-slate-50 text-xs font-mono text-slate-600">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-slate-500 hidden xs:inline">Target</span>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 rounded-lg border border-slate-200/80 bg-slate-50 text-xs font-mono text-slate-600 whitespace-nowrap shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <span className="text-slate-500 hidden sm:inline">Target</span>
               <span className="font-bold text-slate-900">≥ 440</span>
               {highestScore > 0 && (
-                <span className="text-slate-400 pl-1 border-l border-slate-200 hidden sm:inline">
+                <span className="text-slate-400 pl-1.5 border-l border-slate-200 hidden xl:inline">
                   Best: <b className="text-slate-900 font-bold">{highestScore}</b>
                 </span>
               )}
             </div>
 
-            {/* Quick CAT Test Action Button */}
+            {/* Quick CAT Test Action Button (Mobile / Tablet only since desktop nav already has Simulasi CAT) */}
             <button
               onClick={() => handleSelectTab('SIMULASI')}
-              className="px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs active:scale-[0.96] transition-all cursor-pointer"
+              className="lg:hidden px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs active:scale-[0.96] transition-transform cursor-pointer whitespace-nowrap shrink-0"
             >
               <Target className="w-3.5 h-3.5 stroke-[2]" />
-              <span className="hidden xs:inline">Simulasi CAT</span>
-              <span className="xs:hidden">CAT</span>
+              <span>CAT</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Main Content Area with bottom safe padding for mobile dock */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-3.5 sm:p-6 lg:p-8 pb-24 lg:pb-12 animate-fade-in">
+      {/* Main Content Area with full responsive width & bottom safe padding for mobile dock */}
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-8 pb-24 lg:pb-12 animate-fade-in">
         {activeTab === 'DRILL' && (
           <QuickDrill 
             questions={questions} 
@@ -335,10 +356,10 @@ export const App: React.FC = () => {
       <footer className="hidden lg:block border-t border-slate-200/80 bg-white py-6 px-4 text-center text-xs text-slate-500 font-mono space-y-1">
         <div className="flex items-center justify-center gap-2 font-semibold text-slate-700">
           <ShieldCheck className="w-4 h-4 text-slate-700" />
-          <span>CPNS 2026 TACTICAL DRILL PLATFORM • SKD & TEKNIK INFORMATIKA</span>
+          <span>CPNS 2026 TACTICAL DRILL • KEPMENPAN-RB NO. 674/2026 & PERMENPAN-RB NO. 18/2026</span>
         </div>
         <div className="text-[11px] text-slate-400">
-          Ambang Batas Resmi: TWK 65, TIU 80, TKP 166 • Target Kuota Ranking 3x Formasi: ≥ 440 Poin.
+          Ambang Batas Umum: TWK 65, TIU 80, TKP 166 • Cum Laude/Diaspora: 311 (TIU ≥85) • Bobot Integrasi SKD 40% : SKB 60%.
         </div>
       </footer>
     </div>

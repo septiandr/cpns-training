@@ -9,7 +9,9 @@ export interface Question {
   difficulty: 'Easy' | 'Medium' | 'HOTS / Hard';
   question: string;
   codeSnippet?: string;
+  figuralSvg?: string;
   options: Record<OptionKey, string>;
+  optionSvgs?: Record<OptionKey, string>;
   // For TWK, TIU, SKB (5 pts for correct, 0 for wrong)
   correctOption?: OptionKey;
   // For TKP (Scores 1 to 5)

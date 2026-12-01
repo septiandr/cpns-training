@@ -38,7 +38,7 @@ export const OfficialDocModule: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 pb-20 animate-fade-in">
+    <div className="w-full space-y-8 pb-20 animate-fade-in">
       {/* Top Banner */}
       <div className="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
         <div className="space-y-2">

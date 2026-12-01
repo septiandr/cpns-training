@@ -274,7 +274,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
   const coachFeedback = getCoachComment();
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5 pb-20 animate-fade-in">
+    <div className="w-full space-y-5 pb-20 animate-fade-in">
       {/* Top Controller Bar - Refined Concentric Dock */}
       <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 space-y-3 shadow-xs">
         {/* Row 1: Category Filter & Anti-Repeat Status Filter */}
@@ -434,9 +434,17 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
         </div>
 
         {/* Question Text */}
-        <div className="text-base md:text-lg text-slate-900 font-medium leading-relaxed whitespace-pre-line tracking-normal">
+        <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] whitespace-pre-line tracking-normal">
           {currentQ.question}
         </div>
+
+        {/* Figural Visual SVG Diagram (for Serial / Analogi / Penalaran Matriks) */}
+        {currentQ.figuralSvg && (
+          <div
+            className="figural-canvas p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center justify-center"
+            dangerouslySetInnerHTML={{ __html: currentQ.figuralSvg }}
+          />
+        )}
 
         {/* Code Snippet Box (for TI / Prakom questions) */}
         {currentQ.codeSnippet && (
@@ -493,8 +501,14 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
                   {opt}
                 </span>
 
-                <span className="text-sm md:text-base leading-snug flex-1 pt-0.5">
-                  {currentQ.options[opt]}
+                <span className="text-sm md:text-[15px] leading-[1.6] flex-1 pt-0.5 flex items-center gap-3">
+                  {currentQ.optionSvgs?.[opt] && (
+                    <span
+                      className="figural-canvas w-12 h-12 rounded-xl border border-slate-200 bg-white p-1 shrink-0 inline-flex items-center justify-center"
+                      dangerouslySetInnerHTML={{ __html: currentQ.optionSvgs[opt] }}
+                    />
+                  )}
+                  <span>{currentQ.options[opt]}</span>
                 </span>
 
                 {isAnswered && (

@@ -75,7 +75,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, onStartEx
   const maxChartScore = Math.max(500, highestScore + 20);
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 pb-20 animate-fade-in">
+    <div className="w-full space-y-8 pb-20 animate-fade-in">
       {/* Top Banner Status (Clean Light Style) */}
       <div className={`p-6 md:p-8 rounded-3xl border ${zoneColor} space-y-4 shadow-sm`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

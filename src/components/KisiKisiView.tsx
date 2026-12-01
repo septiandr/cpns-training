@@ -43,806 +43,410 @@ export interface KisiKisiTopic {
 
 export const COMPREHENSIVE_KISI_KISI: KisiKisiTopic[] = [
   // ==========================================
-  // TWK: TES WAWASAN KEBANGSAAN (12 KISI-KISI DARI VAULT DOC)
+  // TWK — KEPMENPAN-RB NO. 674 TAHUN 2026 (5 MATERI RESMI)
   // ==========================================
   {
-    id: 'twk-kausa-notonagoro',
+    id: 'twk-nasionalisme',
     category: 'TWK',
-    title: 'Pancasila: 4 Kausa Asal Mula Prof. Notonagoro',
-    officialScope: 'PermenPAN-RB No. 321 — Asal Mula Filsafat Dasar Negara',
-    sourceDoc: '/doc/MATERI TWK/Materi - Modul Pancasila.pdf',
-    competencyDesc: 'Mengukur pemahaman ontologis mengenai asal mula Pancasila menurut teori 4 Kausa Aristoteles yang diadaptasi Prof. Mr. Notonagoro: Causa Materialis, Formalis, Efisien, dan Finalis.',
+    title: 'Nasionalisme: Identitas Nasional, Keberagaman & Persatuan',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Aktualisasi Cinta Tanah Air & Persatuan Bangsa',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TWK/TWK Nasionalisme.pdf',
+    competencyDesc: 'Mengukur kemampuan memahami, menghayati, dan mengaktualisasikan nilai nasionalisme melalui sikap cinta tanah air, kesadaran berbangsa dan bernegara, penghargaan keberagaman, serta mempertahankan identitas nasional.',
     theoryPoints: [
-      'Causa Materialis (Bahan): Digali dari adat istiadat, kebudayaan luhur, dan nilai religius rakyat Indonesia sehari-hari.',
-      'Causa Formalis (Bentuk): Dirumuskan susunan dan tata bentuknya oleh BPUPKI dan Panitia Sembilan.',
-      'Causa Efisien (Karya/Kekuasaan): Disahkan secara sah sebagai dasar negara oleh PPKI pada 18 Agustus 1945.',
-      'Causa Finalis (Tujuan): Bertujuan menjadi pedoman bernegara dan dasar filsafat bangsa merdeka.'
+      'Cinta Tanah Air: Memprioritaskan produk dalam negeri (TKDN), melestarikan budaya lokal, dan menjaga nama baik bangsa.',
+      'Kesadaran Berbangsa & Bernegara: Menempatkan kepentingan persatuan nasional di atas kepentingan daerah, suku, atau golongan.',
+      'Identitas Nasional: Bahasa Indonesia, Bendera Merah Putih, Lagu Indonesia Raya, dan Garuda Pancasila sebagai simbol pemersatu.'
     ],
-    speedHack: 'Materialis = Adat/Budaya (Bahan); Formalis = BPUPKI (Rumusan Bentuk); Efisien = PPKI Sahkan (Karya); Finalis = Tujuan Bernegara.',
-    matchingSubCategories: ['Pancasila & Kausa Notonagoro', 'Kedudukan & Fungsi Filosofis Pancasila']
+    speedHack: 'Nasionalisme 2026 bukan hafalan tahun perang, melainkan studi kasus cinta tanah air + penghargaan keberagaman tanpa etnosentrisme/chauvinisme.',
+    matchingSubCategories: ['Nasionalisme']
   },
   {
-    id: 'twk-sejarah-bpupki-ppki',
+    id: 'twk-integritas',
     category: 'TWK',
-    title: 'Sejarah Perumusan Pancasila: BPUPKI & Panitia Sembilan',
-    officialScope: 'Sidang BPUPKI I & II, Piagam Jakarta 22 Juni 1945 & Dekrit Presiden',
-    sourceDoc: '/doc/MATERI TWK/RANGKUMAN_WAWASAN_KEBANGSAAN.pdf',
-    competencyDesc: 'Menguasai kronologi pembentukan BPUPKI (Dokuritsu Junbi Chosakai), usulan dasar negara (Moh. Yamin, Soepomo, Soekarno), Panitia Sembilan, dan perubahan Piagam Jakarta.',
+    title: 'Integritas: Kejujuran, Tanggung Jawab, Konsistensi & Moral',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Keselarasan Pikiran, Perkataan, Sikap & Tindakan',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TWK/Materi TWK Integritas.pdf',
+    competencyDesc: 'Mengukur kemampuan menerapkan nilai integritas berupa kejujuran, tanggung jawab, konsistensi, keteguhan moral, penolakan gratifikasi, serta komitmen terhadap kepentingan bangsa dan negara.',
     theoryPoints: [
-      'BPUPKI: Dibentuk 29 April 1945 (ulang tahun Kaisar Hirohito), Ketua Dr. Radjiman Wedyodiningrat, 62 anggota inti.',
-      'Sidang I BPUPKI (29 Mei - 1 Juni 1945): Pidato Soekarno 1 Juni mencetuskan pertama kali nama "Pancasila" (Hari Lahir Pancasila).',
-      'Panitia Sembilan (22 Juni 1945): Menghasilkan Piagam Jakarta (Jakarta Charter).',
-      'Sidang PPKI 18 Agustus 1945: Penghapusan 7 kata Piagam Jakarta ("dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya") demi persatuan NKRI.'
+      'Kejujuran & Akuntabilitas: Mengembalikan sisa dana dinas dan tidak memanipulasi laporan maupun data audit.',
+      'Konsistensi & Keteguhan Moral: Patuh jam kerja dan SOP baik diawasi maupun tidak, serta menolak gratifikasi/suap melalui UPG.',
+      'Tanggung Jawab: Berani mengakui kekeliruan sendiri dan menyelesaikannya tuntas tanpa menyalahkan pihak lain.'
     ],
-    speedHack: '1 Juni = Istilah Pancasila (Soekarno); 22 Juni = Piagam Jakarta (Panitia 9); 18 Agustus = Pengesahan UUD & Pancasila (PPKI).',
-    matchingSubCategories: ['Sejarah Perumusan Pancasila & BPUPKI']
+    speedHack: 'Di soal Integritas: Tolak semua bentuk kompromi kekeluargaan/parsel, akui kesalahan sendiri, dan selalu pilih kepatuhan pada SOP.',
+    matchingSubCategories: ['Integritas']
   },
   {
-    id: 'twk-45-butir-pancasila',
+    id: 'twk-bela-negara',
     category: 'TWK',
-    title: 'Pengamalan 45 Butir Pancasila: Etika ASN & Birokrasi',
-    officialScope: 'Ketetapan MPR No. I/MPR/2003 — Pengamalan Kontekstual Sila 1 s.d. 5',
-    sourceDoc: '/doc/MATERI TWK/KHUSUS SOAL TWK/SOAL PENGAMALAN PANCASILA.pdf',
-    competencyDesc: 'Mengukur kepekaan dalam menerapkan 45 butir pengamalan sila dalam studi kasus birokrasi, pencegahan hedonisme, dan pelayanan publik non-diskriminatif.',
+    title: 'Bela Negara: 5 Unsur Dasar & Kedaulatan Sesuai UU',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Pasal 27 ayat (3) & Pasal 30 UUD 1945',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TWK/TWK Bela Negara.pdf',
+    competencyDesc: 'Mengukur aktualisasi nilai bela negara: kecintaan tanah air, kesadaran berbangsa & bernegara, kesetiaan Pancasila, kerelaan berkorban, dan kemampuan awal bela negara menjaga kedaulatan serta keselamatan bangsa.',
     theoryPoints: [
-      'Sila 1 (Ketuhanan): Kebebasan beribadah, toleransi antarumat beragama, tidak memaksakan agama.',
-      'Sila 2 (Kemanusiaan): Persamaan derajat, tenggang rasa, aksi kemanusiaan, menjunjung HAM.',
-      'Sila 3 (Persatuan): Cinta tanah air, rela berkorban, bangga bertanah air Indonesia, Bhinneka Tunggal Ika.',
-      'Sila 4 (Kerakyatan): Musyawarah mufakat, tidak memaksakan kehendak, menghormati keputusan rapat.',
-      'Sila 5 (Keadilan Sosial): Menghargai hasil karya orang lain, tidak bergaya hidup mewah, menjaga fasilitas umum.'
+      'Cinta Tanah Air & Sadar Berbangsa: Menggunakan produk lokal, taat hukum/pajak, dan menjaga kelestarian lingkungan.',
+      'Setia Pancasila & Rela Berkorban: Menolak ideologi anti-Pancasila dan siap bertugas di wilayah bencana/3T demi rakyat.',
+      'Kemampuan Awal Bela Negara: Kebugaran fisik, ketahanan mental, serta keahlian profesional (termasuk pertahanan siber/digital).'
     ],
-    speedHack: 'Tenggang rasa/HAM = Sila 2; Cinta produk lokal/Rela lembur bencana = Sila 3; Musyawarah/Rapat = Sila 4; Anti-pamer harta/Keadilan fasilitas = Sila 5.',
-    matchingSubCategories: ['Pengamalan 45 Butir Pancasila ASN']
+    speedHack: 'Produk lokal = Cinta Tanah Air; Taat pajak/hukum = Sadar Berbangsa; Tugas bencana = Rela Berkorban; Keahlian profesi & fisik = Kemampuan Awal.',
+    matchingSubCategories: ['Bela Negara']
   },
   {
-    id: 'twk-kedudukan-pancasila',
+    id: 'twk-konsensus-pancasila',
     category: 'TWK',
-    title: 'Kedudukan & Fungsi Pancasila: Staatsfundamentalnorm',
-    officialScope: 'Sumber Segala Sumber Hukum Negara (UU No. 12 Tahun 2011) & Ideologi Terbuka',
-    sourceDoc: '/doc/MATERI TWK/Materi Tes Wawasan Kebangsaan.pdf',
-    competencyDesc: 'Menganalisis kedudukan yuridis konstitusional Pancasila sebagai norma fundamental negara, kepribadian bangsa, pandangan hidup (Weltanschauung), dan 3 dimensi ideologi terbuka.',
+    title: 'Empat Konsensus Kebangsaan: Implementasi Pancasila Sila 1–5',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Pancasila sebagai Dasar & Ideologi Negara',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TWK/SOAL PENGAMALAN PANCASILA.pdf',
+    competencyDesc: 'Menganalisis dan menerapkan nilai-nilai Pancasila dalam kehidupan bermasyarakat, berbangsa, dan bernegara serta pelayanan birokrasi modern.',
     theoryPoints: [
-      'Sumber Segala Sumber Hukum (Pasal 2 UU 12/2011): Seluruh hierarki regulasi dari UU sampai Perda wajib selaras dengan Pancasila.',
-      'Dasar Negara (Staatsfundamentalnorm): Landasan yuridis formal tata ketatanegaraan RI.',
-      'Ideologi Terbuka: Memiliki 3 dimensi — Dimensi Realitas (hidup di masyarakat), Dimensi Idealisme (tujuan luhur masa depan), dan Dimensi Fleksibilitas (adaptif thd perkembangan zaman).'
+      'Sila 1 & 2: Kebebasan beribadah tanpa perundungan (Sila 1) dan kesetaraan derajat/akses disabilitas & HAM (Sila 2).',
+      'Sila 3 & 4: Persatuan konektivitas antarpulau NKRI (Sila 3) dan musyawarah mufakat tanpa paksaan kehendak (Sila 4).',
+      'Sila 5: Pemerataan keadilan sosial, subsidi tepat sasaran, menjaga fasilitas umum, dan gaya hidup sederhana.'
     ],
-    speedHack: 'Hierarki Hukum = Sumber Segala Sumber Hukum; Falsafah Moral = Pandangan Hidup; Penyelenggaraan Negara = Dasar Negara; Adaptif = Ideologi Terbuka.',
-    matchingSubCategories: ['Kedudukan & Fungsi Filosofis Pancasila']
+    speedHack: 'Ibadah = Sila 1; HAM/Disabilitas = Sila 2; Persatuan wilayah = Sila 3; Musyawarah = Sila 4; Pemerataan ekonomi/anti-mewah = Sila 5.',
+    matchingSubCategories: ['Empat Konsensus Kebangsaan']
   },
   {
-    id: 'twk-uud-amandemen',
+    id: 'twk-konsensus-uud-nkri',
     category: 'TWK',
-    title: 'UUD 1945: Sejarah Amandemen I s.d. IV (1999–2002)',
-    officialScope: 'Tahapan Amandemen, Latar Belakang Reformasi & Batas Kekuasaan',
-    sourceDoc: '/doc/MATERI TWK/Materi - Hafalan UUD 1945 Amandemen.pdf',
-    competencyDesc: 'Menguasai latar belakang, tahun pengesahan, dan substansi perubahan UUD 1945 dari Amandemen I (1999) hingga Amandemen IV (2002).',
+    title: 'Empat Konsensus Kebangsaan: UUD 1945, NKRI & Bhinneka Tunggal Ika',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Hukum Dasar Tertulis, Bentuk Negara & Semboyan',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TWK/Tabel Praktis UUD 1945.pdf',
+    competencyDesc: 'Menguasai wewenang lembaga negara (MK, MA, DPR, BPK, KY), hak prerogatif Presiden (Pasal 14), batas perubahan UUD (Pasal 37 ayat 5), Wawasan Nusantara (NKRI), dan inklusivitas Bhinneka Tunggal Ika.',
     theoryPoints: [
-      'Amandemen I (19-21 Okt 1999): Pembatasan masa jabatan presiden (maksimal 2 periode, Pasal 7) dan pergeseran kekuasaan legislasi ke DPR (Pasal 20).',
-      'Amandemen II (7-18 Ags 2000): Otonomi Daerah (Pasal 18), Hak Asasi Manusia (Pasal 28A-28J), dan Pertahanan Keamanan (Pasal 30).',
-      'Amandemen III (1-9 Nov 2001): Bentuk negara dan kedaulatan rakyat (Pasal 1), pembentukan MK, KY, BPK, dan Pemilu langsung.',
-      'Amandemen IV (1-11 Ags 2002): Komposisi MPR (DPR + DPD), Pendidikan (Pasal 31 anggaran 20%), Perekonomian & Bank Sentral (Pasal 33-34).'
+      'Uji Materiil: MK menguji UU terhadap UUD 1945 (Pasal 24C); MA menguji peraturan di bawah UU terhadap UU (Pasal 24A).',
+      'Pasal 14 & Pasal 20A: Grasi/Rehabilitasi (pertimbangan MA); Amnesti/Abolisi (pertimbangan DPR). Hak DPR: Interpelasi, Angket, Menyatakan Pendapat.',
+      'Pasal 37 ayat (5) & NKRI: Bentuk NKRI tidak dapat diubah; Wawasan Nusantara menyatukan darat, laut, udara; Bhinneka Tunggal Ika menuntut kebijakan inklusif.'
     ],
-    speedHack: 'Amandemen 1 = Presiden (Pasal 7); Amandemen 2 = HAM (28A-J) & Pemda (18); Amandemen 3 = MK, KY & Pemilu; Amandemen 4 = DPD & Pendidikan 20%.',
-    matchingSubCategories: ['UUD 1945 Pasca Amandemen & Wewenang Lembaga']
-  },
-  {
-    id: 'twk-lembaga-negara',
-    category: 'TWK',
-    title: 'Lembaga Negara & Trias Politica: MK, MA, KY, BPK & DPR',
-    officialScope: 'Tabel Praktis UUD 1945 — Pembagian Kekuasaan & Checks and Balances',
-    sourceDoc: '/doc/MATERI TWK/Tabel Praktis UUD 1945.pdf',
-    competencyDesc: 'Menguji wewenang dan kewajiban konstitusional Mahkamah Konstitusi, Mahkamah Agung, Komisi Yudisial, BPK, DPR, DPD, dan hak prerogatif Presiden.',
-    theoryPoints: [
-      'Wewenang MK (Pasal 24C): 1. Menguji UU thd UUD; 2. Memutus sengketa lembaga negara; 3. Memutus pembubaran parpol; 4. Memutus sengketa hasil pemilu (PHPU). Kewajiban: Sidang pemakzulan.',
-      'Wewenang MA (Pasal 24A): Mengadili kasasi, menguji peraturan di bawah UU thd UU (Perpres/PP/Permen), dan Peninjauan Kembali (PK).',
-      'Komisi Yudisial (Pasal 24B): Mengusulkan hakim agung ke DPR dan menegakkan kehormatan/etik hakim.',
-      'Hak DPR: Angket (penyelidikan menyeluruh), Interpelasi (minta keterangan kebijakan), Menyatakan Pendapat, serta Hak Imunitas.',
-      'Prerogatif Presiden: Grasi & Rehabilitasi (butuh pertimbangan MA); Amnesti & Abolisi (butuh pertimbangan DPR).'
-    ],
-    speedHack: 'Grasi/Rehabilitasi = MA; Amnesti/Abolisi = DPR; Uji UU vs UUD = MK; Uji Regulasi di bawah UU = MA; Etik Hakim = KY.',
-    matchingSubCategories: ['UUD 1945 Pasca Amandemen & Wewenang Lembaga']
-  },
-  {
-    id: 'twk-diplomasi-perjanjian',
-    category: 'TWK',
-    title: 'Sejarah Perjuangan: Diplomasi Kemerdekaan (1945–1949)',
-    officialScope: 'Perjanjian Linggarjati, Renville, Roem-Royen & Konferensi Meja Bundar (KMB)',
-    sourceDoc: '/doc/MATERI TWK/KHUSUS SOAL TWK/FR_TWK_CPNS.pdf',
-    competencyDesc: 'Mengukur pemahaman diplomasi internasional bangsa Indonesia mempertahankan kedaulatan melawan agresi militer Belanda I & II.',
-    theoryPoints: [
-      'Perjanjian Linggarjati (1946): Belanda mengakui de facto wilayah RI hanya Jawa, Madura, dan Sumatera (dipimpin Sutan Sjahrir).',
-      'Perjanjian Renville (1948): Disepakati di atas kapal USS Renville, melahirkan Garis Van Mook yang merugikan wilayah RI dan memicu long march Wingate Action Letkol Mochammad Sroedji.',
-      'Perjanjian Roem-Royen (1949): Gencatan senjata, kembalinya Pemerintah RI ke Yogyakarta, dan rencana pembentukan KMB.',
-      'KMB (Konferensi Meja Bundar di Den Haag, 1949): Belanda resmi mengakui kedaulatan Indonesia dalam bentuk Republik Indonesia Serikat (RIS).'
-    ],
-    speedHack: 'Hafalan Urutan: Linggarjati (de facto 3 pulau) -> Renville (Garis Van Mook) -> Roem-Royen (Balik ke Yogya) -> KMB (Pengakuan Kedaulatan RIS).',
-    matchingSubCategories: ['Sejarah Perjuangan & Tokoh Bangsa']
-  },
-  {
-    id: 'twk-pahlawan-tokoh',
-    category: 'TWK',
-    title: 'Tokoh Pahlawan & Keteladanan Heroisme Nasional',
-    officialScope: 'Integrasi Nilai Patriotisme, Pergerakan Nasional & Pertempuran Kemerdekaan',
-    sourceDoc: '/doc/MATERI TWK/RANGKUMAN_MATERI_TES_WAWASAN_KEBANGSAAN.pdf',
-    competencyDesc: 'Menganalisis nilai integritas perjuangan tokoh-tokoh pahlawan nasional (Mochammad Sroedji, I Gusti Ngurah Rai, Bung Tomo, Ki Hajar Dewantara, Tan Malaka).',
-    theoryPoints: [
-      'Letkol Mochammad Sroedji: Komandan Brigade III Damarwulan yang gugur memimpin Wingate Action gerilya menembus kepungan Belanda di Jawa Timur.',
-      'I Gusti Ngurah Rai: Memimpin perang Puputan Margarana di Bali sampai titik darah penghabisan demi kedaulatan tanah air.',
-      'Bung Tomo: Orator radio membakar heroisme arek-arek Suroboyo dalam Pertempuran 10 November 1945 (Hari Pahlawan).',
-      'Ki Hajar Dewantara: Bapak Pendidikan Nasional pendiri Taman Siswa (Semboyan: Ing ngarso sung tulodo, ing madyo mangun karso, tut wuri handayani).'
-    ],
-    speedHack: 'Soal keteladanan pahlawan di BKN selalu menguji unsur: "Rela Berkorban Demi Bangsa di Atas Kepentingan Pribadi".',
-    matchingSubCategories: ['Sejarah Perjuangan & Tokoh Bangsa']
-  },
-  {
-    id: 'twk-5-unsur-bela-negara',
-    category: 'TWK',
-    title: 'Bela Negara: 5 Unsur Pokok & Sishankamrata',
-    officialScope: 'Modul Pelatihan Dasar Bela Negara LAN RI & UU PSDN No. 23/2019',
-    sourceDoc: '/doc/MATERI TWK/MODUL BELA NEGARA.pdf',
-    competencyDesc: 'Mengidentifikasi aplikasi 5 nilai dasar bela negara dalam kehidupan berbangsa dan kesiapsiagaan menghadapi ancaman hibrida/siber.',
-    theoryPoints: [
-      '1. Cinta Tanah Air: Memakai produk lokal, menjaga lingkungan hidup, mengharumkan nama bangsa.',
-      '2. Sadar Berbangsa & Bernegara: Disiplin jam kerja ASN, menaati regulasi hukum, menghargai keberagaman.',
-      '3. Setia pada Pancasila: Menjadikan Pancasila pedoman moral dinas, menolak paham radikalisme.',
-      '4. Rela Berkorban: Mengorbankan waktu/tenaga demi bangsa tanpa pamrih, tanggap darurat bencana.',
-      '5. Kemampuan Awal Bela Negara: Kesiapan fisik, integritas mental, kecerdasan emosional dan spiritual.'
-    ],
-    speedHack: 'Produk lokal = Cinta Tanah Air; Taat aturan dinas = Sadar Berbangsa; Tangkal radikal = Setia Pancasila; Lembur darurat bencana = Rela Berkorban; Fisik bugar = Kemampuan Awal.',
-    matchingSubCategories: ['5 Unsur Pokok Bela Negara']
-  },
-  {
-    id: 'twk-anti-radikalisme',
-    category: 'TWK',
-    title: 'Anti-Radikalisme, Terorisme & Ketahanan Ideologi',
-    officialScope: 'Pencegahan Intoleransi, Ekstremisme & Netralitas ASN',
-    sourceDoc: '/doc/MATERI TWK/TWK RADIKALISME.pdf',
-    competencyDesc: 'Mengukur kewaspadaan terhadap tahapan radikalisasi (intoleransi -> radikalisme -> terorisme), penyebaran hoaks pemecah belah, dan penguatan moderasi beragama.',
-    theoryPoints: [
-      'Tahapan Radikalisasi: Dimulai dari sikap intoleran (menolak perbedaan), berkembang menjadi radikal (ingin mengganti sistem negara secara inkonstitusional), hingga aksi teror kekerasan.',
-      'Peran ASN: Sebagai perekat pemersatu bangsa, ASN wajib bersikap netral, tidak menyebarkan pesan provokatif di grup komunikasi, dan segera melapor ke atasan/inspektorat.'
-    ],
-    speedHack: 'Sikap ASN terhadap narasi intoleransi: Tenang, jangan teruskan (no share), tegaskan netralitas persatuan, dan laporkan ke pejabat berwenang!',
-    matchingSubCategories: ['5 Unsur Pokok Bela Negara', 'Integritas & Nilai Anti-Korupsi KPK']
-  },
-  {
-    id: 'twk-integritas-kpk',
-    category: 'TWK',
-    title: 'Integritas: 9 Nilai KPK & Tipologi Tipikor',
-    officialScope: 'UU No. 31/1999 jo UU No. 20/2001 — Gratifikasi, Suap, Pemerasan & LHKPN',
-    sourceDoc: '/doc/MATERI TWK/Materi TWK Integritas.pdf',
-    competencyDesc: 'Menguasai 9 nilai integritas KPK (Jujur, Peduli, Mandiri, Disiplin, Tanggung Jawab, Kerja Keras, Sederhana, Berani, Adil) dan pembedaan delik korupsi.',
-    theoryPoints: [
-      'Jembatan Keledai 9 Nilai: "Jumat Bersepeda KK" (Jujur, Mandiri, Tanggung Jawab, Berani, Sederhana, Peduli, Disiplin, Adil, Kerja Keras).',
-      'Gratifikasi (Pasal 12B): Pemberian dalam arti luas yang berhubungan dengan jabatan. Wajib dilaporkan ke KPK dalam tempo maksimal 30 hari kerja.',
-      'Suap (Bribery): Ada transaksi/kesepakatan timbal balik untuk memengaruhi keputusan jabatan.',
-      'Pemerasan (Extortion): Pejabat secara sepihak menyalahgunakan kekuasaan memaksa pihak lain memberikan uang.'
-    ],
-    speedHack: 'Vendor kasih hadiah tiket/voucher liburan = GRATIFIKASI HARAM = Wajib ditolak atau dilaporkan dalam 30 hari kerja ke KPK!',
-    matchingSubCategories: ['Integritas & Nilai Anti-Korupsi KPK']
+    speedHack: 'Uji UU = MK; Uji PP/Permen = MA; Grasi-Rehab = MA; Amnesti-Abolisi = DPR; Bentuk NKRI = Tidak dapat diubah.',
+    matchingSubCategories: ['Empat Konsensus Kebangsaan']
   },
   {
     id: 'twk-bahasa-indonesia',
     category: 'TWK',
-    title: 'Bahasa Indonesia: Kalimat Efektif, EYD V & Surat Dinas',
-    officialScope: 'Kaidah Ejaan Resmi Bahasa Indonesia & Tata Naskah Dinas Pemerintahan',
-    sourceDoc: '/doc/MATERI TWK/BAHASA INDONESIA.pdf',
-    competencyDesc: 'Menguji kemampuan menyusun kalimat efektif (subjek-predikat lengkap), mengeliminasi pleonasme, kaidah penulisan gelar/jabatan, dan menemukan ide pokok paragraf.',
+    title: 'Bahasa Indonesia: Kebahasaan, EYD V & Evaluasi Informasi',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Bahasa Nasional & Bahasa Negara',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TWK/BAHASA INDONESIA.pdf',
+    competencyDesc: 'Menilai pengetahuan kebahasaan (kalimat efektif, huruf kapital, gelar, kata baku, konjungsi antarkalimat) serta kemampuan memahami, menggunakan, mengevaluasi, dan merefleksi informasi paragraf.',
     theoryPoints: [
-      'Kalimat Efektif: Memenuhi unsur kesepadanan struktur (SPOK), kehematan kata (anti-pleonasme), kecermatan, dan kelogisan.',
-      'Hindari Kata Ganda: "Agar supaya" (pilih salah satu), "Demi untuk", "Saling tolong-menolong", "Semua para hadirin".',
-      'Penulisan Gelar Akademik & Kedinasan: Menggunakan tanda titik pada tiap singkatan (contoh: Prof. Dr. Ir. Budi Hartono, M.Sc.).'
+      'Kalimat Efektif: Wajib punya Subjek & Predikat jelas (hindari preposisi Bagi/Kepada di awal subjek) dan bebas pleonasme (Meskipun... tetapi, Para ...-...).',
+      'EYD V & Konjungsi: Konjungsi antarkalimat (Oleh karena itu, Namun) diawali huruf kapital setelah titik dan diikuti tanda koma (,).',
+      'Kata Baku & Gagasan Utama: Gunakan bentuk baku (standardisasi, efektivitas, konkret, kualitas, hierarki, analisis) dan rangkum ide pokok secara proporsional.'
     ],
-    speedHack: 'Singkirkan opsi yang ada kata mubazir seperti "daripada", "di mana" sebagai perantara, atau kata jamak ganda ("semua peserta-peserta").',
-    matchingSubCategories: ['Bahasa Indonesia Resmi Kedinasan']
+    speedHack: 'Coret opsi dengan: 1) Bagi/Untuk di awal subjek, 2) Meskipun... tetapi, 3) Para peserta-peserta, 4) standarisasi/analisa/hirarki.',
+    matchingSubCategories: ['Bahasa Indonesia']
   },
 
   // ==========================================
-  // TIU: TES INTELIGENSIA UMUM (14 KISI-KISI DARI VAULT DOC)
+  // TIU — KEPMENPAN-RB NO. 674 TAHUN 2026 (VERBAL, NUMERIK, FIGURAL)
   // ==========================================
   {
-    id: 'tiu-rumus-cepat-akar',
+    id: 'tiu-verbal-silogisme',
     category: 'TIU',
-    title: 'Hitung Cepat: Pola Akar Berulang Tak Hingga',
-    officialScope: 'Rumus Serba Cepat TIU — Perkalian, Penjumlahan & Pengurangan Akar',
-    sourceDoc: '/doc/MATERI TIU/RUMUS SERBA CEPAT.pdf',
-    competencyDesc: 'Menguasai trik kilat 1 detik menyelesaikan bentuk akar bertingkat tak hingga tanpa kalkulator dan tanpa persamaan kuadrat manual.',
+    title: 'Verbal: Silogisme Deduktif & Penarikan Kesimpulan Sah',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Verbal: Silogisme',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/PENALARAN LOGIS.pdf',
+    competencyDesc: 'Mengukur kemampuan bernalar secara deduktif dengan menghubungkan premis-premis yang diberikan untuk menarik satu kesimpulan logis yang pasti benar tanpa menambahkan asumsi di luar informasi.',
     theoryPoints: [
-      '1. Perkalian Akar Tak Hingga: Jika x = √(a √(a √(a ...))), maka kuadratkan kedua ruas x² = a x => x = a.',
-      '2. Penjumlahan Akar Tak Hingga: Jika x = √(v + √(v + ...)), pecah v = n × (n+1). Karena tanda (+), hasilnya angka TERBESAR: (n+1).',
-      '3. Pengurangan Akar Tak Hingga: Jika x = √(v - √(v - ...)), pecah v = n × (n+1). Karena tanda (-), hasilnya angka TERKECIL: n.'
+      'Kuantor Universal: Jika Semua A adalah B dan X adalah A, maka X pasti B.',
+      'Modus Tollens: Jika p -> q dan terjadi ~q, maka kesimpulan pasti adalah ~p.',
+      'Silogisme Hipotesis & Kontraposisi: (p -> q, q -> r) => p -> r; serta p -> q ekivalen mutlak dengan ~q -> ~p.'
     ],
-    speedHack: 'Akar Kali = Angka itu sendiri (√9√9... = 9). Akar Tambah (+) = Ambil yang besar (√12+√12... = 3×4 => 4). Akar Kurang (-) = Ambil yang kecil (√12-√12... => 3).',
-    matchingSubCategories: [
-      'Hitung Cepat (Akar Serba Cepat)',
-      'Hitung Cepat (Akar Jumlah Tak Hingga)',
-      'Hitung Cepat (Akar Kurang Tak Hingga)'
-    ]
+    speedHack: 'Jangan pernah menambah asumsi di luar premis! Kontraposisi (p -> q ≡ ~q -> ~p): balik posisi lalu negasikan keduanya.',
+    matchingSubCategories: ['Silogisme']
   },
   {
-    id: 'tiu-aljabar-kuadrat',
+    id: 'tiu-verbal-induktif',
     category: 'TIU',
-    title: 'Hitung Cepat: Aljabar Selisih Kuadrat Sakti',
-    officialScope: 'Bentuk Aljabar a² - b² = (a-b)(a+b) & Pemfaktoran Kilat',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB ALJABAR.pdf',
-    competencyDesc: 'Menyelesaikan perkalian dan selisih bilangan kuadrat besar dengan mendekomposisikan ke bentuk selisih kuadrat aljabar.',
+    title: 'Verbal: Penalaran Induktif (Pola, Tren & Generalisasi)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Verbal: Penalaran Induktif',
+    sourceDoc: 'KepmenPAN-RB 674/2026 — Materi Baru SKD TA 2026',
+    competencyDesc: 'Mengukur kemampuan mengidentifikasi pola hubungan, tren, atau prinsip umum dari serangkaian informasi terpisah untuk merumuskan generalisasi, penjelasan, atau perkiraan yang paling berpeluang benar.',
     theoryPoints: [
-      'Identitas Aljabar Utama: a² - b² = (a - b)(a + b).',
-      'Contoh Kasus BKN: (87)² - (13)² = (87 - 13)(87 + 13) = 74 × 100 = 7.400.',
-      'Bentuk Kuadrat Sempurna: (a + b)² = a² + 2ab + b²; (a - b)² = a² - 2ab + b².'
+      'Generalisasi Proporsional: Temukan benang merah dari beberapa fakta/kasus nyata tanpa melompat ke klaim mutlak (selalu, pasti seluruhnya).',
+      'Analisis Tren Data: Amati arah perubahan antar-periode (naik vs turun) dan identifikasi variabel pembeda antara kasus berhasil dan gagal.',
+      'Prinsip Umum: Perhatikan kasus pengecualian untuk merumuskan kesimpulan yang mencakup seluruh fakta secara akurat.'
     ],
-    speedHack: 'Jangan pernah menghitung 87 × 87! Cukup kurangkan (87-13 = 74) lalu kalikan dengan hasil jumlahnya (87+13 = 100) -> 7.400 dalam 5 detik!',
-    matchingSubCategories: ['Hitung Cepat (Aljabar Kuadrat Sakti)']
+    speedHack: 'Waspada kata ekstrem (selalu, satu-satunya, menjamin selamanya)! Pilih kesimpulan yang merangkum pola data secara proporsional.',
+    matchingSubCategories: ['Penalaran Induktif']
   },
   {
-    id: 'tiu-pecahan-desimal',
+    id: 'tiu-verbal-analitis',
     category: 'TIU',
-    title: 'Hitung Cepat: Pecahan Sakti & Desimal Berulang',
-    officialScope: 'Konversi Fraksi Spesial 1/8, 3/8, 5/8, 7/8, 1/3, 2/3, 1/6, 5/6',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB PROSENTASE.pdf',
-    competencyDesc: 'Menghafal nilai konversi pecahan istimewa untuk mengeliminasi operasi perkalian desimal panjang di kertas buram ujian CAT.',
+    title: 'Verbal: Penalaran Analitis (Baris, Meja Bundar & Jadwal)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Verbal: Analitis',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/TIU SUB ANALITIS.pdf',
+    competencyDesc: 'Mengukur kemampuan mengurai informasi kompleks, memetakan struktur hubungan antar variabel, serta menyusun atau mengevaluasi kombinasi keputusan valid berdasarkan syarat dan batasan.',
     theoryPoints: [
-      'Keluarga 1/8: 0,125 = 1/8; 0,375 = 3/8; 0,625 = 5/8; 0,875 = 7/8.',
-      'Keluarga 1/3 & 1/6: 0,333... = 1/3; 0,666... = 2/3; 0,166... = 1/6; 0,833... = 5/6.',
-      'Keluarga 1/9: 0,111... = 1/9; 0,444... = 4/9; 0,888... = 8/9.'
+      'Posisi Sebaris & Peringkat: Gunakan slot angka 1..6 atau garis vertikal (> / <) dan kunci terlebih dahulu syarat yang posisinya mutlak.',
+      'Meja Bundar Simetris: Gambar lingkaran berarah jam (12, 2, 4, 6, 8, 10) untuk menentukan posisi berhadapan langsung dan kanan/kiri.',
+      'Penjadwalan Berbatasan: Ikat blok pasangan yang harus bersebelahan sebelum mengisi slot bebas.'
     ],
-    speedHack: 'Jika muncul soal "0,375 × 64", jangan kali desimal! Langsung tulis: (3/8) × 64 = 3 × 8 = 24. Selesai 3 detik!',
-    matchingSubCategories: ['Hitung Cepat (Pecahan Sakti)']
+    speedHack: 'Kunci syarat paling pasti terlebih dahulu (ujung kanan/kiri atau hari pasti), ikat blok bersebelahan, lalu cek jawaban.',
+    matchingSubCategories: ['Penalaran Analitis']
   },
   {
-    id: 'tiu-diskon-bertingkat',
+    id: 'tiu-numerik-berhitung',
     category: 'TIU',
-    title: 'Aritmatika Sosial: Diskon Bertingkat & Persentase',
-    officialScope: 'Formula Diskon Ganda (d1% + d2%) & Hubungan x terhadap y',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB ARITMATIKA SOSIAL.pdf',
-    competencyDesc: 'Mengoreksi kesalahpahaman umum mengenai promo diskon bertingkat dan menghitung persentase keuntungan neto secara akurat.',
+    title: 'Numerik: Berhitung Cepat (Akar, Kuadrat & Pecahan Sakti)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Numerik: Berhitung',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/RUMUS SERBA CEPAT.pdf',
+    competencyDesc: 'Mengukur kecepatan dan ketepatan operasi hitung sederhana maupun penyederhanaan bentuk akar berulang, aljabar selisih kuadrat, dan konversi pecahan desimal.',
     theoryPoints: [
-      'Diskon Ganda Tidak Dijumlahkan: Diskon 50% + 20% BUKAN 70%!',
-      'Rumus Diskon Riil: Diskon Total = d1 + d2 - ((d1 × d2) / 100).',
-      'Contoh 50% + 20%: 50 + 20 - (1000 / 100) = 70 - 10 = 60% diskon sebenarnya.'
+      'Akar Tak Hingga: Kali √(a√(a...)) = a; Tambah √(a+√(a+...)) = faktor terbesar n(n+1); Kurang = faktor terkecil n(n+1).',
+      'Selisih Kuadrat: a² - b² = (a + b)(a - b) — selesaikan perkalian besar dalam 5 detik tanpa mengkuadratkan manual.',
+      'Pecahan Sakti: 0,125=1/8; 0,375=3/8; 0,625=5/8; 0,875=7/8; 0,1667=1/6; 0,8333=5/6.'
     ],
-    speedHack: 'Formula Kilat: Jumlahkan kedua diskon lalu kurangkan dengan hasil kali keduanya dibagi 100.',
-    matchingSubCategories: ['Hitung Cepat (Diskon Bertingkat)', 'Aritmatika Sosial Persentase Untung']
+    speedHack: 'Jangan hitung manual! Ubah desimal ke pecahan sakti, faktorkan akar tak hingga, dan gunakan (a+b)(a-b) untuk kuadrat.',
+    matchingSubCategories: ['Berhitung Cepat']
   },
   {
-    id: 'tiu-deret-aritmatika-geometri',
+    id: 'tiu-numerik-deret',
     category: 'TIU',
-    title: 'Deret Angka: Pola Selisih Bertingkat & Geometri',
-    officialScope: 'Barisan Bilangan Berlipat Ganda, Beda Bertingkat & Rasio',
-    sourceDoc: '/doc/MATERI TIU/BARIS DERET TIU.pdf',
-    competencyDesc: 'Mendeteksi lonjakan pola angka yang selisihnya mengalami multiplikasi geometri (+2, +4, +8, +16) atau pola selisih kuadrat sempurna.',
+    title: 'Numerik: Deret Angka (Selisih Ganda, Fibonacci & Dua Larik)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Numerik: Deret Angka',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/BARIS DERET TIU.pdf',
+    competencyDesc: 'Mengukur kemampuan melihat pola hubungan antar-bilangan pada deret selisih bertingkat/ganda, multiplikasi, Fibonacci, kuadrat bergeser, dan pola dua larik berseling.',
     theoryPoints: [
-      'Pola Selisih Ganda: Selisih antar-suku dikali 2 pada tiap lompatan suku.',
-      'Pola Multiplikasi: Suku ke-(n+1) = (Suku ke-n × k) - c.',
-      'Pola Kuadrat Bergeser: Suku ke-n adalah n² + k (misal 1+k, 4+k, 9+k, 16+k, 25+k).'
+      'Cek Selisih & Rasio: Jika lonjakan membesar cepat, uji pola kali 2 (±c) atau rasio selisih berlipat ganda.',
+      'Fibonacci & Kuadrat: Uji apakah suku ke-3 = suku 1 + suku 2, atau apakah selisihnya mendekati bilangan kuadrat (1, 4, 9, 16, 25).',
+      'Dua Larik Berseling: Jika angka naik-turun bergantian, pisahkan suku ganjil (1,3,5,7) dan suku genap (2,4,6).'
     ],
-    speedHack: 'Tulis selisih antar-angka di bawah deret. Jika selisihnya 3, 6, 12, 24 -> selisih berikutnya pasti 48!',
-    matchingSubCategories: [
-      'Deret Angka HOTS (Pola Selisih Ganda)',
-      'Deret Angka HOTS (Pola Multiplikasi)',
-      'Deret Angka HOTS (Pola Kuadrat Bergeser)'
-    ]
+    speedHack: 'Naik-turun = Dua Larik; Melonjak tajam = Kali 2 (±c); Cek jumlah 2 angka sebelumnya = Fibonacci.',
+    matchingSubCategories: ['Deret Angka']
   },
   {
-    id: 'tiu-deret-fibonacci-larik',
+    id: 'tiu-numerik-perbandingan',
     category: 'TIU',
-    title: 'Deret Angka: Pola Fibonacci & Dua Larik Berseling',
-    officialScope: 'Jumlahan Dua Suku Sebelumnya & Larik Berseling Ganjil-Genap',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB DERET ANGKA DAN HURUF.pdf',
-    competencyDesc: 'Menguasai pola barisan Fibonacci murni dan pola dua barisan terpisah yang dianyam berselang-seling satu sama lain.',
+    title: 'Numerik: Perbandingan Kuantitatif (Hubungan P & Q)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Numerik: Perbandingan Kuantitatif',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/PERBANDINGAN TIU.pdf',
+    competencyDesc: 'Mengukur kemampuan menarik kesimpulan hubungan (P > Q, P < Q, P = Q, atau informasi tidak cukup) berdasarkan dua atau tiga data kuantitatif.',
     theoryPoints: [
-      'Pola Fibonacci: Suku ke-3 = Suku 1 + Suku 2. Suku ke-4 = Suku 2 + Suku 3.',
-      'Dua Larik Berseling: Larik 1 pada posisi ganjil (suku 1, 3, 5, 7) memiliki pola sendiri; Larik 2 pada posisi genap (suku 2, 4, 6) memiliki pola berbeda.'
+      'Penyederhanaan Aljabar: Gunakan identitas (a+b)(a-b) = a² - b² atau faktor persekutuan sebelum menghitung angka besar.',
+      'Waspada Solusi Ganda: Jika diketahui x² = k, maka x bisa +√k atau -√k — jika dibandingkan dengan bilangan positif, hubungan bisa berubah (Informasi tidak cukup).',
+      'Konversi Satuan & Pecahan: Samakan satuan (jam vs menit, persen vs desimal) sebelum menyimpulkan P vs Q.'
     ],
-    speedHack: 'Jika angka naik-turun zigzag (contoh: 2, 50, 5, 46, 8, 42), JANGAN cari selisih berdampingan! Langsung lompat 1 angka: 2-5-8 (+3) dan 50-46-42 (-4).',
-    matchingSubCategories: [
-      'Deret Angka HOTS (Pola Fibonacci)',
-      'Deret Angka HOTS (Dua Larik Berseling)'
-    ]
+    speedHack: 'Selalu cek apakah variabel punya tanda negatif/nol yang bisa membalik tanda pertidaksamaan -> jika iya, jawab Informasi tidak cukup.',
+    matchingSubCategories: ['Perbandingan Kuantitatif']
   },
   {
-    id: 'tiu-deret-huruf-abjad',
+    id: 'tiu-numerik-cerita',
     category: 'TIU',
-    title: 'Deret Huruf Abjad BKN: Konversi Posisi Alfabet',
-    officialScope: 'Lompatan Huruf Alfabet A-Z dengan Pola Aritmatika Posisi',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB DERET ANGKA DAN HURUF.pdf',
-    competencyDesc: 'Mengubah deret abjad menjadi angka nomor urut 1 sampai 26 untuk memecahkan pola selisih lompat huruf tanpa mengeja manual.',
+    title: 'Numerik: Soal Cerita (Proyek, Laju Kerja, Kecepatan & Untung)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Numerik: Soal Cerita',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/SOAL CERITA.pdf',
+    competencyDesc: 'Mengukur kemampuan melakukan analisis kuantitatif dari informasi naratif: proyek terhenti, pipa gabungan, kecepatan berpapasan/menyusul/bolak-balik, dan aritmatika sosial.',
     theoryPoints: [
-      'Tabel Konversi Posisi: A=1, B=2, C=3, D=4, E=5, J=10, O=15, T=20, Y=25, Z=26.',
-      'Pola Selisih Posisi: Selisih lompatan huruf bisa konstan (+3), bertingkat (+2, +3, +4, +5), atau berseling.'
+      'Proyek Terhenti: Pekerja tambahan = (Hari Libur × Pekerja Awal) / Sisa Hari Tersedia.',
+      'Laju Kerja Gabungan: T = (t1 × t2) / (t1 + t2).',
+      'Kecepatan: Papasan = Jarak / (V1 + V2); Menyusul = Selisih Jarak / (V2 - V1); Bolak-balik = 2V1V2 / (V1 + V2).'
     ],
-    speedHack: 'Hafalkan jangkar 5 huruf sakti: E(5) - J(10) - O(15) - T(20) - Y(25). Huruf apa pun langsung diketahui nomor urutnya tanpa mengulang dari A!',
-    matchingSubCategories: ['Deret Huruf Abjad BKN']
+    speedHack: 'Jangan hitung rata-rata kecepatan bolak-balik dengan (V1+V2)/2! Gunakan rumus harmonik 2ab/(a+b).',
+    matchingSubCategories: ['Soal Cerita']
   },
   {
-    id: 'tiu-silogisme-kuantor',
+    id: 'tiu-figural-serial',
     category: 'TIU',
-    title: 'Silogisme: Kuantor Universal & Eksistensial (Semua vs Sebagian)',
-    officialScope: 'Hukum Silogisme Formal, Diagram Venn Himpunan & Pernyataan Kuantor',
-    sourceDoc: '/doc/MATERI TIU/MATERI TIU penalaran SILOGISME dan ANALITIK.pdf',
-    competencyDesc: 'Menarik kesimpulan sah dari premis kuantor universal ("Semua") dan kuantor eksistensial ("Sebagian / Sementara / Beberapa") tanpa terjebak over-generalisasi.',
+    title: 'Figural: Serial Gambar (Pola Rotasi & Pergerakan Berurutan)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Figural: Serial',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/TIU SUB DERET GAMBAR.pdf',
+    competencyDesc: 'Mengukur kemampuan melihat pola perubahan dan pergerakan elemen secara berurutan dalam bentuk gambar untuk memprediksi gambar berikutnya.',
     theoryPoints: [
-      'Aturan Universal: Premis "Semua A adalah B" berarti seluruh anggota himpunan A berada di dalam B.',
-      'Aturan Partikular: Jika salah satu premis berupa "Sebagian", maka kesimpulan yang sah WAJIB berbentuk "Sebagian".',
-      'Subjek Individu: Jika "Semua ASN wajib berintegritas" dan "Budi adalah seorang ASN", kesimpulannya mutlak: "Budi pasti berintegritas".'
+      'Lacak Satu Elemen: Fokus pada satu penanda (arah panah atau titik warna), hitung besar sudut rotasinya antar-kotak (+45°, +90°, +135°).',
+      'Arah Putaran: Pastikan apakah elemen berputar searah jarum jam (CW) atau berlawanan arah jarum jam (CCW).'
     ],
-    speedHack: 'Hukum Emas Silogisme: Jika ada satu premis kata "Sebagian/Sementara", kesimpulan PASTI diawali kata "Sebagian/Sementara"!',
-    matchingSubCategories: ['Silogisme & Logika Formal HOTS']
+    speedHack: 'Hitung sudut rotasi dari kotak 1 ke 2, lalu tambahkan sudut yang sama dari kotak 3 untuk mengunci posisi kotak 4.',
+    matchingSubCategories: ['Figural (Serial)']
   },
   {
-    id: 'tiu-silogisme-modus',
+    id: 'tiu-figural-analogi',
     category: 'TIU',
-    title: 'Silogisme: Modus Ponens, Tollens & Kontraposisi',
-    officialScope: 'Kaidah Implikasi (p → q), Invers, Konvers & Kontraposisi (~q → ~p)',
-    sourceDoc: '/doc/MATERI TIU/PENALARAN LOGIS.pdf',
-    competencyDesc: 'Menarik kesimpulan deduktif sah berdasarkan hukum inferensi logika proposisional dan menentukan pernyataan majemuk yang ekivalen.',
+    title: 'Figural: Analogi Gambar (Perbandingan Pola A : B = C : ?)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Figural: Analogi',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/FIGURAL.pdf',
+    competencyDesc: 'Mengukur kemampuan bernalar melalui perbandingan dua gambar yang memiliki aturan transformasi tertentu lalu menerapkan konsep hubungan yang sama pada situasi lain.',
     theoryPoints: [
-      'Modus Ponens: Premis 1: p → q. Premis 2: p. Kesimpulan: q.',
-      'Modus Tollens: Premis 1: p → q. Premis 2: ~q. Kesimpulan: ~p.',
-      'Silogisme Hipotesis: Premis 1: p → q. Premis 2: q → r. Kesimpulan: p → r.',
-      'Kontraposisi: (p → q) secara mutlak EKIVALEN dengan (~q → ~p).'
+      'Identifikasi Aturan Transformasi: Cek perubahan jumlah sisi (+1 atau -1), perubahan warna/arsiran (kosong <-> terisi penuh), dan rotasi.',
+      'Terapkan Simetris: Terapkan aturan yang identik dari pasangan kiri (A -> B) ke pasangan kanan (C -> D).'
     ],
-    speedHack: 'Modus Tollens: Jika P maka Q. Ternyata Tidak Q -> Kesimpulan pasti Tidak P! Kontraposisi: Balik posisi dan balik tanda (P->Q ≡ ~Q->~P).',
-    matchingSubCategories: ['Silogisme & Logika Formal HOTS']
+    speedHack: 'Pisahkan 2 aturan: jumlah sisi dan warna isi. Eliminasi opsi yang hanya benar salah satu sifatnya.',
+    matchingSubCategories: ['Figural (Analogi)']
   },
   {
-    id: 'tiu-analitis-posisi-baris',
+    id: 'tiu-figural-matriks',
     category: 'TIU',
-    title: 'Penalaran Analitis: Posisi Barisan Sebaris 6 Kursi',
-    officialScope: 'Teknik Kunci Slot Duduk & Penggabungan Blok Pasangan Terikat',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB ANALITIS.pdf',
-    competencyDesc: 'Menyusun urutan posisi tempat duduk sebaris 6 calon ASN berdasarkan petunjuk sebelah kiri, kanan, di antara, dan posisi ujung.',
+    title: 'Figural: Penalaran Matriks 3×3 (Perspektif Baris & Kolom)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Figural: Penalaran Matriks',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TIU/FIGURAL.pdf',
+    competencyDesc: 'Mengukur kemampuan memahami pola gambar melalui perspektif baris dan kolom pada matriks 3×3 untuk menentukan elemen yang melengkapi petak kosong.',
     theoryPoints: [
-      'Langkah 1: Gambar 6 garis slot bernomor 1 sampai 6 dari kiri ke kanan.',
-      'Langkah 2: Cari informasi yang memiliki posisi absolut mati (misalnya "Doni duduk di kursi paling kanan").',
-      'Langkah 3: Satukan blok nama yang terikat (misal "Eka tepat di kiri Farah" -> blok [Eka, Farah]; "Bima tepat di kanan Farah" -> blok [Eka, Farah, Bima]).',
-      'Langkah 4: Tempatkan blok nama ke slot kosong yang tersisa.'
+      'Baca Per Kolom (Vertikal): Pastikan bentuk dasar bangun yang konsisten pada kolom ke-3.',
+      'Baca Per Baris (Horizontal): Cek atribut gaya (hitam penuh vs garis tepi, ada/tidaknya titik penanda) yang berlaku pada baris ke-3.'
     ],
-    speedHack: 'Kunci posisi ujung terlebih dahulu, lalu gabungkan nama-nama yang berdampingan menjadi satu kesatuan blok.',
-    matchingSubCategories: ['Penalaran Analitik Urutan Baris']
-  },
-  {
-    id: 'tiu-analitis-meja-bundar',
-    category: 'TIU',
-    title: 'Penalaran Analitis: Meja Bundar & Penjadwalan Dinas',
-    officialScope: 'Posisi Melingkar Berhadapan, Arah Jarum Jam & Jadwal Piket 6 Hari',
-    sourceDoc: '/doc/MATERI TIU/KHUSUS SOAL TIU/SOAL TIU ANALITIS.pdf',
-    competencyDesc: 'Menganalisis posisi duduk melingkar 6 orang yang saling berhadapan serta mengunci jadwal piket harian Senin sampai Sabtu.',
-    theoryPoints: [
-      'Meja Bundar 6 Kursi: Posisi berhadapan berselisih 3 kursi (arah jam 12 berhadapan jam 6).',
-      'Arah Pandang Meja Bundar: Orang yang duduk menghadap ke pusat meja memiliki tangan kanan searah jarum jam dan tangan kiri berlawanan arah.',
-      'Penjadwalan Hari: Buat tabel 6 hari (Senin - Sabtu), masukkan hari yang pasti, lalu terapkan syarat selisih hari ("2 hari sebelum").'
-    ],
-    speedHack: 'Gambar lingkaran jam dinding. Kunci posisi jam 12 dan jam 6. Sebelah kanan jam 12 adalah jam 2 (searah jarum jam).',
-    matchingSubCategories: [
-      'Penalaran Analitik Meja Bundar',
-      'Penalaran Analitik Penjadwalan Dinas',
-      'Penalaran Analitik Peringkat Nilai',
-      'Penalaran Analitik Kepanitiaan Bersyarat'
-    ]
-  },
-  {
-    id: 'tiu-pekerja-proyek',
-    category: 'TIU',
-    title: 'Perbandingan Berbalik Nilai: Proyek Terhenti & Pekerja Tambahan',
-    officialScope: 'Formula Kilat 10 Detik Pekerja Tambahan Tanpa Tabel Hari',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB PERBANDING.pdf',
-    competencyDesc: 'Menghitung jumlah pekerja tambahan yang harus direkrut agar proyek selesai tepat waktu setelah sempat terhenti beberapa hari.',
-    theoryPoints: [
-      'Konsep Dasar: Beban pekerjaan tetap sama. Pekerja Awal × Hari Total = (Pekerja Awal × Hari Kerja) + ((Pekerja Awal + Tambahan) × Sisa Hari).',
-      'Formula Kilat BKN: Tambahan Pekerja = (Pekerja Awal × Hari Terhenti / Libur) ÷ Sisa Hari Kerja.',
-      'Sisa Hari = Hari Total Rencana - Hari Sudah Bekerja - Hari Terhenti.'
-    ],
-    speedHack: 'Rumus 10 Detik: (Awal × Libur) ÷ Sisa Hari. Langsung dapat hasilnya tanpa menghitung total beban hari!',
-    matchingSubCategories: ['Perbandingan Berbalik Nilai (Proyek)']
-  },
-  {
-    id: 'tiu-kecepatan-papasan',
-    category: 'TIU',
-    title: 'Kecepatan, Jarak & Waktu: Berpapasan & Menyusul',
-    officialScope: 'Waktu Berpapasan Berlawanan, Menyusul Searah & V Rata-Rata',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB JARAK, WAKTU, KECEPATAN.pdf',
-    competencyDesc: 'Menguasai perhitungan waktu tempuh mobil dinas berpapasan berlawanan arah, menyusul dengan selisih waktu keberangkatan, dan kecepatan rata-rata bolak-balik.',
-    theoryPoints: [
-      '1. Berpapasan Berlawanan Arah: Waktu t = Jarak Total S ÷ (V1 + V2).',
-      '2. Menyusul Searah: Waktu t = Selisih Jarak yang Sudah Ditempuh Awal ÷ (V2 - V1).',
-      '3. Kecepatan Rata-Rata Bolak-Balik: V_rata = (2 × V1 × V2) ÷ (V1 + V2).'
-    ],
-    speedHack: 'Berpapasan = Jarak dibagi JUMLAH kecepatan. Menyusul = Selisih Jarak dibagi SELISIH kecepatan. Rata-rata pulang-pergi = 2ab/(a+b).',
-    matchingSubCategories: [
-      'Kecepatan Berpapasan Berlawanan Arah',
-      'Kecepatan Menyusul Searah',
-      'Kecepatan Rata-Rata Bolak-Balik'
-    ]
-  },
-  {
-    id: 'tiu-figural-spasial',
-    category: 'TIU',
-    title: 'Logika Figural: Rotasi Derajat Spasial Matriks 3×3',
-    officialScope: 'Perubahan Sudut, Pencerminan & Pola Transformasi Gambar',
-    sourceDoc: '/doc/MATERI TIU/FIGURAL.pdf',
-    competencyDesc: 'Mengukur ketajaman visual dalam mendeteksi akumulasi perputaran sudut figural searah atau berlawanan jarum jam pada matriks kotak 3×3.',
-    theoryPoints: [
-      'Perpindahan Matriks Horizontal: Dari kolom 1 ke kolom 3 terjadi 2 kali rotasi.',
-      'Arah Perputaran: Searah jarum jam (Utara -> Timur -> Selatan -> Barat); Berlawanan jarum jam (Utara -> Barat -> Selatan -> Timur).'
-    ],
-    speedHack: 'Fokus pada satu titik jangkar (misal ujung mata panah). Hitung kelipatan rotasi: Langkah ke-3 = Rotasi Awal + 2×(Besar Rotasi).',
-    matchingSubCategories: ['Logika Figural & Rotasi Spasial']
+    speedHack: 'Gunakan aturan silang: bentuk dari Kolom 3 + warna/atribut dari Baris 3 = Jawaban Mutlak.',
+    matchingSubCategories: ['Figural (Penalaran Matriks)']
   },
 
   // ==========================================
-  // TKP: TES KARAKTERISTIK PRIBADI (8 KISI-KISI DARI VAULT DOC)
+  // TKP — KEPMENPAN-RB NO. 674 TAHUN 2026 (6 ASPEK RESMI)
   // ==========================================
   {
-    id: 'tkp-pelayanan-publik-kepuasan',
+    id: 'tkp-pelayanan-publik',
     category: 'TKP',
-    title: 'Pelayanan Publik: Kepuasan Pemohon & Tanggap Antrean',
-    officialScope: 'PermenPAN-RB No. 321 — Keramahan, Ketepatan Waktu & Sikap Solutif',
-    sourceDoc: '/doc/MATERI TKP/TKP Pelayanan Publik.pdf',
-    competencyDesc: 'Menilai kemampuan memberikan pelayanan prima kepada masyarakat tanpa membeda-bedakan status sosial dan tanggap mengatasi antrean menumpuk.',
+    title: 'Pelayanan Publik: Ramah, Cekatan, Tanpa Pamrih & Perbaikan',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Aspek TKP 1: Pelayanan Publik',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TKP/TKP Pelayanan Publik.pdf',
+    competencyDesc: 'Menilai kemampuan memberikan pelayanan terbaik kepada publik melalui sikap ramah, respons cekatan, pelayanan tanpa pamrih (anti-suap), dan perbaikan kualitas berkelanjutan.',
     theoryPoints: [
-      'Kriteria Skor 5: Proaktif menghampiri pemohon, menawarkan bantuan langsung, transparan menginformasikan kendala teknis, dan menyiapkan solusi alternatif.',
-      'Kriteria Skor 1-2: Bersikap pasif menunggu instruksi, menyalahkan sistem jaringan, atau bersikap ketus kepada pemohon.'
+      'Prioritas Pemohon & Kendala Teknis: Beri solusi nyata (antrean cadangan, pendampingan lansia/disabilitas) daripada sekadar menyuruh menunggu.',
+      'Tanpa Pamrih: Tolak halus namun tegas segala bentuk uang terima kasih atau gratifikasi layanan.'
     ],
-    speedHack: 'Kunci Skor 5: "Tindakan Konkret Cepat Selesai + Empati Bahasa Santun + Kepuasan Pemohon Nomor Satu".',
+    speedHack: 'Skor 5 Pelayanan Publik = Turun tangan langsung mendampingi/memberi solusi darurat + ramah + tolak imbalan.',
     matchingSubCategories: ['Pelayanan Publik']
   },
   {
-    id: 'tkp-pelayanan-inklusif',
+    id: 'tkp-jejaring-kerja',
     category: 'TKP',
-    title: 'Pelayanan Publik: Inklusivitas Lansia & Penyandang Disabilitas',
-    officialScope: 'Pelayanan Berkeadilan Sosial & Perlindungan Kelompok Rentan',
-    sourceDoc: '/doc/MATERI TKP/BONGKAR SEMUA SOAL TKP.pdf',
-    competencyDesc: 'Menguji kepekaan nurani dalam mendahulukan dan mendampingi pemohon dari kelompok rentan (lansia, ibu hamil, disabilitas) di loket pelayanan.',
+    title: 'Jejaring Kerja: Kolaborasi Internal, Eksternal & Mediasi',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Aspek TKP 2: Jejaring Kerja',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TKP/TKP Jejaring Kerja.pdf',
+    competencyDesc: 'Menilai kemampuan membangun dan memelihara kolaborasi internal serta eksternal yang mendorong peran aktif berbagai pihak demi tujuan organisasi.',
     theoryPoints: [
-      'Kriteria Skor 5: Turun langsung dari balik loket untuk menuntun dan mendampingi warga lansia/disabilitas mengisi formulir hingga berkas tuntas.',
-      'Kriteria Skor 1-2: Menyuruh pemohon lansia membaca sendiri panduan teknis yang rumit di dinding.'
+      'Rekan Tim Pasif: Ajak berdiskusi empat mata secara empatik, cari kendalanya, dan dampingi tanpa mengambil alih seluruh tanggung jawabnya.',
+      'Konflik Rapat: Jadilah mediator netral yang merumuskan titik temu sinergi bagi target instansi.'
     ],
-    speedHack: 'Jika ada pemohon lansia/disabilitas kesulitan: Pilihan Skor 5 selalu berupa pendampingan langsung dengan penuh kesabaran!',
-    matchingSubCategories: ['Pelayanan Publik']
+    speedHack: 'Skor 5 Jejaring Kerja = Ajak bicara empat mata / mediasi netral / petakan kompetensi bersama.',
+    matchingSubCategories: ['Jejaring Kerja']
   },
   {
-    id: 'tkp-jejaring-mediasi',
+    id: 'tkp-sosial-budaya',
     category: 'TKP',
-    title: 'Jejaring Kerja: Mediasi Konflik Rapat & Komunikasi Asertif',
-    officialScope: 'Sinergi Antar-Divisi, Negosiasi Titik Temu & Kolaborasi Tim',
-    sourceDoc: '/doc/MATERI TKP/TKP Jejaring Kerja.pdf',
-    competencyDesc: 'Menilai kematangan kepemimpinan dalam meredakan perdebatan sengit saat rapat dinas dan merumuskan titik temu yang menguntungkan instansi.',
+    title: 'Sosial Budaya: Hubungan Sosial Positif & Inklusivitas',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Aspek TKP 3: Sosial Budaya',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TKP/TKP Sosial Budaya.pdf',
+    competencyDesc: 'Menilai kemampuan membangun hubungan sosial positif berlandaskan penghargaan terhadap keragaman latar belakang sosial budaya untuk mewujudkan komunitas harmonis.',
     theoryPoints: [
-      'Kriteria Skor 5: Bertindak sebagai mediator netral, membedah kelebihan kedua opsi usulan, dan mengintegrasikan kekuatan ide kedua pihak.',
-      'Kriteria Skor 1-2: Memihak pejabat yang lebih senior atau memilih diam bersikap pasif (cuek).'
+      'Mutasi Daerah Baru/3T: Terbuka mempelajari adat/bahasa lokal dan bersilaturahmi dengan masyarakat tanpa mengisolasi diri.',
+      'Inklusivitas Kerja: Merangkul rekan kerja minoritas atau pegawai baru agar tercipta ruang kerja hangat.'
     ],
-    speedHack: 'Kunci Skor 5: "Jembatani Perbedaan + Ambil Esensi Terbaik Kedua Pihak + Satukan Dalam Kepentingan Bersama".',
-    matchingSubCategories: ['Jejaring Kerja & Kolaborasi']
+    speedHack: 'Skor 5 Sosial Budaya = Aktif berbaur, menghargai tradisi setempat, dan merangkul semua kalangan tanpa eksklusivitas.',
+    matchingSubCategories: ['Sosial Budaya']
   },
   {
-    id: 'tkp-jejaring-anggota-pasif',
+    id: 'tkp-adaptasi-tik',
     category: 'TKP',
-    title: 'Jejaring Kerja: Membina Rekan Tim yang Pasif / Lambat',
-    officialScope: 'Pemberdayaan Rekan Kerja & Pembagian Beban Tugas Proporsional',
-    sourceDoc: '/doc/MATERI TKP/TKP Jejaring Kerja.pdf',
-    competencyDesc: 'Mengukur empati manajerial dalam mengidentifikasi hambatan kerja rekan satu tim tanpa mengambil alih seluruh tugasnya (anti-hero syndrome).',
+    title: 'Adaptasi Perkembangan TIK: Digitalisasi Etis & Keamanan',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Aspek TKP 4: Adaptasi Perkembangan TIK',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TKP/TKP TIK.pdf',
+    competencyDesc: 'Menilai kemampuan menyesuaikan diri terhadap perkembangan TIK melalui pemanfaatan teknologi secara bijak untuk mempermudah tugas dengan tetap mematuhi prinsip etis dan keamanan.',
     theoryPoints: [
-      'Kriteria Skor 5: Mengajak berdiskusi santai empat mata, menanyakan kendala teknis yang dihadapi, lalu memberikan bimbingan pendampingan.',
-      'Kriteria Skor 1-2: Langsung melaporkan ke atasan agar diberi surat peringatan atau membiarkan tugas terbengkalai.'
+      'Transformasi Digital: Buat panduan ringkas dan latih rekan senior alih-alih mengerjakan terus untuk mereka atau membiarkan cara manual.',
+      'Etika & Keamanan Siber: Jangan klik tautan phishing, amankan kredensial, dan laporkan ke Tim CSIRT / IT dinas.'
     ],
-    speedHack: 'Jangan langsung lapor bos (itu bukan kerja tim)! Dekati rekan tersebut secara empatik dan bantu selesaikan hambatannya bersama.',
-    matchingSubCategories: ['Jejaring Kerja & Kolaborasi']
+    speedHack: 'Skor 5 Adaptasi TIK = Antusias adopsi teknologi + mengajari rekan + patuh etika & keamanan data (CSIRT).',
+    matchingSubCategories: ['Adaptasi Perkembangan TIK']
   },
   {
-    id: 'tkp-sosial-budaya-3t',
+    id: 'tkp-profesionalisme',
     category: 'TKP',
-    title: 'Sosial Budaya: Adaptasi di Daerah 3T & Kearifan Lokal',
-    officialScope: 'Penempatan Wilayah Terluar, Menghormati Adat & Mengatasi Etnosentrisme',
-    sourceDoc: '/doc/MATERI TKP/TKP Sosial Budaya.pdf',
-    competencyDesc: 'Menilai fleksibilitas sosial dan keterbukaan budaya saat bertugas di daerah perbatasan/terpencil dengan adat istiadat yang berbeda dari daerah asal.',
+    title: 'Profesionalisme: Keahlian, Akuntabilitas, Integritas & Efisiensi',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Aspek TKP 5: Profesionalisme',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TKP/TKP Profesionalisme.pdf',
+    competencyDesc: 'Menilai kemampuan menampilkan keahlian bidang, mengedepankan akuntabilitas serta integritas, dan menunjukkan komitmen perbaikan kinerja dalam organisasi.',
     theoryPoints: [
-      'Kriteria Skor 5: Menunjukkan antusiasme mempelajari bahasa dan adat lokal, bersilaturahmi dengan tetua adat, serta berbaur dalam tradisi masyarakat.',
-      'Kriteria Skor 1-2: Membatasi pergaulan hanya dengan sesama rekan perantau sedaerah atau memaksakan budaya asal.'
+      'Manajemen Prioritas: Analisis urgensi tugas, komunikasikan tenggat secara sopan, dan tuntaskan semua amanah tanpa mengorbankan kualitas.',
+      'Inovasi Prosedur: Usulkan penyederhanaan alur kerja terukur kepada pimpinan alih-alih memangkas verifikasi sepihak.'
     ],
-    speedHack: 'Kunci Skor 5: "Di mana bumi dipijak, di situ langit dijunjung" — Selalu hormati norma lokal dan jadilah perekat kebersamaan.',
-    matchingSubCategories: ['Sosial Budaya & Keberagaman']
+    speedHack: 'Skor 5 Profesionalisme = Fokus solusi terukur + komunikasi transparan + patuh SOP + tuntaskan tanggung jawab.',
+    matchingSubCategories: ['Profesionalisme']
   },
   {
-    id: 'tkp-tik-adopsi-siber',
+    id: 'tkp-anti-radikalisme',
     category: 'TKP',
-    title: 'Teknologi Informasi: Adopsi Cloud & Kewaspadaan CSIRT',
-    officialScope: 'Transformasi Digital Perkantoran, Keamanan Kredensial & Anti-Phishing',
-    sourceDoc: '/doc/MATERI TKP/TKP TIK.pdf',
-    competencyDesc: 'Mengukur inisiatif digitalisasi, kesediaan membuat panduan aplikasi bagi rekan senior, serta kesadaran siber menolak tautan email phishing.',
+    title: 'Anti Radikalisme: Tolak Kekerasan, Pemaksaan & Jaga Kebangsaan',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Aspek TKP 6: Anti Radikalisme',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & /doc/MATERI TKP/TKP Anti Radikalisme.pdf',
+    competencyDesc: 'Menilai kemampuan berpikir dan bertindak bijak, menolak segala bentuk kekerasan dan pemaksaan kehendak atas keyakinan pribadi, serta menerima perbedaan dalam bingkai ideologi bangsa.',
     theoryPoints: [
-      'Kriteria Skor 5: Proaktif membuat panduan ringkas visual dan segera melaporkan temuan tautan phishing mencurigakan kepada tim IT/CSIRT dinas.',
-      'Kriteria Skor 1-2: Mengabaikan rekan senior yang kesulitan menggunakan aplikasi atau mengklik tautan berbahaya secara sembarangan.'
+      'Provokasi Grup Kerja: Sikapi tenang, jangan sebarkan ulang, ingatkan netralitas & Pancasila, lalu laporkan melalui jalur resmi/inspektorat.',
+      'Tolak Eksklusivisme Tim: Tegaskan prinsip persatuan dan profesionalitas pelayanan publik tanpa membeda-bedakan keyakinan.'
     ],
-    speedHack: 'Kunci Skor 5: Cepat tanggap teknologi + Rangkul rekan yang gaptek + Waspada proteksi kata sandi kedinasan!',
-    matchingSubCategories: ['Teknologi Informasi & Komunikasi']
-  },
-  {
-    id: 'tkp-profesionalisme-prioritas',
-    category: 'TKP',
-    title: 'Profesionalisme: Manajemen Skala Prioritas & Deadline',
-    officialScope: 'Tanggung Jawab Penuntasan Tugas, Efisiensi Waktu & Lembur Darurat',
-    sourceDoc: '/doc/MATERI TKP/TKP Profesionalisme.pdf',
-    competencyDesc: 'Menilai kedewasaan dalam memilah mana tugas mendesak-penting, bertanggung jawab penuh atas tugas utama, dan tidak menunda pekerjaan.',
-    theoryPoints: [
-      'Kriteria Skor 5: Memetakan matriks Eisenhower (mendesak & penting), menyelesaikan tugas pokok tepat waktu, lalu membantu divisi lain secara proporsional.',
-      'Kriteria Skor 1-2: Menolak mentah-mentah permintaan atasan atau meninggalkan laporan dinas terbengkalai.'
-    ],
-    speedHack: 'Kunci Skor 5: "Komunikasikan batas waktu secara santun + Selesaikan tugas prioritas utama lebih dulu + Berikan solusi cepat untuk tugas darurat".',
-    matchingSubCategories: ['Profesionalisme & Anti-Radikalisme']
-  },
-  {
-    id: 'tkp-anti-radikalisme-netralitas',
-    category: 'TKP',
-    title: 'Anti-Radikalisme: Netralitas ASN & Komitmen Kebangsaan',
-    officialScope: 'Ketegasan Menolak Ujaran Kebencian & Kepatuhan Netralitas Politik',
-    sourceDoc: '/doc/MATERI TKP/TKP Anti Radikalisme.pdf',
-    competencyDesc: 'Menilai keteguhan sikap menolak narasi perpecahan di media sosial/grup kantor dan komitmen menjaga netralitas ASN di masa pemilu/pilkada.',
-    theoryPoints: [
-      'Kriteria Skor 5: Menolak secara tegas narasi intoleransi, mengingatkan rekan kerja tentang sumpah netralitas ASN, dan melapor ke pimpinan jika ada pelanggaran berat.',
-      'Kriteria Skor 1-2: Ikut menyebarkan ujaran kebencian atau bersikap apatis membiarkan radikalisme berkembang.'
-    ],
-    speedHack: 'Pilihan Skor 5: Tegas tolak ujaran intoleran + Ingatkan etika ASN + Laporkan secara berjenjang ke inspektorat.',
-    matchingSubCategories: ['Profesionalisme & Anti-Radikalisme']
+    speedHack: 'Skor 5 Anti Radikalisme = Tegas & tenang + tidak ikut emosi/diam saja + lapor jalur resmi + jaga persatuan.',
+    matchingSubCategories: ['Anti Radikalisme']
   },
 
   // ==========================================
-  // SKB TI: PRANATA KOMPUTER (8 KISI-KISI TEKNIS DARI VAULT DOC)
+  // SKB TI / PRANATA KOMPUTER (TAHAP SKB — BOBOT 60% PERMENPAN-RB 18/2026)
   // ==========================================
   {
     id: 'skb-subnetting-cidr',
     category: 'SKB_TI',
-    title: 'Jaringan Komputer: Subnetting IPv4 CIDR /24 s.d. /30',
-    officialScope: 'Perhitungan Host Valid, Subnet Mask Desimal Bertitik & Network ID',
-    sourceDoc: '/doc/MATERI TIU 2/SEMUA MATERI TIU.pdf',
-    competencyDesc: 'Menguasai perhitungan alokasi blok IP kedinasan, penentuan broadcast address, dan efisiensi prefix CIDR jaringan LAN pemerintah.',
+    title: 'SKB TI: Jaringan Komputer & Subnetting IPv4 CIDR',
+    officialScope: 'PermenPAN-RB No. 18/2026 — Materi SKB Jabatan Fungsional Pranata Komputer',
+    sourceDoc: 'PermenPAN-RB 18/2026 & Materi SKB TI / Prakom',
+    competencyDesc: 'Menghitung alokasi IP jaringan dinas, jumlah host valid, subnet mask desimal, serta segmen VLAN pada infrastruktur jaringan pemerintahan.',
     theoryPoints: [
-      'Konsep CIDR: /24 (254 host, .0); /25 (126 host, .128); /26 (62 host, .192); /27 (30 host, .224); /28 (14 host, .240); /29 (6 host, .248); /30 (2 host point-to-point, .252).',
-      'Host Valid = 2^(32 - prefix) - 2 (karena 1 IP untuk Network Address dan 1 IP untuk Broadcast Address).',
-      'Subnet Mask Oktet Terakhir = 256 - 2^(32 - prefix).'
+      'Rumus Host Valid: 2^(32 - prefix) - 2 (dikurangi Network ID dan Broadcast ID).',
+      'Subnet Mask: /24 (.0), /25 (.128), /26 (.192), /27 (.224), /28 (.240), /29 (.248), /30 (.252).'
     ],
-    speedHack: 'Hafalkan blok kelipatan 2: /27=32 (host 30), /28=16 (host 14), /29=8 (host 6), /30=4 (host 2). Nilai mask = 256 - total IP.',
+    speedHack: 'Hafalkan /27 = 30 host (.224); /28 = 14 host (.240); /29 = 6 host (.248); /30 = 2 host (.252).',
     matchingSubCategories: ['Jaringan Komputer & Subnetting CIDR']
   },
   {
-    id: 'skb-osi-tcpip-routing',
+    id: 'skb-keamanan-siber',
     category: 'SKB_TI',
-    title: 'Infrastruktur Jaringan: Model 7 Layer OSI, VLAN & Routing',
-    officialScope: 'Arsitektur Jaringan SPBE, Routing Statis/Dinamis (OSPF, BGP) & DNS',
-    sourceDoc: '/doc/MATERI TIU 2/SEMUA TTG TIU.pdf',
-    competencyDesc: 'Menguasai konsep fungsi tiap lapisan OSI (Physical s.d. Application), protokol TCP/IP, segmentasi VLAN 802.1Q, serta resolusi DNS dinas.',
+    title: 'SKB TI: Keamanan Informasi, Kriptografi & OWASP',
+    officialScope: 'PermenPAN-RB No. 18/2026 — Pengamanan Sistem Informasi SPBE',
+    sourceDoc: 'PermenPAN-RB 18/2026 & Materi SKB TI / Prakom',
+    competencyDesc: 'Menguasai pilar CIA Triad, standar ISO/IEC 27001, kriptografi asimetris, Zero Trust Architecture, serta mitigasi SQL Injection dan XSS.',
     theoryPoints: [
-      'Layer OSI: 1. Physical (Kabel/Bit); 2. Data Link (MAC, Switch, Frame); 3. Network (IP, Router, Packet); 4. Transport (TCP/UDP, Port); 5. Session; 6. Presentation (SSL/Enkripsi); 7. Application (HTTP/DNS).',
-      'VLAN (Virtual LAN): Membagi domain siaran (broadcast domain) secara logis pada switch managed layer 2/3.',
-      'Protokol Inti: TCP (connection-oriented andal) vs UDP (connectionless cepat).'
+      'CIA Triad: Confidentiality (enkripsi), Integrity (hashing SHA-256), Availability (anti-DDoS & failover).',
+      'Mitigasi OWASP: SQL Injection -> Prepared Statements; XSS -> Output Encoding & CSP.'
     ],
-    speedHack: 'Hafalan 7 Layer (Bawah ke Atas): "Please Do Not Throw Sausage Pizza Away" (Physical, DataLink, Network, Transport, Session, Presentation, Application).',
-    matchingSubCategories: ['Jaringan Komputer & Subnetting CIDR']
-  },
-  {
-    id: 'skb-keamanan-cia-triad',
-    category: 'SKB_TI',
-    title: 'Keamanan Siber: Pilar CIA Triad & Standar ISO/IEC 27001',
-    officialScope: 'Kerahasiaan (Confidentiality), Keutuhan (Integrity) & Ketersediaan (Availability)',
-    sourceDoc: '/doc/MATERI TIU 2/TIU SUB ARITMATIKA DAN GEOMETRI.pdf',
-    competencyDesc: 'Menganalisis implementasi sistem manajemen keamanan informasi (SMKI) SPBE berdasarkan prinsip confidentiality, integrity, dan availability.',
-    theoryPoints: [
-      'Confidentiality: Menjamin data sensitif hanya dapat dibaca oleh pihak berwenang via enkripsi dan RBAC (Role-Based Access Control).',
-      'Integrity: Menjamin data tidak dimodifikasi secara ilegal via algoritma hashing (SHA-256) dan digital signature.',
-      'Availability: Menjamin layanan portal selalu siap diakses tanpa downtime via redundansi server, failover cluster, dan proteksi anti-DDoS.'
-    ],
-    speedHack: 'Confidentiality = Cegah Bocor; Integrity = Cegah Modifikasi (Hash); Availability = Cegah Server Down (DDoS).',
+    speedHack: 'Enkripsi = Confidentiality; Hash = Integrity; Prepared Statements = Anti SQLi; Never Trust Always Verify = Zero Trust.',
     matchingSubCategories: ['Keamanan Informasi & Kriptografi SPBE']
   },
   {
-    id: 'skb-kriptografi-siber',
+    id: 'skb-basis-data',
     category: 'SKB_TI',
-    title: 'Kriptografi & Mitigasi Serangan Siber (OWASP Top 10)',
-    officialScope: 'Kriptografi Simetris (AES) vs Asimetris (RSA), SQLi, XSS & Ransomware',
-    sourceDoc: '/doc/MATERI TIU 2/TIU.pdf',
-    competencyDesc: 'Menguasai enkripsi transmisi data SSL/TLS, algoritma asimetris public-private key, serta mitigasi celah keamanan aplikasi web pemerintah.',
+    title: 'SKB TI: Basis Data Relasional, Normalisasi & SQL',
+    officialScope: 'PermenPAN-RB No. 18/2026 — Perancangan & Optimasi Basis Data',
+    sourceDoc: 'PermenPAN-RB 18/2026 & Materi SKB TI / Prakom',
+    competencyDesc: 'Menguasai normalisasi 1NF-3NF, properti transaksi ACID, indeks B-Tree, operasi JOIN, dan integritas referensial Foreign Key.',
     theoryPoints: [
-      'Kriptografi Simetris: Menggunakan 1 kunci yang sama untuk enkripsi dan dekripsi (AES, DES). Cepat untuk enkripsi data massal.',
-      'Kriptografi Asimetris: Menggunakan sepasang kunci: Public Key (enkripsi) dan Private Key (dekripsi) seperti RSA dan ECC.',
-      'SQL Injection (SQLi): Serangan injeksi perintah basis data pada form web. Mitigasi: Gunakan Prepared Statements / Parameterized Queries.'
+      'Normalisasi: 1NF (atomik), 2NF (bebas partial dependency), 3NF (bebas transitive dependency).',
+      'ACID & Indexing: Atomicity (All-or-Nothing) dan B-Tree untuk mempercepat pencarian WHERE/RANGE.'
     ],
-    speedHack: 'SSL/TLS di web = Kriptografi Asimetris. Mitigasi SQL Injection = Selalu gunakan Prepared Statements (hindari concate SQL mentah)!',
-    matchingSubCategories: ['Keamanan Informasi & Kriptografi SPBE']
-  },
-  {
-    id: 'skb-normalisasi-basis-data',
-    category: 'SKB_TI',
-    title: 'Basis Data: Normalisasi Skema Relasional 1NF, 2NF & 3NF',
-    officialScope: 'Penghilangan Redundansi, Partial Dependency & Transitive Dependency',
-    sourceDoc: '/doc/MATERI TIU 2/SEMUA MATERI TIU.pdf',
-    competencyDesc: 'Merancang arsitektur basis data relasional SPBE yang optimal dan bebas anomali pembaruan (update, delete, insert anomaly).',
-    theoryPoints: [
-      '1NF (Bentuk Normal Pertama): Setiap sel tabel harus bernilai atomik (tidak boleh ada repeating groups / array nilai berganda).',
-      '2NF (Bentuk Normal Kedua): Memenuhi 1NF dan tidak ada ketergantungan fungsional sebagian (partial dependency) terhadap primary key komposit.',
-      '3NF (Bentuk Normal Ketiga): Memenuhi 2NF dan tidak ada ketergantungan transitif (atribut non-key tidak boleh bergantung pada atribut non-key lainnya).'
-    ],
-    speedHack: '1NF = Nilai Atomik; 2NF = Hilangkan Ketergantungan Parsial; 3NF = Hilangkan Ketergantungan Transitif antar-kolom non-kunci.',
+    speedHack: '1NF = Atomik; 2NF = Bebas Parsial; 3NF = Bebas Transitif; ACID Atomicity = Rollback penuh jika gagal.',
     matchingSubCategories: ['Basis Data Relasional & Normalisasi SQL']
   },
   {
-    id: 'skb-acid-indexing-sql',
+    id: 'skb-rpl-devops',
     category: 'SKB_TI',
-    title: 'Basis Data: Transaksi ACID, Indexing B-Tree & Query JOIN',
-    officialScope: 'Atomicity, Consistency, Isolation, Durability & Optimasi Query SQL',
-    sourceDoc: '/doc/MATERI TIU 2/ARITMATIKA.pdf',
-    competencyDesc: 'Menguasai jaminan keandalan transaksi finansial/administrasi database pemerintah dan percepatan query SELECT via index.',
+    title: 'SKB TI: Rekayasa Perangkat Lunak, REST API & DevOps',
+    officialScope: 'PermenPAN-RB No. 18/2026 — Pengembangan & Deployment Aplikasi',
+    sourceDoc: 'PermenPAN-RB 18/2026 & Materi SKB TI / Prakom',
+    competencyDesc: 'Menguasai status kode HTTP (401 vs 403), Agile Scrum, Docker containerization, CI/CD pipeline, Git workflow, dan arsitektur Microservices.',
     theoryPoints: [
-      'Atomicity: Transaksi dieksekusi tuntas seluruhnya atau dibatalkan sama sekali (All or Nothing via Commit/Rollback).',
-      'Consistency: Data harus valid sesuai batasan skema sebelum dan sesudah transaksi.',
-      'Isolation: Transaksi konkuren yang berjalan bersamaan tidak boleh saling mengganggu.',
-      'Durability: Data yang sudah di-commit tersimpan permanen di media disk tahan crash server.',
-      'B-Tree Index: Struktur pohon berimbang untuk mempercepat pencarian data dengan kompleksitas O(log n).'
+      'HTTP Auth: 401 Unauthorized (belum login/token invalid) vs 403 Forbidden (sudah login tapi tidak punya izin role).',
+      'DevOps: Docker mengisolasi aplikasi + dependensi; CI/CD mengotomasi pengujian & rilis.'
     ],
-    speedHack: 'Atomicity = All or Nothing (Gagal = Rollback!). Index B-Tree = Percepat pencarian klausa WHERE kolom penting.',
-    matchingSubCategories: ['Basis Data Relasional & Normalisasi SQL']
-  },
-  {
-    id: 'skb-agile-git-devops',
-    category: 'SKB_TI',
-    title: 'Rekayasa Perangkat Lunak: Agile Scrum, Git & Docker Container',
-    officialScope: 'Sprint, Backlog, Git Rebase vs Merge, Containerization & CI/CD',
-    sourceDoc: '/doc/MATERI TIU 2/SEMUA TTG TIU.pdf',
-    competencyDesc: 'Menguasai siklus pengembangan software modern pemerintah, kolaborasi kode tim via Git branching, dan containerization aplikasi.',
-    theoryPoints: [
-      'Agile Scrum: Siklus sprint 1-4 minggu, product backlog, sprint review, daily standup rapat 15 menit.',
-      'Git Workflow: git merge membuat merge commit baru; git rebase memindahkan basis commit agar riwayat komit tetap linier dan rapi.',
-      'Docker Container: Mengisolasi aplikasi beserta pustaka dependensinya di atas kernel OS host tanpa perlu overhead guest OS penuh seperti VM.'
-    ],
-    speedHack: 'Rebase = Riwayat komit tetap linier rapi. Docker = Ringan & portabel karena berbagi kernel OS induk.',
+    speedHack: '401 = Belum login; 403 = Dilarang akses role; PUT/DELETE = Idempotent.',
     matchingSubCategories: ['Rekayasa Perangkat Lunak & DevOps']
   },
   {
-    id: 'skb-rest-api-spbe',
+    id: 'skb-spbe-regulasi',
     category: 'SKB_TI',
-    title: 'Integrasi Web & Tata Kelola SPBE: REST API & Perpres 95/2018',
-    officialScope: 'HTTP Status Codes, Interoperabilitas Satu Data & Manajemen Risiko',
-    sourceDoc: '/doc/MATERI TIU 2/RUMUS SERBA CEPAT.pdf',
-    competencyDesc: 'Menguasai standar pertukaran data API antar-instansi pemerintah serta regulasi nasional Arsitektur SPBE dan Satu Data Indonesia.',
+    title: 'SKB TI: Tata Kelola SPBE, Satu Data & UU PDP',
+    officialScope: 'PermenPAN-RB No. 18/2026 — Regulasi TIK Pemerintahan Nasional',
+    sourceDoc: 'PermenPAN-RB 18/2026 & Perpres 95/2018, Perpres 39/2019, UU 27/2022',
+    competencyDesc: 'Menguasai payung hukum SPBE (Perpres 95/2018), Satu Data Indonesia (Perpres 39/2019), Pelindungan Data Pribadi (UU 27/2022), Manajemen Risiko SPBE, CSIRT, dan SLA.',
     theoryPoints: [
-      'HTTP Status Codes: 200 (OK), 201 (Created), 400 (Bad Request), 401 (Unauthorized / Butuh Login), 403 (Forbidden / Tidak Ada Izin Akses), 404 (Not Found), 500 (Server Error).',
-      'Perpres No. 95 Tahun 2018: Landasan hukum utama penyelenggaraan Sistem Pemerintahan Berbasis Elektronik (SPBE).',
-      'Perpres No. 39 Tahun 2019: Tata kelola Satu Data Indonesia (prinsip interoperabilitas, standar data, metadata baku).'
+      'Regulasi Inti: Perpres 95/2018 (SPBE), Perpres 39/2019 (Satu Data), UU 27/2022 (UU PDP), PermenPANRB 5/2020 (Manajemen Risiko).',
+      'Operasional: Interoperabilitas data antar-instansi dan CSIRT untuk respons insiden siber.'
     ],
-    speedHack: '401 = Butuh Login (Unauthenticated); 403 = Akun Tidak Berwenang (Unauthorized); Perpres 95/2018 = SPBE; Perpres 39/2019 = Satu Data.',
-    matchingSubCategories: [
-      'Rekayasa Perangkat Lunak & DevOps',
-      'Tata Kelola SPBE & Regulasi TIK Nasional'
-    ]
-  },
-
-  // ==========================================
-  // TOPIC EKSPANSI VAULT DOKUMEN /DOC (8 TOPIK TAMBAHAN)
-  // ==========================================
-  {
-    id: 'twk-uu-asn-berakhlak',
-    category: 'TWK',
-    title: 'Manajemen ASN: UU No. 20 Tahun 2023 & Core Values BerAKHLAK',
-    officialScope: 'UU No. 20/2023, SE MenPAN-RB No. 20/2021 & Netralitas ASN',
-    sourceDoc: '/doc/drive-download-20261112T063556Z-1-001/FUNGSI DAN PERAN ASN.pdf',
-    competencyDesc: 'Menguasai 3 fungsi pokok ASN (Pelaksana Kebijakan Publik, Pelayan Publik, Perekat & Pemersatu Bangsa), sistem meritokrasi, asas netralitas politik, dan 7 pilar Core Values BerAKHLAK.',
-    theoryPoints: [
-      '3 Fungsi Pokok ASN (Pasal 10 UU 20/2023): 1. Pelaksana kebijakan publik; 2. Pelayan publik; 3. Perekat dan pemersatu bangsa.',
-      'Core Values BerAKHLAK: Berorientasi Pelayanan (ramah, cekatan, solutif), Akuntabel (jujur, bertanggung jawab, anti-korupsi), Kompeten (terus belajar), Harmonis (peduli, hargai keberagaman), Loyal (setia NKRI & pimpinan sah), Adaptif (antusias hadapi perubahan digital), Kolaboratif (sinergi lintas instansi).',
-      'Employer Branding ASN: "Bangga Melayani Bangsa".',
-      'Asas Sistem Merit: Pengelolaan ASN berbasis kualifikasi, kompetensi, dan kinerja adil tanpa membedakan latar belakang politik, ras, agama, atau gender.'
-    ],
-    speedHack: 'Fungsi ASN = Kebijakan, Layanan, Persatuan; Core Values = BerAKHLAK; Mutasi & Promosi = Sistem Merit (Kinerja & Kualifikasi, bukan koneksi).',
-    matchingSubCategories: ['Pengamalan 45 Butir Pancasila ASN', 'Integritas & Nilai Anti-Korupsi KPK']
-  },
-  {
-    id: 'twk-wawasan-nusantara',
-    category: 'TWK',
-    title: 'Wawasan Nusantara & Geopolitik: Deklarasi Djuanda 1957',
-    officialScope: 'Deklarasi Djuanda 13 Des 1957, Konvensi UNCLOS 1982 & Konsep Astagatra',
-    sourceDoc: '/doc/MATERI TWK/RANGKUMAN_WAWASAN_KEBANGSAAN.pdf',
-    competencyDesc: 'Menguasai sejarah penetapan batas wilayah kedaulatan laut kepulauan Indonesia, asas negara kepulauan (Archipelagic State), serta komponen Trigatra dan Pancagatra.',
-    theoryPoints: [
-      'Deklarasi Djuanda (13 Des 1957): Menghapus batas laut kolonial 3 mil antarpulau (Ordonansi 1939). Menyatakan bahwa laut di antara dan menghubungkan pulau adalah satu kesatuan NKRI, dengan batas laut teritorial 12 mil laut dari garis pangkal terluar.',
-      'UNCLOS 1982: Konvensi Hukum Laut Internasional PBB yang mengesahkan konsep negara kepulauan Indonesia dan menetapkan Zona Ekonomi Eksklusif (ZEE) sejauh 200 mil laut.',
-      'Astagatra Ketahanan Nasional: Trigatra Statis (Letak Geografis, Keadaan Penduduk, Kekayaan Alam) + Pancagatra Dinamis (Ideologi, Politik, Ekonomi, Sosial Budaya, Pertahanan Keamanan).'
-    ],
-    speedHack: 'Djuanda 1957 = Laut Pemersatu (12 mil); UNCLOS 1982 = Pengakuan Dunia & ZEE (200 mil); Trigatra = Alamiah/Statis; Pancagatra = Sosial/Dinamis.',
-    matchingSubCategories: ['5 Unsur Pokok Bela Negara', 'Sejarah Perjuangan & Tokoh Bangsa']
-  },
-  {
-    id: 'twk-bhinneka-tunggal-ika',
-    category: 'TWK',
-    title: 'Bhinneka Tunggal Ika: Kitab Sutasoma & Integrasi Nasional',
-    officialScope: 'Empat Pilar Kebangsaan — Harmonisasi Keragaman SARA & Resolusi Konflik',
-    sourceDoc: '/doc/MATERI TWK/Empat_Pilar_Kebangsaan.pdf',
-    competencyDesc: 'Memahami asal-usul semboyan Bhinneka Tunggal Ika, faktor pendorong dan penghambat integrasi nasional, serta bahaya primordialisme dan etnosentrisme.',
-    theoryPoints: [
-      'Asal Mula Semboyan: Berasal dari Kitab Sutasoma karya Mpu Tantular era Kerajaan Majapahit abad ke-14 (Raja Hayam Wuruk): "Bhinneka tunggal ika tan hana dharma mangrwa" (Berbeda-beda itu, satu itu, tak ada kebenaran yang mendua).',
-      'Lambang Garuda Pancasila: Dirancang oleh Sultan Hamid II dari Pontianak, disempurnakan Presiden Soekarno, dan diresmikan pada Sidang Kabinet RIS 11 Februari 1950.',
-      'Faktor Penghambat Integrasi: Etnosentrisme (merasa sukunya paling unggul), Primordialisme (ikatan berlebihan thd kedaerahan), dan Chauvinisme (cinta tanah air sempit yang memandang rendah bangsa lain).'
-    ],
-    speedHack: 'Mpu Tantular = Sutasoma; Sultan Hamid II = Perancang Garuda; Suku Unggul = Etnosentrisme; Kedaerahan = Primordialisme; Cinta Buta = Chauvinisme.',
-    matchingSubCategories: ['5 Unsur Pokok Bela Negara']
-  },
-  {
-    id: 'twk-tabel-uud-lembaga',
-    category: 'TWK',
-    title: 'Tabel UUD 1945: Hak Prerogatif Presiden & Hak DPR',
-    officialScope: 'Tabel Praktis UUD 1945 — Pembagian Bab, Pasal & Mekanisme Ketatanegaraan',
-    sourceDoc: '/doc/MATERI TWK/Tabel Praktis UUD 1945.pdf',
-    competencyDesc: 'Menghafal pasal-pasal kunci kewenangan Presiden (Pasal 10 s.d. 16), fungsi DPR (Pasal 20A), pemakzulan (Pasal 7A-7B), dan syarat perubahan pasal UUD (Pasal 37).',
-    theoryPoints: [
-      'Hak Prerogatif Presiden (Pasal 14): Memberikan Grasi & Rehabilitasi dengan pertimbangan MA; Memberikan Amnesti & Abolisi dengan pertimbangan DPR.',
-      'Hak DPR (Pasal 20A ayat 2): Hak Interpelasi (meminta keterangan kebijakan pemerintah), Hak Angket (penyelidikan pelaksanaan UU), dan Hak Menyatakan Pendapat.',
-      'Pasal 37 (Perubahan UUD): Diajukan minimal 1/3 anggota MPR, sidang dihadiri minimal 2/3 anggota MPR, persetujuan minimal 50% + 1 anggota MPR. Khusus bentuk NKRI tidak dapat diubah (Pasal 37 ayat 5).',
-      'Kekuasaan Peradilan (Pasal 24-24C): MK menguji UU thd UUD; MA menguji aturan di bawah UU (PP/Permen) thd UU.'
-    ],
-    speedHack: 'Grasi/Rehabilitasi = Pertimbangan MA; Amnesti/Abolisi = Pertimbangan DPR; Khusus NKRI = Harga mati tidak bisa diubah (Pasal 37 ayat 5).',
-    matchingSubCategories: ['UUD 1945 Pasca Amandemen & Wewenang Lembaga']
-  },
-  {
-    id: 'tiu-peluang-kombinasi',
-    category: 'TIU',
-    title: 'Kaidah Pencacahan: Permutasi, Kombinasi & Jabat Tangan',
-    officialScope: 'Permutasi Urutan, Kombinasi Pemilihan Delegasi & Teori Peluang Dadu/Koin',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB PELUANG.pdf',
-    competencyDesc: 'Membedakan kasus yang memperhatikan urutan (Permutasi) dengan yang tidak memperhatikan urutan (Kombinasi), serta menyelesaikan variasi soal jabat tangan dan delegasi tim.',
-    theoryPoints: [
-      'Permutasi (Urutan penting: Juara I, II, III; Jabatan Ketua-Sekretaris-Bendahara): P(n, r) = n! / (n - r)!',
-      'Permutasi Siklis (Duduk melingkar di meja rapat): P_siklis = (n - 1)!',
-      'Kombinasi (Urutan bebas: Memilih delegasi tim, mengambil kelereng acak): C(n, r) = n! / [r! * (n - r)!]',
-      'Rumus Cepat Jabat Tangan: n orang saling bersalaman = n(n - 1) / 2.',
-      'Peluang Suatu Kejadian: P(A) = n(A) / n(S), dengan rentang 0 <= P(A) <= 1. Komplemen peluang: P(A) + P(A\') = 1.'
-    ],
-    speedHack: 'Jabatan/Urutan = Permutasi (P); Kelompok/Tim/Jabat Tangan = Kombinasi (C); Jabat tangan = n*(n-1)/2.',
-    matchingSubCategories: ['Hitung Cepat (Aljabar Kuadrat Sakti)', 'Penalaran Analitik Urutan Baris']
-  },
-  {
-    id: 'tiu-bruto-neto-tara-bunga',
-    category: 'TIU',
-    title: 'Aritmatika Sosial: Bruto, Neto, Tara & Bunga Tunggal Bank',
-    officialScope: 'Perhitungan Komersial, Persentase Potongan Berat & Bunga Simpanan',
-    sourceDoc: '/doc/MATERI TIU/TIU SUB ARITMATIKA SOSIAL.pdf',
-    competencyDesc: 'Menghitung hubungan Bruto (berat kotor), Neto (berat bersih), dan Tara (berat kemasan), serta menghitung bunga tunggal simpanan dan pinjaman bulanan.',
-    theoryPoints: [
-      'Bruto = Neto + Tara; Neto = Bruto - Tara; Tara = %Tara * Bruto.',
-      'Harga Bayar Bersih = Harga satuan per kg * Neto (Tara tidak boleh dibayar seharga barang!).',
-      'Bunga Tunggal Bank: Bunga = Modal * (Persen Bunga Tahunan / 100) * (Bulan / 12).',
-      'Pajak PPN (menambah biaya beli): Harga Akhir = Harga Pokok + (PPN% * Harga Pokok).',
-      'Pajak PPh (mengurangi penghasilan): Gaji Bersih = Gaji Kotor - (PPh% * Gaji Kotor).'
-    ],
-    speedHack: 'Bruto = Total kotor; Neto = Isi bersih; Tara = Bungkus/Kemasan. Bunga bulanan = Modal * %Bunga * (Bulan/12).',
-    matchingSubCategories: ['Aritmatika Sosial Persentase Untung', 'Hitung Cepat (Diskon Bertingkat)']
-  },
-  {
-    id: 'tiu-perbandingan-compound',
-    category: 'TIU',
-    title: 'Perbandingan Bertingkat 3 Variabel: Pekerja, Waktu & Output',
-    officialScope: 'Compound Proportion — Hubungan Multivariabel Kapasitas Produksi',
-    sourceDoc: '/doc/MATERI TIU/PERBANDINGAN TIU.pdf',
-    competencyDesc: 'Menyelesaikan problem perbandingan yang melibatkan 3 variabel sekaligus: jumlah pekerja, durasi waktu/hari, dan volume output hasil pekerjaan.',
-    theoryPoints: [
-      'Kaidah Universal Compound Proportion: (Pekerja * Waktu) / Hasil Output = Konstan. Rumus: (W1 * T1) / O1 = (W2 * T2) / O2.',
-      'Hubungan Variabel: Pekerja dan waktu berbalik nilai; Pekerja dan output senilai; Waktu dan output senilai.',
-      'Proyek Terhenti di Tengah Jalan: Pekerja Tambahan = (Hari Terhenti * Pekerja Awal) / Sisa Hari Tersedia.'
-    ],
-    speedHack: '(Orang * Hari) / Barang = (Orang * Hari) / Barang. Pekerja Tambahan = (Libur * Orang) / Sisa Hari.',
-    matchingSubCategories: ['Perbandingan Berbalik Nilai (Proyek)', 'Perbandingan Pengisian Pipa Air']
-  },
-  {
-    id: 'tiu-figural-analogi-serial',
-    category: 'TIU',
-    title: 'Logika Figural: Analogi, Ketidaksamaan & Serial Gambar',
-    officialScope: 'Kemampuan Spasial Silabus BKN — Transformasi, Simetri & Seri Pola',
-    sourceDoc: '/doc/MATERI TIU/FIGURAL.pdf',
-    competencyDesc: 'Menganalisis pola transformasi bentuk geometri, perputaran sudut searah/berlawanan jarum jam, penambahan elemen bertahap, dan membedakan 1 gambar ganjil (odd one out).',
-    theoryPoints: [
-      'Analogi Gambar (A : B = C : D): Temukan aturan perubahan bentuk, arsiran, dan rotasi dari A ke B, lalu terapkan identik pada C untuk menemukan D.',
-      'Ketidaksamaan Gambar (Odd One Out): Cari 1 gambar yang menyalahi pola mayoritas (misalnya 4 gambar berputar searah jarum jam, 1 berlawanan; atau jumlah sudut kelipatan 2 vs ganjil).',
-      'Serial Gambar: Lanjutkan urutan ke-4/ke-5 dengan melacak pergerakan elemen (+45 derajat, +90 derajat, atau penambahan titik hitam +1, +2, +3).'
-    ],
-    speedHack: 'Fokus lacak 1 elemen paling menonjol (misal titik hitam). Cek arah rotasi (searah vs berlawanan jarum jam). Langsung eliminasi 3 opsi salah!',
-    matchingSubCategories: ['Logika Figural & Rotasi Spasial']
+    speedHack: '95/2018 = SPBE; 39/2019 = Satu Data; UU 27/2022 = Data Pribadi; 5/2020 = Manajemen Risiko.',
+    matchingSubCategories: ['Tata Kelola SPBE & Regulasi TIK Nasional']
   }
 ];
 
@@ -990,7 +594,7 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
     const isCorrectChoice = isTkp ? selectedScore === 5 : drillSelectedOption === currentDrillQ.correctOption;
 
     return (
-      <div className="max-w-4xl mx-auto space-y-6 pb-20 animate-fade-in">
+      <div className="w-full space-y-6 pb-20 animate-fade-in">
         {/* Header Bar: Topic and Back Button */}
         <div className="bg-white border border-slate-200/90 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-2.5">
@@ -1059,9 +663,16 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
           </div>
 
           {/* Question Text */}
-          <div className="text-base md:text-lg text-slate-900 font-medium leading-relaxed whitespace-pre-line">
+          <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] whitespace-pre-line">
             {currentDrillQ.question}
           </div>
+
+          {currentDrillQ.figuralSvg && (
+            <div
+              className="figural-canvas p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center justify-center"
+              dangerouslySetInnerHTML={{ __html: currentDrillQ.figuralSvg }}
+            />
+          )}
 
           {/* Options */}
           <div className="space-y-2.5 pt-2">
@@ -1104,8 +715,14 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
                   <span className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-mono font-bold text-xs shrink-0 text-slate-700 shadow-2xs">
                     {opt}
                   </span>
-                  <div className="flex-1 leading-relaxed pt-0.5">
-                    {optText}
+                  <div className="flex-1 leading-[1.6] pt-0.5 flex items-center gap-3">
+                    {currentDrillQ.optionSvgs?.[opt] && (
+                      <span
+                        className="figural-canvas w-12 h-12 rounded-xl border border-slate-200 bg-white p-1 shrink-0 inline-flex items-center justify-center"
+                        dangerouslySetInnerHTML={{ __html: currentDrillQ.optionSvgs[opt] }}
+                      />
+                    )}
+                    <span>{optText}</span>
                   </div>
                   {drillAnswered && isTkp && (
                     <span className="px-2 py-0.5 rounded font-mono font-extrabold text-xs bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
@@ -1206,24 +823,24 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
     );
   }
 
-  // RENDER: Catalog of 42 Granular Kisi-Kisi
+  // RENDER: Catalog of Official Kisi-Kisi
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-20 animate-fade-in">
+    <div className="w-full space-y-6 pb-20 animate-fade-in">
       {/* Editorial Header Banner */}
       <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
-                Ekstraksi Autentik {COMPREHENSIVE_KISI_KISI.length} Topik Silabus Modul /doc & PermenPAN-RB No. 321
+                Kisi-Kisi Resmi {COMPREHENSIVE_KISI_KISI.length} Topik — KepmenPAN-RB No. 674/2026 & PermenPAN-RB No. 18/2026
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Katalog Lengkap Kisi-Kisi & Silabus SKD / SKB 2026
             </h1>
             <p className="text-sm text-slate-500 max-w-2xl leading-relaxed">
-              Seluruh kisi-kisi diekstraksi langsung dari puluhan modul, rangkuman, buku panduan, dan Field Report (FR) BKN di folder <code className="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded font-mono text-xs">/doc</code>. Dilengkapi teori kunci, trik rumus kilat &lt;30 detik, dan latihan soal terarah.
+              Diselaraskan 100% dengan KepmenPAN-RB No. 674 Tahun 2026 (Materi SKD & Nilai Ambang Batas) dan PermenPAN-RB No. 18 Tahun 2026. Materi tidak sesuai telah dihapus; ditambah Penalaran Induktif, Perbandingan Kuantitatif (P vs Q), dan Figural Visual.
             </p>
           </div>
 
@@ -1282,8 +899,8 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
         </div>
       </div>
 
-      {/* Grid of 42 Kisi-Kisi Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* Grid of Official Kisi-Kisi Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         {filteredTopics.map(topic => {
           const count = getQuestionCountForTopic(topic);
           return (

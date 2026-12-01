@@ -28,11 +28,12 @@
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #F8FAFC;
-    color: #0F172A;
+    background-color: #F4F4F2;
+    color: #1E293B;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-variant-numeric: tabular-nums;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
   
   h1, h2, h3, h4, .font-display {
@@ -92,7 +93,134 @@
 }
 
 .card-elevation-sm {
-  background: #FFFFFF;
+  background: #FCFCFA;
   border: 1px solid #E2E8F0;
   box-shadow: var(--shadow-border);
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Eye-Comfort Low-Glare Night Mode */
+html.dark-comfort body {
+  background-color: #111620;
+  color: #E2E8F0;
+}
+
+html.dark-comfort .bg-white,
+html.dark-comfort .bg-white\/95,
+html.dark-comfort .bg-white\/90 {
+  background-color: #1A212E !important;
+}
+
+html.dark-comfort .bg-\[\#F8FAFC\] {
+  background-color: #111620 !important;
+}
+
+html.dark-comfort .bg-slate-50,
+html.dark-comfort .bg-slate-50\/80,
+html.dark-comfort .bg-slate-50\/70,
+html.dark-comfort .bg-slate-50\/60 {
+  background-color: #151B26 !important;
+}
+
+html.dark-comfort .bg-slate-100,
+html.dark-comfort .bg-slate-100\/80,
+html.dark-comfort .bg-slate-100\/90 {
+  background-color: #232C3D !important;
+}
+
+html.dark-comfort .border-slate-200,
+html.dark-comfort .border-slate-200\/90,
+html.dark-comfort .border-slate-200\/80,
+html.dark-comfort .border-slate-200\/70,
+html.dark-comfort .border-slate-200\/60,
+html.dark-comfort .border-slate-100 {
+  border-color: #2B3548 !important;
+}
+
+html.dark-comfort .text-slate-900,
+html.dark-comfort .text-slate-950 {
+  color: #F1F5F9 !important;
+}
+
+html.dark-comfort .text-slate-800 {
+  color: #E2E8F0 !important;
+}
+
+html.dark-comfort .text-slate-700 {
+  color: #CBD5E1 !important;
+}
+
+html.dark-comfort .text-slate-600,
+html.dark-comfort .text-slate-500 {
+  color: #94A3B8 !important;
+}
+
+html.dark-comfort .bg-blue-50,
+html.dark-comfort .bg-blue-50\/80,
+html.dark-comfort .bg-blue-50\/60 {
+  background-color: rgba(37, 99, 235, 0.14) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+html.dark-comfort .text-blue-950,
+html.dark-comfort .text-blue-900,
+html.dark-comfort .text-blue-800,
+html.dark-comfort .text-blue-700 {
+  color: #93C5FD !important;
+}
+
+html.dark-comfort .bg-emerald-50,
+html.dark-comfort .bg-emerald-50\/90,
+html.dark-comfort .bg-emerald-50\/80 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.32) !important;
+}
+
+html.dark-comfort .text-emerald-950,
+html.dark-comfort .text-emerald-900,
+html.dark-comfort .text-emerald-800,
+html.dark-comfort .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+
+html.dark-comfort .bg-rose-50,
+html.dark-comfort .bg-rose-50\/90,
+html.dark-comfort .bg-rose-50\/80 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+  border-color: rgba(244, 63, 94, 0.32) !important;
+}
+
+html.dark-comfort .text-rose-950,
+html.dark-comfort .text-rose-900,
+html.dark-comfort .text-rose-800,
+html.dark-comfort .text-rose-700 {
+  color: #FDA4AF !important;
+}
+
+html.dark-comfort .bg-amber-50,
+html.dark-comfort .bg-amber-50\/90,
+html.dark-comfort .bg-amber-50\/80,
+html.dark-comfort .bg-amber-50\/60 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.32) !important;
+}
+
+html.dark-comfort .text-amber-950,
+html.dark-comfort .text-amber-900,
+html.dark-comfort .text-amber-800,
+html.dark-comfort .text-amber-700 {
+  color: #FCD34D !important;
+}
+
+/* Keep SVG Figural containers bright and crisp even in night mode */
+html.dark-comfort .figural-canvas {
+  background-color: #F8FAFC !important;
+  border-color: #334155 !important;
 }

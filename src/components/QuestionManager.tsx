@@ -182,7 +182,7 @@ export const QuestionManager: React.FC<QuestionManagerProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-20 animate-fade-in">
+    <div className="w-full space-y-6 pb-20 animate-fade-in">
       {/* Hidden File Input for Import */}
       <input 
         type="file" 

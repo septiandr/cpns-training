@@ -68,18 +68,16 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
     const twkPool = shuffleArray(questions.filter(q => q.category === 'TWK'));
     const tiuPool = shuffleArray(questions.filter(q => q.category === 'TIU'));
     const tkpPool = shuffleArray(questions.filter(q => q.category === 'TKP'));
-    const skbPool = shuffleArray(questions.filter(q => q.category === 'SKB_TI'));
 
     if (mode === 'MINI_30') {
-      // Balanced 30 questions: 8 TWK, 10 TIU, 9 TKP, 3 SKB
+      // Pure SKD proportion (KepmenPAN-RB 674/2026): 8 TWK, 10 TIU, 12 TKP = 30 Soal
       const sampleTwk = twkPool.slice(0, 8);
       const sampleTiu = tiuPool.slice(0, 10);
-      const sampleTkp = tkpPool.slice(0, 9);
-      const sampleSkb = skbPool.slice(0, 3);
-      selected = shuffleArray([...sampleTwk, ...sampleTiu, ...sampleTkp, ...sampleSkb]);
+      const sampleTkp = tkpPool.slice(0, 12);
+      selected = [...sampleTwk, ...sampleTiu, ...sampleTkp];
 
-      setRemainingSeconds(25 * 60);
-      setInitialTotalSeconds(25 * 60);
+      setRemainingSeconds(27 * 60);
+      setInitialTotalSeconds(27 * 60);
     } else {
       // Authentic Full CAT BKN composition: Exactly 30 TWK, 35 TIU, 45 TKP = 110 Soal
       const sampleTwk = twkPool.slice(0, 30);
@@ -257,18 +255,18 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
   // Pre-flight briefing screen
   if (!examStarted) {
     return (
-      <div className="max-w-4xl mx-auto space-y-8 pb-16">
+      <div className="w-full space-y-8 pb-16">
         <div className="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-10 space-y-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-mono font-bold uppercase tracking-wide">
-                <ShieldAlert className="w-3.5 h-3.5 text-blue-600" /> Standar Seleksi CAT BKN Resmi 2026
+                <ShieldAlert className="w-3.5 h-3.5 text-blue-600" /> KepmenPAN-RB No. 674/2026 & PermenPAN-RB 18/2026
               </div>
               <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Simulasi Ujian CAT SKD & SKB
+                Simulasi Ujian CAT SKD Resmi 2026
               </h1>
               <p className="text-slate-600 text-sm md:text-base leading-relaxed max-w-2xl">
-                Ujian bertekanan tinggi dengan sistem kalkulasi baku BKN. Waktu dihitung mundur riil, tidak ada jeda pause, dan evaluasi membongkar celah fatal passing grade Anda.
+                Ujian bertekanan tinggi dengan sistem kalkulasi baku BKN (TWK 30, TIU 35, TKP 45 • Total 110 soal / 100 menit). Ambang batas Umum: TWK 65, TIU 80, TKP 166. Tie-breaker peringkat 3x formasi diurutkan dari TKP → TIU → TWK.
               </p>
             </div>
 
@@ -294,11 +292,11 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                   Mini-CAT Refleks (30 Soal)
                 </h3>
                 <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
-                  30 Soal HOTS representatif (TWK, TIU, TKP, SKB TI). Melatih eksekusi kilat dan insting eliminasi jawaban dalam durasi 50 detik per soal.
+                  30 Soal SKD murni (8 TWK, 10 TIU, 12 TKP) sesuai proporsi KepmenPAN-RB 674/2026. Melatih eksekusi kilat dan insting eliminasi jawaban dalam durasi 54 detik per soal.
                 </p>
                 <div className="flex items-center gap-4 text-xs font-mono text-slate-500 pt-2 border-t border-slate-200/70">
-                  <span>🎯 30 Soal HOTS</span>
-                  <span>⏱️ 50s / soal</span>
+                  <span>🎯 30 Soal SKD</span>
+                  <span>⏱️ 54s / soal</span>
                   <span>⚡ Evaluasi Instan</span>
                 </div>
               </div>
@@ -307,7 +305,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                 onClick={() => startExam('MINI_30')}
                 className="mt-6 w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl transition-all text-sm shadow-sm shadow-blue-600/30 cursor-pointer flex items-center justify-center gap-2 group-hover:scale-[1.01]"
               >
-                Mulai Mini-CAT (25 Menit) <ArrowRight className="w-4 h-4" />
+                Mulai Mini-CAT (27 Menit) <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
@@ -365,7 +363,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
     const isRankingSafe = result.passingGradeStatus.targetRankingAchieved;
 
     return (
-      <div className="max-w-5xl mx-auto space-y-8 pb-20 animate-fade-in">
+      <div className="w-full space-y-8 pb-20 animate-fade-in">
         {/* Results Banner */}
         <div className={`p-6 md:p-8 rounded-3xl border ${
           isRankingSafe 
@@ -642,7 +640,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
   const isCurrentDoubt = activeQuestion ? doubtful[activeQuestion.id] : false;
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-20 animate-fade-in">
+    <div className="w-full space-y-6 pb-20 animate-fade-in">
       {/* Real CAT Sticky Header Bar */}
       <div className="bg-white border border-slate-200/90 rounded-2xl p-4 md:p-5 sticky top-4 z-40 shadow-md flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -699,9 +697,16 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
         {/* Main Question Interface (Left 3 cols) */}
         <div className="lg:col-span-3 bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm">
           {/* Question Text */}
-          <div className="text-base md:text-lg text-slate-900 font-medium leading-relaxed whitespace-pre-line min-h-[100px]">
+          <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] whitespace-pre-line min-h-[80px]">
             {activeQuestion?.question}
           </div>
+
+          {activeQuestion?.figuralSvg && (
+            <div
+              className="figural-canvas p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center justify-center"
+              dangerouslySetInnerHTML={{ __html: activeQuestion.figuralSvg }}
+            />
+          )}
 
           {activeQuestion?.codeSnippet && (
             <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto shadow-inner">
@@ -728,8 +733,14 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                   }`}>
                     {opt}
                   </span>
-                  <span className="text-sm md:text-base leading-snug flex-1">
-                    {activeQuestion?.options[opt]}
+                  <span className="text-sm md:text-[15px] leading-[1.6] flex-1 flex items-center gap-3">
+                    {activeQuestion?.optionSvgs?.[opt] && (
+                      <span
+                        className="figural-canvas w-12 h-12 rounded-xl border border-slate-200 bg-white p-1 shrink-0 inline-flex items-center justify-center"
+                        dangerouslySetInnerHTML={{ __html: activeQuestion.optionSvgs[opt] }}
+                      />
+                    )}
+                    <span>{activeQuestion?.options[opt]}</span>
                   </span>
                 </button>
               );
