@@ -42,22 +42,49 @@ function shuffleArray<T>(array: T[]): T[] {
   return arr;
 }
 
+const QUICK_DRILL_SESSION_KEY = 'cpns_quick_drill_session_v1';
+
+interface QuickDrillSession {
+  selectedCategory: Category | 'ALL';
+  statusFilter: 'ALL' | 'UNANSWERED' | 'WRONG';
+  queueIds: string[];
+  currentIndex: number;
+  streak: number;
+  totalAnswered: number;
+  correctCount: number;
+}
+
+function loadQuickDrillSession(): QuickDrillSession | null {
+  try {
+    const raw = localStorage.getItem(QUICK_DRILL_SESSION_KEY);
+    return raw ? (JSON.parse(raw) as QuickDrillSession) : null;
+  } catch {
+    return null;
+  }
+}
+
 export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
-  const [selectedCategory, setSelectedCategory] = useState<Category | 'ALL'>('ALL');
-  const [statusFilter, setStatusFilter] = useState<'ALL' | 'UNANSWERED' | 'WRONG'>('UNANSWERED');
+  const initialSession = useMemo(() => loadQuickDrillSession(), []);
+  const [selectedCategory, setSelectedCategory] = useState<Category | 'ALL'>(
+    initialSession?.selectedCategory ?? 'ALL'
+  );
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'UNANSWERED' | 'WRONG'>(
+    initialSession?.statusFilter ?? 'UNANSWERED'
+  );
   const [shuffledQuestions, setShuffledQuestions] = useState<Question[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(initialSession?.currentIndex ?? 0);
   const [selectedOption, setSelectedOption] = useState<OptionKey | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [secondsSpent, setSecondsSpent] = useState(0);
   const [timerActive, setTimerActive] = useState(true);
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(getBookmarkedIds());
   const [drillHistory, setDrillHistory] = useState<Record<string, DrillHistoryRecord>>(getDrillHistory());
+  const hasRestoredRef = React.useRef(false);
   
   // Drill session stats
-  const [streak, setStreak] = useState(0);
-  const [totalAnswered, setTotalAnswered] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [streak, setStreak] = useState(initialSession?.streak ?? 0);
+  const [totalAnswered, setTotalAnswered] = useState(initialSession?.totalAnswered ?? 0);
+  const [correctCount, setCorrectCount] = useState(initialSession?.correctCount ?? 0);
 
   // Compute category pool counts
   const categoryPool = useMemo(() => {
@@ -76,19 +103,20 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
 
   const answeredInCatCount = categoryPool.length - unansweredCount;
 
-  // Filter & randomize questions whenever category, statusFilter, or questions change
-  const buildShuffledQueue = useCallback(() => {
-    if (categoryPool.length === 0) {
+  // Build a fresh shuffled queue and reset position to 0
+  const buildShuffledQueue = useCallback((cat: Category | 'ALL' = selectedCategory, status: 'ALL' | 'UNANSWERED' | 'WRONG' = statusFilter) => {
+    const pool = cat === 'ALL' ? questions : questions.filter(q => q.category === cat);
+    if (pool.length === 0) {
       setShuffledQuestions([]);
       return;
     }
 
-    let filtered = categoryPool;
-    if (statusFilter === 'UNANSWERED') {
-      const unanswered = categoryPool.filter(q => !drillHistory[q.id]);
-      filtered = unanswered.length > 0 ? unanswered : categoryPool;
-    } else if (statusFilter === 'WRONG') {
-      const wrong = categoryPool.filter(q => drillHistory[q.id] && !drillHistory[q.id].isCorrect);
+    let filtered = pool;
+    if (status === 'UNANSWERED') {
+      const unanswered = pool.filter(q => !drillHistory[q.id]);
+      filtered = unanswered.length > 0 ? unanswered : pool;
+    } else if (status === 'WRONG') {
+      const wrong = pool.filter(q => drillHistory[q.id] && !drillHistory[q.id].isCorrect);
       filtered = wrong;
     }
 
@@ -98,14 +126,56 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
     setSelectedOption(null);
     setSecondsSpent(0);
     setTimerActive(true);
-  }, [categoryPool, statusFilter, drillHistory]);
+  }, [questions, selectedCategory, statusFilter, drillHistory]);
 
+  // Restore saved session on initial mount once questions are loaded
   useEffect(() => {
-    buildShuffledQueue();
-  }, [selectedCategory, statusFilter]);
+    if (questions.length === 0 || hasRestoredRef.current) return;
+    hasRestoredRef.current = true;
+
+    if (initialSession && initialSession.queueIds.length > 0) {
+      const qMap = new Map(questions.map(q => [q.id, q]));
+      const restored = initialSession.queueIds
+        .map(id => qMap.get(id))
+        .filter((q): q is Question => Boolean(q));
+      if (restored.length > 0) {
+        setShuffledQuestions(restored);
+        setCurrentIndex(initialSession.currentIndex % restored.length);
+        return;
+      }
+    }
+    buildShuffledQueue(selectedCategory, statusFilter);
+  }, [questions, initialSession, selectedCategory, statusFilter, buildShuffledQueue]);
+
+  // Persist active QuickDrill session whenever state changes
+  useEffect(() => {
+    if (!hasRestoredRef.current || shuffledQuestions.length === 0) return;
+    try {
+      const payload: QuickDrillSession = {
+        selectedCategory,
+        statusFilter,
+        queueIds: shuffledQuestions.map(q => q.id),
+        currentIndex,
+        streak,
+        totalAnswered,
+        correctCount,
+      };
+      localStorage.setItem(QUICK_DRILL_SESSION_KEY, JSON.stringify(payload));
+    } catch {}
+  }, [selectedCategory, statusFilter, shuffledQuestions, currentIndex, streak, totalAnswered, correctCount]);
+
+  const handleCategoryChange = (cat: Category | 'ALL') => {
+    setSelectedCategory(cat);
+    buildShuffledQueue(cat, statusFilter);
+  };
+
+  const handleStatusFilterChange = (status: 'ALL' | 'UNANSWERED' | 'WRONG') => {
+    setStatusFilter(status);
+    buildShuffledQueue(selectedCategory, status);
+  };
 
   const handleReshuffle = () => {
-    buildShuffledQueue();
+    buildShuffledQueue(selectedCategory, statusFilter);
   };
 
   const handleResetHistory = () => {
@@ -215,14 +285,14 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
             <button
-              onClick={() => setStatusFilter('ALL')}
+              onClick={() => handleStatusFilterChange('ALL')}
               className="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 active:scale-[0.96] transition-transform cursor-pointer"
             >
               Ulangi Semua Soal ({categoryPool.length})
             </button>
             {wrongCount > 0 && statusFilter !== 'WRONG' && (
               <button
-                onClick={() => setStatusFilter('WRONG')}
+                onClick={() => handleStatusFilterChange('WRONG')}
                 className="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs hover:bg-rose-100 active:scale-[0.96] transition-transform cursor-pointer"
               >
                 Latih {wrongCount} Soal Pernah Salah
@@ -287,7 +357,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
               return (
                 <button
                   key={cat}
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => handleCategoryChange(cat)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-150 ease-out cursor-pointer active:scale-[0.96] shrink-0 ${
                     isActive
                       ? 'bg-white text-slate-900 shadow-tab-active border border-slate-200/40'
@@ -303,7 +373,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
           {/* Mode Selector: Belum Dijawab (Anti-Berulang) vs Semua vs Salah */}
           <div className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/60 text-xs font-semibold overflow-x-auto scrollbar-none max-w-full shrink-0">
             <button
-              onClick={() => setStatusFilter('UNANSWERED')}
+              onClick={() => handleStatusFilterChange('UNANSWERED')}
               className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                 statusFilter === 'UNANSWERED'
                   ? 'bg-emerald-600 text-white shadow-xs font-bold'
@@ -314,7 +384,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
               Belum Dijawab ({unansweredCount})
             </button>
             <button
-              onClick={() => setStatusFilter('ALL')}
+              onClick={() => handleStatusFilterChange('ALL')}
               className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                 statusFilter === 'ALL'
                   ? 'bg-slate-900 text-white shadow-xs font-bold'
@@ -326,7 +396,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
             </button>
             {wrongCount > 0 && (
               <button
-                onClick={() => setStatusFilter('WRONG')}
+                onClick={() => handleStatusFilterChange('WRONG')}
                 className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                   statusFilter === 'WRONG'
                     ? 'bg-rose-600 text-white shadow-xs font-bold'

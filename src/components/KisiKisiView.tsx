@@ -525,10 +525,31 @@ interface KisiKisiViewProps {
   onStartDrill?: (category: Category) => void;
 }
 
+const KISI_DRILL_SESSIONS_KEY = 'cpns_kisi_drill_sessions_v1';
+const KISI_ACTIVE_TOPIC_KEY = 'cpns_kisi_active_topic_v1';
+
+interface KisiDrillSession {
+  queueIds: string[];
+  currentIndex: number;
+  streak: number;
+  scoreTotal: number;
+}
+
+function loadKisiSessions(): Record<string, KisiDrillSession> {
+  try {
+    const raw = localStorage.getItem(KISI_DRILL_SESSIONS_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, KisiDrillSession>) : {};
+  } catch {
+    return {};
+  }
+}
+
 export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
   const [selectedPillar, setSelectedPillar] = useState<'ALL' | Category>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeDrillTopic, setActiveDrillTopic] = useState<KisiKisiTopic | null>(null);
+  const [savedSessions, setSavedSessions] = useState<Record<string, KisiDrillSession>>(() => loadKisiSessions());
+  const hasRestoredTopicRef = React.useRef(false);
 
   // Drill State for in-view targeted practice
   const [drillQuestions, setDrillQuestions] = useState<Question[]>([]);
@@ -576,33 +597,92 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
     ).length;
   };
 
-  // Launch targeted drill for this topic
-  const handleLaunchDrill = (topic: KisiKisiTopic) => {
+  // Launch or resume targeted drill for this topic
+  const handleLaunchDrill = (topic: KisiKisiTopic, forceRestart = false) => {
     const matched = questions.filter(q => 
       q.category === topic.category && 
       topic.matchingSubCategories.includes(q.subCategory)
     );
 
-    // If few questions match exact subcategories, fallback to category pool
     const pool = matched.length > 0 ? matched : questions.filter(q => q.category === topic.category);
+    const existing = !forceRestart ? savedSessions[topic.id] : undefined;
 
-    // Shuffle questions
-    const shuffled = [...pool].sort(() => Math.random() - 0.5);
-    setDrillQuestions(shuffled);
-    setDrillIndex(0);
+    let queue: Question[] = [];
+    let startIdx = 0;
+    let startStreak = 0;
+    let startScore = 0;
+
+    if (existing && existing.queueIds.length > 0) {
+      const qMap = new Map(pool.map(q => [q.id, q]));
+      const restored = existing.queueIds
+        .map(id => qMap.get(id))
+        .filter((q): q is Question => Boolean(q));
+      if (restored.length > 0) {
+        queue = restored;
+        startIdx = existing.currentIndex % restored.length;
+        startStreak = existing.streak;
+        startScore = existing.scoreTotal;
+      }
+    }
+
+    if (queue.length === 0) {
+      queue = [...pool].sort(() => Math.random() - 0.5);
+    }
+
+    setDrillQuestions(queue);
+    setDrillIndex(startIdx);
     setDrillSelectedOption(null);
     setDrillAnswered(false);
     setDrillSeconds(0);
-    setDrillStreak(0);
-    setDrillScoreTotal(0);
+    setDrillStreak(startStreak);
+    setDrillScoreTotal(startScore);
     setActiveDrillTopic(topic);
+    try {
+      localStorage.setItem(KISI_ACTIVE_TOPIC_KEY, topic.id);
+    } catch {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCloseDrill = () => {
     setActiveDrillTopic(null);
     setDrillQuestions([]);
+    try {
+      localStorage.removeItem(KISI_ACTIVE_TOPIC_KEY);
+    } catch {}
   };
+
+  // Auto-resume active Kisi-Kisi drill on mount (e.g. after tab switch or page refresh)
+  React.useEffect(() => {
+    if (questions.length === 0 || hasRestoredTopicRef.current) return;
+    hasRestoredTopicRef.current = true;
+    try {
+      const activeId = localStorage.getItem(KISI_ACTIVE_TOPIC_KEY);
+      if (activeId) {
+        const topic = COMPREHENSIVE_KISI_KISI.find(t => t.id === activeId);
+        if (topic) {
+          handleLaunchDrill(topic, false);
+        }
+      }
+    } catch {}
+  }, [questions]);
+
+  // Persist per-topic drill progress whenever index/streak/score changes
+  React.useEffect(() => {
+    if (!activeDrillTopic || drillQuestions.length === 0) return;
+    const updated: Record<string, KisiDrillSession> = {
+      ...savedSessions,
+      [activeDrillTopic.id]: {
+        queueIds: drillQuestions.map(q => q.id),
+        currentIndex: drillIndex,
+        streak: drillStreak,
+        scoreTotal: drillScoreTotal,
+      },
+    };
+    setSavedSessions(updated);
+    try {
+      localStorage.setItem(KISI_DRILL_SESSIONS_KEY, JSON.stringify(updated));
+    } catch {}
+  }, [activeDrillTopic, drillQuestions, drillIndex, drillStreak, drillScoreTotal]);
 
   // Timer for active drill
   React.useEffect(() => {
@@ -1053,13 +1133,28 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
                   {topic.matchingSubCategories.length} Sub-kategori Terhubung
                 </span>
 
-                <button
-                  onClick={() => handleLaunchDrill(topic)}
-                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs active:scale-[0.96] transition-all cursor-pointer"
-                >
-                  <Target className="w-3.5 h-3.5" />
-                  <span>Latihan Soal Kisi-Kisi Ini ({count})</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  {savedSessions[topic.id] && savedSessions[topic.id].currentIndex > 0 && (
+                    <button
+                      onClick={() => handleLaunchDrill(topic, true)}
+                      title="Ulangi topik ini dari soal #1"
+                      className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 active:scale-[0.96] transition-all cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <button
+                    onClick={() => handleLaunchDrill(topic)}
+                    className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs active:scale-[0.96] transition-all cursor-pointer"
+                  >
+                    <Target className="w-3.5 h-3.5" />
+                    <span>
+                      {savedSessions[topic.id] && savedSessions[topic.id].currentIndex > 0
+                        ? `Lanjutkan (#${(savedSessions[topic.id].currentIndex % Math.max(1, count)) + 1}/${count})`
+                        : `Latihan Soal Kisi-Kisi Ini (${count})`}
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
           );
