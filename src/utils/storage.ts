@@ -1,10 +1,14 @@
 import { Question, QuizResult } from '../types/quiz';
-import { generateMegaBank } from '../data/megaBank';
 
-const STORAGE_KEY_QUESTIONS = 'cpns_drill_questions_v10_kepmen2026_5000';
+const STORAGE_KEY_QUESTIONS = 'cpns_drill_questions_v11_kepmen2026_6238';
 const STORAGE_KEY_RESULTS = 'cpns_drill_results_v4';
 const STORAGE_KEY_BOOKMARKS = 'cpns_drill_bookmarks_v4';
 const STORAGE_KEY_DRILL_HISTORY = 'cpns_drill_history_v1';
+
+async function loadMegaBank(): Promise<Question[]> {
+  const mod = await import('../data/megaBank');
+  return mod.generateMegaBank();
+}
 
 export interface DrillHistoryRecord {
   answeredAt: number;
@@ -39,29 +43,43 @@ export function clearDrillHistory(): void {
 export function getStoredQuestions(): Question[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_QUESTIONS);
-    if (!raw) {
-      const megaBank = generateMegaBank();
-      localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(megaBank));
-      return megaBank;
-    }
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length < 1500) {
-      const megaBank = generateMegaBank();
-      localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(megaBank));
-      return megaBank;
-    }
-    return parsed;
+    return Array.isArray(parsed) ? parsed : [];
   } catch (e) {
     console.error('Failed to load questions from localStorage', e);
-    const megaBank = generateMegaBank();
+    return [];
+  }
+}
+
+export async function getStoredQuestionsAsync(): Promise<Question[]> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_QUESTIONS);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length >= 6000) {
+        return parsed;
+      }
+    }
+    const megaBank = await loadMegaBank();
+    try {
+      localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(megaBank));
+    } catch (storageErr) {
+      console.warn('localStorage quota exceeded for megaBank cache, serving from split chunk', storageErr);
+    }
     return megaBank;
+  } catch (e) {
+    console.error('Failed to load questions', e);
+    return await loadMegaBank();
   }
 }
 
 export function saveQuestion(newQuestion: Question): Question[] {
   const current = getStoredQuestions();
   const updated = [newQuestion, ...current.filter(q => q.id !== newQuestion.id)];
-  localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(updated));
+  try {
+    localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(updated));
+  } catch {}
   return updated;
 }
 
@@ -70,13 +88,17 @@ export function importQuestions(importedList: Question[]): Question[] {
   const currentIds = new Set(current.map(q => q.id));
   const newValid = importedList.filter(q => q && q.id && !currentIds.has(q.id));
   const updated = [...newValid, ...current];
-  localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(updated));
+  try {
+    localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(updated));
+  } catch {}
   return updated;
 }
 
-export function resetToDefaultMegaBank(): Question[] {
-  const megaBank = generateMegaBank();
-  localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(megaBank));
+export async function resetToDefaultMegaBankAsync(): Promise<Question[]> {
+  const megaBank = await loadMegaBank();
+  try {
+    localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(megaBank));
+  } catch {}
   return megaBank;
 }
 

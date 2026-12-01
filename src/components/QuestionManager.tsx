@@ -23,7 +23,7 @@ import {
   toggleBookmark, 
   getBookmarkedIds, 
   importQuestions, 
-  resetToDefaultMegaBank 
+  resetToDefaultMegaBankAsync 
 } from '../utils/storage';
 
 interface QuestionManagerProps {
@@ -173,11 +173,11 @@ export const QuestionManager: React.FC<QuestionManagerProps> = ({
     e.target.value = '';
   };
 
-  const handleResetMegaBank = () => {
-    if (window.confirm('Reset bank soal ke versi standar resmi 1.500 soal? Soal kustom buatan Anda akan digantikan dengan data master.')) {
-      const refreshed = resetToDefaultMegaBank();
+  const handleResetMegaBank = async () => {
+    if (window.confirm('Reset bank soal ke versi standar resmi terbaru? Soal kustom buatan Anda akan digantikan dengan data master.')) {
+      const refreshed = await resetToDefaultMegaBankAsync();
       onQuestionsUpdated(refreshed);
-      alert('Bank soal berhasil disinkronisasi ke 1.500 soal master resmi!');
+      alert(`Bank soal berhasil disinkronisasi ke ${refreshed.length.toLocaleString('id-ID')} soal master resmi!`);
     }
   };
 

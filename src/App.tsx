@@ -16,7 +16,7 @@ import {
   Moon,
   Sun
 } from 'lucide-react';
-import { getStoredQuestions, getStoredResults } from './utils/storage';
+import { getStoredQuestionsAsync, getStoredResults } from './utils/storage';
 import { Question, QuizResult } from './types/quiz';
 import { QuickDrill } from './components/QuickDrill';
 import { CatSimulator } from './components/CatSimulator';
@@ -39,11 +39,22 @@ export const App: React.FC = () => {
     }
   });
   const [questions, setQuestions] = useState<Question[]>([]);
+  const [isLoadingBank, setIsLoadingBank] = useState<boolean>(true);
   const [results, setResults] = useState<QuizResult[]>([]);
 
   useEffect(() => {
-    setQuestions(getStoredQuestions());
+    let mounted = true;
     setResults(getStoredResults());
+    getStoredQuestionsAsync()
+      .then(loaded => {
+        if (mounted) setQuestions(loaded);
+      })
+      .finally(() => {
+        if (mounted) setIsLoadingBank(false);
+      });
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -76,7 +87,7 @@ export const App: React.FC = () => {
 
   const secondaryNavItems = [
     { id: 'TAKTIK' as Tab, label: 'Arsenal Taktis', desc: 'Rumus Kilat, Kausa Pancasila & Logika Silogisme', icon: BookOpen },
-    { id: 'BANK_SOAL' as Tab, label: 'Bank Soal 5000+', desc: 'Audit, Search & Manajemen Vault Soal', icon: Layers, badge: `${questions.length || 5000}` },
+    { id: 'BANK_SOAL' as Tab, label: `Bank Soal ${questions.length ? questions.length.toLocaleString('id-ID') : '6.238'}`, desc: 'Audit, Search & Manajemen Vault Soal', icon: Layers, badge: `${questions.length || 6238}` },
     { id: 'RADAR' as Tab, label: 'Radar Evaluasi', desc: 'Analisis Passing Grade & Prediksi Ranking 3x', icon: BarChart3 },
   ];
 
@@ -170,33 +181,45 @@ export const App: React.FC = () => {
 
       {/* Main Content Area with full responsive width & bottom safe padding for mobile dock */}
       <main className="flex-1 min-w-0 max-w-[1600px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 pb-24 lg:pb-12 animate-fade-in">
-        {activeTab === 'DRILL' && (
-          <QuickDrill 
-            questions={questions} 
-            onOpenTactics={() => handleSelectTab('TAKTIK')}
-          />
-        )}
+        {isLoadingBank && activeTab !== 'DOC_2026' && activeTab !== 'TAKTIK' ? (
+          <div className="max-w-md mx-auto my-12 bg-white border border-slate-200/90 rounded-3xl p-8 text-center space-y-3 shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto animate-pulse">
+              <Layers className="w-5 h-5" />
+            </div>
+            <h3 className="font-bold text-slate-900 text-sm">Memuat Bank Soal CPNS 2026...</h3>
+            <p className="text-xs text-slate-500">Menyiapkan ribuan soal TWK, TIU, TKP, dan SKB secara ringan.</p>
+          </div>
+        ) : (
+          <>
+            {activeTab === 'DRILL' && (
+              <QuickDrill 
+                questions={questions} 
+                onOpenTactics={() => handleSelectTab('TAKTIK')}
+              />
+            )}
 
-        {activeTab === 'KISI_KISI' && (
-          <KisiKisiView 
-            questions={questions}
-            onStartDrill={() => handleSelectTab('DRILL')}
-          />
-        )}
+            {activeTab === 'KISI_KISI' && (
+              <KisiKisiView 
+                questions={questions}
+                onStartDrill={() => handleSelectTab('DRILL')}
+              />
+            )}
 
-        {activeTab === 'SIMULASI' && (
-          <CatSimulator 
-            questions={questions} 
-            onFinish={() => setResults(getStoredResults())}
-          />
-        )}
+            {activeTab === 'SIMULASI' && (
+              <CatSimulator 
+                questions={questions} 
+                onFinish={() => setResults(getStoredResults())}
+              />
+            )}
 
-        {activeTab === 'DOC_2026' && (
-          <OfficialDocModule />
-        )}
+            {activeTab === 'DOC_2026' && (
+              <OfficialDocModule />
+            )}
 
-        {activeTab === 'TAKTIK' && (
-          <TacticGuides />
+            {activeTab === 'TAKTIK' && (
+              <TacticGuides />
+            )}
+          </>
         )}
 
         {activeTab === 'BANK_SOAL' && (
