@@ -22,6 +22,7 @@ import {
   X
 } from 'lucide-react';
 import { saveQuizResult, getCatSeenIds, addCatSeenIds, clearCatSeenIds } from '../utils/storage';
+import { renderFormattedText } from '../utils/formatText';
 
 interface CatSimulatorProps {
   questions: Question[];
@@ -677,7 +678,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                           }`}>
                             {opt}
                           </span>
-                          <span className="flex-1 leading-snug">{q.options[opt]}</span>
+                          <span className="flex-1 leading-snug">{renderFormattedText(q.options[opt])}</span>
                           {isTkp && <span className="text-xs font-mono font-bold text-slate-500 shrink-0">{tkpScore} Pts</span>}
                         </div>
                       );
@@ -700,7 +701,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                     </div>
                     <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
                       <strong className="text-slate-900 font-mono block mb-1">📚 PEMBAHASAN RESMI:</strong>
-                      {q.explanation}
+                      {renderFormattedText(q.explanation)}
                     </div>
                   </div>
                 </div>
@@ -776,7 +777,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
         <div className="lg:col-span-3 min-w-0 bg-white border border-slate-200/90 rounded-3xl p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 shadow-sm">
           {/* Question Text */}
           <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] whitespace-pre-line min-h-[80px]">
-            {activeQuestion?.question}
+            {renderFormattedText(activeQuestion?.question)}
           </div>
 
           {activeQuestion?.figuralSvg && (
@@ -818,7 +819,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                         dangerouslySetInnerHTML={{ __html: activeQuestion.optionSvgs[opt] }}
                       />
                     )}
-                    <span>{activeQuestion?.options[opt]}</span>
+                    <span>{renderFormattedText(activeQuestion?.options[opt])}</span>
                   </span>
                 </button>
               );

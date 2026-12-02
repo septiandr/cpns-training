@@ -28,6 +28,7 @@ import {
   FolderOpen
 } from 'lucide-react';
 import { toggleBookmark, getBookmarkedIds, recordDrillAnswer } from '../utils/storage';
+import { renderFormattedText } from '../utils/formatText';
 
 export interface KisiKisiTopic {
   id: string;
@@ -815,7 +816,7 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
 
           {/* Question Text */}
           <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] whitespace-pre-line">
-            {currentDrillQ.question}
+            {renderFormattedText(currentDrillQ.question)}
           </div>
 
           {currentDrillQ.figuralSvg && (
@@ -873,7 +874,7 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
                         dangerouslySetInnerHTML={{ __html: currentDrillQ.optionSvgs[opt] }}
                       />
                     )}
-                    <span>{optText}</span>
+                    <span>{renderFormattedText(optText)}</span>
                   </div>
                   {drillAnswered && isTkp && (
                     <span className="px-2 py-0.5 rounded font-mono font-extrabold text-xs bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
@@ -915,7 +916,7 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
                   <span>{activeDrillTopic.sourceDoc}</span>
                 </div>
                 <div className="text-sm text-slate-800 leading-relaxed whitespace-pre-line font-normal">
-                  {currentDrillQ.explanation}
+                  {renderFormattedText(currentDrillQ.explanation)}
                 </div>
 
                 {currentDrillQ.trapAnalysis && (

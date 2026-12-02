@@ -26,6 +26,7 @@ import {
   clearDrillHistory,
   DrillHistoryRecord 
 } from '../utils/storage';
+import { renderFormattedText } from '../utils/formatText';
 
 interface QuickDrillProps {
   questions: Question[];
@@ -579,7 +580,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
                       dangerouslySetInnerHTML={{ __html: currentQ.optionSvgs[opt] }}
                     />
                   )}
-                  <span>{currentQ.options[opt]}</span>
+                  <span>{renderFormattedText(currentQ.options[opt])}</span>
                 </span>
 
                 {isAnswered && (
@@ -648,7 +649,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
                 Penjelasan Akademis & Konteks Regulasi:
               </span>
               <p className="leading-relaxed whitespace-pre-line text-slate-600">
-                {currentQ.explanation}
+                {renderFormattedText(currentQ.explanation)}
               </p>
             </div>
 
