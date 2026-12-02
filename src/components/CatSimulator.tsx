@@ -21,7 +21,7 @@ import {
   Layers,
   X
 } from 'lucide-react';
-import { saveQuizResult } from '../utils/storage';
+import { saveQuizResult, getCatSeenIds, addCatSeenIds, clearCatSeenIds } from '../utils/storage';
 
 interface CatSimulatorProps {
   questions: Question[];
@@ -59,11 +59,22 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
   const [matrixFilter, setMatrixFilter] = useState<'ALL' | 'UNANSWERED' | 'DOUBTFUL'>('ALL');
   const [reviewFilter, setReviewFilter] = useState<'ALL' | 'WRONG' | 'DOUBT'>('ALL');
   const [mobileMatrixOpen, setMobileMatrixOpen] = useState(false);
+  const [catSeenIds, setCatSeenIds] = useState<string[]>(() => getCatSeenIds());
 
-  // Pick `count` strictly unique questions (dedup by id and normalized core stem)
-  const pickUniqueQuestions = (pool: Question[], count: number, usedCores: Set<string>): Question[] => {
+  // Pick `count` strictly unique questions, prioritizing unseen questions across CAT sessions
+  const pickUniqueQuestions = (
+    pool: Question[],
+    count: number,
+    usedCores: Set<string>,
+    seenSet: Set<string>
+  ): Question[] => {
+    const shuffled = shuffleArray(pool);
+    const unseen = shuffled.filter(q => !seenSet.has(q.id));
+    const seen = shuffled.filter(q => seenSet.has(q.id));
+    const ordered = [...unseen, ...seen];
+
     const picked: Question[] = [];
-    for (const q of shuffleArray(pool)) {
+    for (const q of ordered) {
       if (picked.length >= count) break;
       const core = q.question
         .replace(/^\[[^\]]+\]\s*/g, '')
@@ -81,6 +92,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
     setExamMode(mode);
     let selected: Question[] = [];
     const usedCores = new Set<string>();
+    const seenSet = new Set(getCatSeenIds());
 
     const twkPool = questions.filter(q => q.category === 'TWK');
     const tiuPool = questions.filter(q => q.category === 'TIU');
@@ -88,24 +100,27 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
 
     if (mode === 'MINI_30') {
       // Pure SKD proportion (KepmenPAN-RB 674/2026): 8 TWK, 10 TIU, 12 TKP = 30 Soal
-      const sampleTwk = pickUniqueQuestions(twkPool, 8, usedCores);
-      const sampleTiu = pickUniqueQuestions(tiuPool, 10, usedCores);
-      const sampleTkp = pickUniqueQuestions(tkpPool, 12, usedCores);
+      const sampleTwk = pickUniqueQuestions(twkPool, 8, usedCores, seenSet);
+      const sampleTiu = pickUniqueQuestions(tiuPool, 10, usedCores, seenSet);
+      const sampleTkp = pickUniqueQuestions(tkpPool, 12, usedCores, seenSet);
       selected = [...sampleTwk, ...sampleTiu, ...sampleTkp];
 
       setRemainingSeconds(27 * 60);
       setInitialTotalSeconds(27 * 60);
     } else {
       // Authentic Full CAT BKN composition: Exactly 30 TWK, 35 TIU, 45 TKP = 110 Soal
-      const sampleTwk = pickUniqueQuestions(twkPool, 30, usedCores);
-      const sampleTiu = pickUniqueQuestions(tiuPool, 35, usedCores);
-      const sampleTkp = pickUniqueQuestions(tkpPool, 45, usedCores);
+      const sampleTwk = pickUniqueQuestions(twkPool, 30, usedCores, seenSet);
+      const sampleTiu = pickUniqueQuestions(tiuPool, 35, usedCores, seenSet);
+      const sampleTkp = pickUniqueQuestions(tkpPool, 45, usedCores, seenSet);
       // In BKN CAT, standard order is TWK (1-30), TIU (31-65), TKP (66-110)
       selected = [...sampleTwk, ...sampleTiu, ...sampleTkp];
 
       setRemainingSeconds(100 * 60);
       setInitialTotalSeconds(100 * 60);
     }
+
+    const updatedSeen = addCatSeenIds(selected.map(q => q.id));
+    setCatSeenIds(updatedSeen);
 
     setExamQuestions(selected);
     setCurrentIndex(0);
@@ -300,6 +315,45 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
               <span className="text-[10px] text-emerald-600 font-bold block mt-0.5">Ranking 3x Formasi Aman</span>
             </div>
           </div>
+
+          {/* Anti-Repeat CAT Session Pool Status */}
+          {(() => {
+            const seenSet = new Set(catSeenIds);
+            const twkAll = questions.filter(q => q.category === 'TWK');
+            const tiuAll = questions.filter(q => q.category === 'TIU');
+            const tkpAll = questions.filter(q => q.category === 'TKP');
+            const twkFresh = twkAll.filter(q => !seenSet.has(q.id)).length;
+            const tiuFresh = tiuAll.filter(q => !seenSet.has(q.id)).length;
+            const tkpFresh = tkpAll.filter(q => !seenSet.has(q.id)).length;
+            return (
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-xs">
+                <div className="flex flex-wrap items-center gap-2 text-emerald-950 font-medium">
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-mono text-[10px] font-bold uppercase">
+                    Anti-Berulang Aktif
+                  </span>
+                  <span>
+                    Soal segar belum pernah muncul di CAT:{' '}
+                    <b className="font-mono">TWK {twkFresh}/{twkAll.length}</b> •{' '}
+                    <b className="font-mono">TIU {tiuFresh}/{tiuAll.length}</b> •{' '}
+                    <b className="font-mono">TKP {tkpFresh}/{tkpAll.length}</b>
+                  </span>
+                </div>
+                {catSeenIds.length > 0 && (
+                  <button
+                    onClick={() => {
+                      if (window.confirm('Reset daftar soal yang sudah pernah muncul di Simulasi CAT?')) {
+                        clearCatSeenIds();
+                        setCatSeenIds([]);
+                      }
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                  >
+                    <RotateCcw className="w-3 h-3" /> Reset Riwayat CAT
+                  </button>
+                )}
+              </div>
+            );
+          })()}
 
           {/* Mode Selection Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

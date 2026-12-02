@@ -4,6 +4,7 @@ const STORAGE_KEY_QUESTIONS = 'cpns_drill_questions_v13_unique_2679';
 const STORAGE_KEY_RESULTS = 'cpns_drill_results_v4';
 const STORAGE_KEY_BOOKMARKS = 'cpns_drill_bookmarks_v4';
 const STORAGE_KEY_DRILL_HISTORY = 'cpns_drill_history_v1';
+const STORAGE_KEY_CAT_SEEN = 'cpns_cat_seen_ids_v1';
 
 async function loadMegaBank(): Promise<Question[]> {
   const mod = await import('../data/megaBank');
@@ -135,4 +136,28 @@ export function toggleBookmark(questionId: string): string[] {
     : [...current, questionId];
   localStorage.setItem(STORAGE_KEY_BOOKMARKS, JSON.stringify(next));
   return next;
+}
+
+export function getCatSeenIds(): string[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_CAT_SEEN);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function addCatSeenIds(ids: string[]): string[] {
+  const merged = Array.from(new Set([...getCatSeenIds(), ...ids]));
+  try {
+    localStorage.setItem(STORAGE_KEY_CAT_SEEN, JSON.stringify(merged));
+  } catch {}
+  return merged;
+}
+
+export function clearCatSeenIds(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY_CAT_SEEN);
+  } catch {}
 }
