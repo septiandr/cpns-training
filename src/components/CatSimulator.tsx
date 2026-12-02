@@ -60,29 +60,46 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
   const [reviewFilter, setReviewFilter] = useState<'ALL' | 'WRONG' | 'DOUBT'>('ALL');
   const [mobileMatrixOpen, setMobileMatrixOpen] = useState(false);
 
+  // Pick `count` strictly unique questions (dedup by id and normalized core stem)
+  const pickUniqueQuestions = (pool: Question[], count: number, usedCores: Set<string>): Question[] => {
+    const picked: Question[] = [];
+    for (const q of shuffleArray(pool)) {
+      if (picked.length >= count) break;
+      const core = q.question
+        .replace(/^\[[^\]]+\]\s*/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+      if (!core || usedCores.has(core)) continue;
+      usedCores.add(core);
+      picked.push(q);
+    }
+    return picked;
+  };
+
   // Start exam handler with authentic BKN composition and full randomization
   const startExam = (mode: 'FULL_110' | 'MINI_30') => {
     setExamMode(mode);
     let selected: Question[] = [];
+    const usedCores = new Set<string>();
 
-    const twkPool = shuffleArray(questions.filter(q => q.category === 'TWK'));
-    const tiuPool = shuffleArray(questions.filter(q => q.category === 'TIU'));
-    const tkpPool = shuffleArray(questions.filter(q => q.category === 'TKP'));
+    const twkPool = questions.filter(q => q.category === 'TWK');
+    const tiuPool = questions.filter(q => q.category === 'TIU');
+    const tkpPool = questions.filter(q => q.category === 'TKP');
 
     if (mode === 'MINI_30') {
       // Pure SKD proportion (KepmenPAN-RB 674/2026): 8 TWK, 10 TIU, 12 TKP = 30 Soal
-      const sampleTwk = twkPool.slice(0, 8);
-      const sampleTiu = tiuPool.slice(0, 10);
-      const sampleTkp = tkpPool.slice(0, 12);
+      const sampleTwk = pickUniqueQuestions(twkPool, 8, usedCores);
+      const sampleTiu = pickUniqueQuestions(tiuPool, 10, usedCores);
+      const sampleTkp = pickUniqueQuestions(tkpPool, 12, usedCores);
       selected = [...sampleTwk, ...sampleTiu, ...sampleTkp];
 
       setRemainingSeconds(27 * 60);
       setInitialTotalSeconds(27 * 60);
     } else {
       // Authentic Full CAT BKN composition: Exactly 30 TWK, 35 TIU, 45 TKP = 110 Soal
-      const sampleTwk = twkPool.slice(0, 30);
-      const sampleTiu = tiuPool.slice(0, 35);
-      const sampleTkp = tkpPool.slice(0, 45);
+      const sampleTwk = pickUniqueQuestions(twkPool, 30, usedCores);
+      const sampleTiu = pickUniqueQuestions(tiuPool, 35, usedCores);
+      const sampleTkp = pickUniqueQuestions(tkpPool, 45, usedCores);
       // In BKN CAT, standard order is TWK (1-30), TIU (31-65), TKP (66-110)
       selected = [...sampleTwk, ...sampleTiu, ...sampleTkp];
 

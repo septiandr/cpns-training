@@ -1,6 +1,6 @@
 import { Question, QuizResult } from '../types/quiz';
 
-const STORAGE_KEY_QUESTIONS = 'cpns_drill_questions_v12_kepmen2026_6225';
+const STORAGE_KEY_QUESTIONS = 'cpns_drill_questions_v13_unique_2679';
 const STORAGE_KEY_RESULTS = 'cpns_drill_results_v4';
 const STORAGE_KEY_BOOKMARKS = 'cpns_drill_bookmarks_v4';
 const STORAGE_KEY_DRILL_HISTORY = 'cpns_drill_history_v1';
@@ -57,7 +57,7 @@ export async function getStoredQuestionsAsync(): Promise<Question[]> {
     const raw = localStorage.getItem(STORAGE_KEY_QUESTIONS);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length >= 6000) {
+      if (Array.isArray(parsed) && parsed.length >= 2500) {
         return parsed;
       }
     }
