@@ -101,21 +101,21 @@ export const App: React.FC = () => {
     <div className="min-h-screen bg-[#F4F4F2] text-slate-800 flex flex-col font-sans selection:bg-slate-900 selection:text-white">
       {/* Top Editorial Navigation Bar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-colors">
-        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-4">
+        <div className="max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 min-h-14 sm:min-h-16 py-2 flex items-center justify-between gap-2 sm:gap-4">
           
           {/* Brand & Monogram */}
           <div 
-            className="flex items-center gap-2.5 cursor-pointer select-none group shrink-0"
+            className="flex items-center gap-2 sm:gap-2.5 cursor-pointer select-none group min-w-0"
             onClick={() => handleSelectTab('DRILL')}
           >
             <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold shadow-xs group-hover:bg-slate-800 transition-colors shrink-0">
               <Terminal className="w-4 h-4 stroke-[2.2]" />
             </div>
-            <div className="flex items-center gap-2 whitespace-nowrap">
-              <span className="font-bold text-sm tracking-tight text-slate-900">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <span className="font-bold text-sm tracking-tight text-slate-900 truncate">
                 CPNS Tactical
               </span>
-              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200/80">
+              <span className="hidden sm:inline-flex text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200/80 shrink-0">
                 2026
               </span>
             </div>
@@ -144,7 +144,7 @@ export const App: React.FC = () => {
           </nav>
 
           {/* Right Action Elements */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Eye-Comfort Mode Toggle (Warm Light / Low-Glare Night) */}
             <button
               onClick={() => setComfortDark(d => !d)}
@@ -156,7 +156,7 @@ export const App: React.FC = () => {
             </button>
 
             {/* Live Target Pill */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 rounded-lg border border-slate-200/80 bg-slate-50 text-xs font-mono text-slate-600 whitespace-nowrap shrink-0">
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 rounded-lg border border-slate-200/80 bg-slate-50 text-xs font-mono text-slate-600 whitespace-nowrap shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
               <span className="text-slate-500 hidden sm:inline">Target</span>
               <span className="font-bold text-slate-900">≥ 440</span>

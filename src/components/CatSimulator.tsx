@@ -721,46 +721,50 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
   return (
     <div className="w-full space-y-6 pb-20 animate-fade-in">
       {/* Real CAT Sticky Header Bar */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 md:p-5 sticky top-2 sm:top-4 z-40 shadow-md flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
-        <div className="flex items-center gap-3">
-          <div className="px-3 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 font-mono text-xs font-bold uppercase">
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 md:p-5 sticky top-2 sm:top-4 z-40 shadow-md flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+          <div className="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 font-mono text-[11px] sm:text-xs font-bold uppercase truncate min-w-0">
             {activeQuestion?.category} ({activeQuestion?.subCategory})
           </div>
-          <span className="text-xs text-slate-500 font-mono">
-            Soal <b className="text-slate-900 font-extrabold">{currentIndex + 1}</b> dari {examQuestions.length}
+          <span className="text-xs text-slate-500 font-mono shrink-0 whitespace-nowrap">
+            Soal <b className="text-slate-900 font-extrabold">{currentIndex + 1}</b>/{examQuestions.length}
           </span>
         </div>
 
-        {/* Live Timer Countdown */}
-        <div className={`flex items-center gap-2.5 px-4 py-2 rounded-xl font-mono text-sm md:text-base font-extrabold shadow-xs transition-colors ${
-          remainingSeconds < 300 
-            ? 'bg-rose-50 text-rose-600 border border-rose-300 animate-pulse' 
-            : 'bg-slate-100 text-slate-800 border border-slate-200'
-        }`}>
-          <Clock className={`w-4 h-4 ${remainingSeconds < 300 ? 'text-rose-600' : 'text-blue-600'}`} />
-          <span>Sisa Waktu: {formatTime(remainingSeconds)}</span>
-        </div>
+        <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+          {/* Live Timer Countdown */}
+          <div className={`flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-mono text-xs sm:text-sm md:text-base font-extrabold shadow-xs transition-colors shrink-0 ${
+            remainingSeconds < 300 
+              ? 'bg-rose-50 text-rose-600 border border-rose-300 animate-pulse' 
+              : 'bg-slate-100 text-slate-800 border border-slate-200'
+          }`}>
+            <Clock className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${remainingSeconds < 300 ? 'text-rose-600' : 'text-blue-600'}`} />
+            <span className="hidden sm:inline">Sisa Waktu:</span>
+            <span>{formatTime(remainingSeconds)}</span>
+          </div>
 
-        <div className="flex items-center gap-2">
-          {/* Mobile Question Matrix Drawer Button */}
-          <button
-            onClick={() => setMobileMatrixOpen(true)}
-            className="lg:hidden px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl border border-slate-200/90 flex items-center gap-1.5 active:scale-[0.96] transition-transform cursor-pointer"
-          >
-            <Layers className="w-3.5 h-3.5 text-blue-600" />
-            <span>Nomor ({answeredCount}/{examQuestions.length})</span>
-          </button>
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Mobile Question Matrix Drawer Button */}
+            <button
+              onClick={() => setMobileMatrixOpen(true)}
+              className="lg:hidden px-2.5 sm:px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl border border-slate-200/90 flex items-center gap-1 active:scale-[0.96] transition-transform cursor-pointer whitespace-nowrap"
+            >
+              <Layers className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <span>{answeredCount}/{examQuestions.length}</span>
+            </button>
 
-          <button
-            onClick={() => {
-              if (window.confirm('Apakah Anda yakin ingin menyelesaikan simulasi sekarang? Semua nomor kosong tidak akan mendapat nilai.')) {
-                finishExam();
-              }
-            }}
-            className="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-xs active:scale-[0.96] transition-transform cursor-pointer"
-          >
-            Selesaikan Ujian
-          </button>
+            <button
+              onClick={() => {
+                if (window.confirm('Apakah Anda yakin ingin menyelesaikan simulasi sekarang? Semua nomor kosong tidak akan mendapat nilai.')) {
+                  finishExam();
+                }
+              }}
+              className="px-3 sm:px-4 py-1.5 sm:py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-xs active:scale-[0.96] transition-transform cursor-pointer whitespace-nowrap"
+            >
+              <span className="sm:hidden">Selesai</span>
+              <span className="hidden sm:inline">Selesaikan Ujian</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -826,35 +830,38 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
             })}
           </div>
 
-          {/* Navigation Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pt-5 sm:pt-6 border-t border-slate-200">
+          {/* Navigation Controls (Always single row: Prev | Flag (center, icon-only on mobile) | Next) */}
+          <div className="flex items-center justify-between gap-2 sm:gap-3 pt-5 sm:pt-6 border-t border-slate-200">
             <button
               disabled={currentIndex === 0}
               onClick={() => setCurrentIndex(prev => prev - 1)}
-              className="px-3.5 sm:px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 cursor-pointer active:scale-[0.96] transition-transform"
+              className="px-3 sm:px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 sm:gap-1.5 cursor-pointer active:scale-[0.96] transition-transform shrink-0 whitespace-nowrap"
             >
-              <ChevronLeft className="w-4 h-4" /> Sebelumnya
+              <ChevronLeft className="w-4 h-4 shrink-0" />
+              <span>Sebelumnya</span>
             </button>
 
             <button
               onClick={handleToggleDoubt}
-              className={`px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 sm:gap-2 border active:scale-[0.96] transition-all cursor-pointer ${
+              title={isCurrentDoubt ? 'Ditandai Ragu' : 'Tandai Ragu-Ragu [R]'}
+              aria-label={isCurrentDoubt ? 'Ditandai Ragu' : 'Tandai Ragu-Ragu'}
+              className={`px-3 sm:px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 border active:scale-[0.96] transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                 isCurrentDoubt
                   ? 'bg-amber-100 text-amber-900 border-amber-300 font-extrabold'
                   : 'bg-slate-100 text-slate-600 border-slate-200 hover:text-slate-900'
               }`}
             >
-              <Flag className={`w-3.5 h-3.5 ${isCurrentDoubt ? 'fill-current text-amber-600' : ''}`} />
-              <span>{isCurrentDoubt ? 'Ditandai Ragu' : 'Ragu-Ragu'}</span>
-              <span className="hidden sm:inline">[R]</span>
+              <Flag className={`w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 ${isCurrentDoubt ? 'fill-current text-amber-600' : ''}`} />
+              <span className="hidden sm:inline">{isCurrentDoubt ? 'Ditandai Ragu' : 'Ragu-Ragu [R]'}</span>
             </button>
 
             <button
               disabled={currentIndex === examQuestions.length - 1}
               onClick={() => setCurrentIndex(prev => prev + 1)}
-              className="ps-4 sm:ps-5 pe-3.5 sm:pe-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 shadow-xs active:scale-[0.96] transition-transform cursor-pointer"
+              className="ps-3.5 sm:ps-5 pe-3 sm:pe-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 sm:gap-1.5 shadow-xs active:scale-[0.96] transition-transform cursor-pointer shrink-0 whitespace-nowrap"
             >
-              Selanjutnya <ChevronRight className="w-4 h-4" />
+              <span>Selanjutnya</span>
+              <ChevronRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
         </div>
