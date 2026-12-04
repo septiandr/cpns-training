@@ -28,7 +28,7 @@ import {
   FolderOpen
 } from 'lucide-react';
 import { toggleBookmark, getBookmarkedIds, recordDrillAnswer } from '../utils/storage';
-import { renderFormattedText } from '../utils/formatText';
+import { renderFormattedText, renderFormattedExplanation, renderFormattedQuestion } from '../utils/formatText';
 
 export interface KisiKisiTopic {
   id: string;
@@ -244,6 +244,21 @@ export const COMPREHENSIVE_KISI_KISI: KisiKisiTopic[] = [
     ],
     speedHack: 'Jangan hitung rata-rata kecepatan bolak-balik dengan (V1+V2)/2! Gunakan rumus harmonik 2ab/(a+b).',
     matchingSubCategories: ['Soal Cerita']
+  },
+  {
+    id: 'tiu-numerik-kecukupan-data',
+    category: 'TIU',
+    title: 'Numerik: Kecukupan Data (Pernyataan 1 & Pernyataan 2)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Numerik: Kecukupan Data',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & Kisi-Kisi SKD CPNS 2026',
+    competencyDesc: 'Mengukur kemampuan mengevaluasi apakah informasi pada Pernyataan (1) dan Pernyataan (2) cukup secara tunggal atau bersama-sama untuk menjawab pertanyaan kuantitatif.',
+    theoryPoints: [
+      'Uji Pernyataan (1) secara terpisah terlebih dahulu (abaikan Pernyataan 2). Jika menghasilkan jawaban tunggal pasti, kandidatnya A atau D.',
+      'Uji Pernyataan (2) secara terpisah (abaikan Pernyataan 1). Jika (1) saja tidak cukup dan (2) saja cukup, jawab B; jika keduanya cukup sendiri-sendiri, jawab D.',
+      'Jika masing-masing tidak cukup, gabungkan (1) + (2): cukup bersama-sama = C; tetap ambigu/multi-solusi = E.'
+    ],
+    speedHack: 'Jangan hitung nilai akhirnya sampai tuntas jika tidak perlu! Cukup pastikan apakah persamaan menghasilkan SATU nilai tunggal yang unik.',
+    matchingSubCategories: ['Kecukupan Data']
   },
   {
     id: 'tiu-figural-serial',
@@ -476,6 +491,21 @@ export const COMPREHENSIVE_KISI_KISI: KisiKisiTopic[] = [
     ],
     speedHack: 'Jabatan berbeda = Permutasi (kali berurutan); Tim tanpa jabatan = Kombinasi; Kata hubung DAN = KALI.',
     matchingSubCategories: ['Soal Cerita']
+  },
+  {
+    id: 'tiu-numerik-kecukupan-data',
+    category: 'TIU',
+    title: 'Numerik: Kecukupan Data (Pernyataan 1 & Pernyataan 2)',
+    officialScope: 'KepmenPAN-RB No. 674/2026 — Kemampuan Numerik: Kecukupan Data',
+    sourceDoc: 'KepmenPAN-RB 674/2026 & Kisi-Kisi SKD CPNS 2026',
+    competencyDesc: 'Mengukur kemampuan mengevaluasi apakah informasi pada Pernyataan (1) dan Pernyataan (2) cukup secara tunggal atau bersama-sama untuk menjawab pertanyaan kuantitatif.',
+    theoryPoints: [
+      'Uji Pernyataan (1) secara terpisah terlebih dahulu (abaikan Pernyataan 2). Jika menghasilkan jawaban tunggal pasti, kandidatnya A atau D.',
+      'Uji Pernyataan (2) secara terpisah (abaikan Pernyataan 1). Jika (1) saja tidak cukup dan (2) saja cukup, jawab B; jika keduanya cukup sendiri-sendiri, jawab D.',
+      'Jika masing-masing tidak cukup, gabungkan (1) + (2): cukup bersama-sama = C; tetap ambigu/multi-solusi = E.'
+    ],
+    speedHack: 'Jangan hitung nilai akhirnya sampai tuntas jika tidak perlu! Cukup pastikan apakah persamaan menghasilkan SATU nilai tunggal yang unik.',
+    matchingSubCategories: ['Kecukupan Data']
   },
   {
     id: 'tiu-numerik-rasio-tiga',
@@ -815,8 +845,8 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
           </div>
 
           {/* Question Text */}
-          <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] whitespace-pre-line">
-            {renderFormattedText(currentDrillQ.question)}
+          <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7]">
+            {renderFormattedQuestion(currentDrillQ.question)}
           </div>
 
           {currentDrillQ.figuralSvg && (
@@ -915,8 +945,8 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
                   <span className="font-bold uppercase tracking-wider">Pembahasan Sesuai Dokumen Vault</span>
                   <span>{activeDrillTopic.sourceDoc}</span>
                 </div>
-                <div className="text-sm text-slate-800 leading-relaxed whitespace-pre-line font-normal">
-                  {renderFormattedText(currentDrillQ.explanation)}
+                <div className="text-sm text-slate-800 font-normal">
+                  {renderFormattedExplanation(currentDrillQ.explanation)}
                 </div>
 
                 {currentDrillQ.trapAnalysis && (

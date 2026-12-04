@@ -26,7 +26,7 @@ import {
   clearDrillHistory,
   DrillHistoryRecord 
 } from '../utils/storage';
-import { renderFormattedText } from '../utils/formatText';
+import { renderFormattedText, renderFormattedExplanation, renderFormattedQuestion } from '../utils/formatText';
 
 interface QuickDrillProps {
   questions: Question[];
@@ -506,8 +506,8 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
         </div>
 
         {/* Question Text */}
-        <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] whitespace-pre-line tracking-normal">
-          {currentQ.question}
+        <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] tracking-normal">
+          {renderFormattedQuestion(currentQ.question)}
         </div>
 
         {/* Figural Visual SVG Diagram (for Serial / Analogi / Penalaran Matriks) */}
@@ -644,13 +644,13 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
             </div>
 
             {/* Official Academic Explanation */}
-            <div className="bg-white border border-slate-200/90 rounded-2xl p-4 md:p-5 text-xs md:text-sm text-slate-700 space-y-1.5 shadow-2xs">
+            <div className="bg-white border border-slate-200/90 rounded-2xl p-4 md:p-5 text-xs md:text-sm text-slate-700 space-y-2 shadow-2xs">
               <span className="font-bold text-slate-900 block uppercase text-[11px] font-mono tracking-wider">
                 Penjelasan Akademis & Konteks Regulasi:
               </span>
-              <p className="leading-relaxed whitespace-pre-line text-slate-600">
-                {renderFormattedText(currentQ.explanation)}
-              </p>
+              <div className="text-slate-600">
+                {renderFormattedExplanation(currentQ.explanation)}
+              </div>
             </div>
 
             {/* Next Question Tactical Trigger & Shortcut Hint */}

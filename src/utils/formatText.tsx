@@ -30,3 +30,132 @@ export function renderFormattedText(text?: string): React.ReactNode {
 
   return parts.length > 0 ? parts : text;
 }
+
+/**
+ * Formats academic & regulatory explanations into clean, multi-line readable blocks
+ * instead of a single wall-of-text line, while preserving *italic* formatting.
+ */
+export function renderFormattedExplanation(text?: string): React.ReactNode {
+  if (!text) return null;
+
+  // Clean stray leading punctuation from PDF imports (e.g. ". Penyebaran Pembahasan: ...")
+  let cleaned = text.trim().replace(/^\.\s+/, '');
+
+  // Insert line breaks before bullets, equation labels, math step keywords, and structural markers
+  cleaned = cleaned
+    .replace(/\s*•\s*/g, '\n• ')
+    .replace(/(\.{2,3}\s*\([ivx\d]+\))\s+/gi, '$1\n')
+    .replace(
+      /\s+(Kunci Jawaban:|Skor Tertinggi(?:\s*\(\d+\))?:|Pembahasan:|Kesimpulan:|Analisis:|Misal:|Diketahui:|Ditanya:|Jawab:|Substitusi\b|Eliminasi\b|Jadi\b|Maka\b|Sehingga\b|Diperoleh\b)/gi,
+      '\n$1'
+    )
+    .replace(/\s+(Pilihan Skor \d+|Skor \d\s*:|Baris \d\s*:|Dari \(\d\)\s*:)/gi, '\n$1')
+    .replace(/(\s*=\s*(?:Rp\s*)?[\d.,]+(?:%|\s*[a-zA-Z])?)\s+(?=[^\n=]{1,28}=)/g, '$1\n');
+
+  // Split into raw lines, then break any remaining long single-line blocks (> 150 chars) at sentence boundaries
+  const rawLines = cleaned.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const lines: string[] = [];
+
+  for (const line of rawLines) {
+    if (line.length > 150 && !/^[-•\d]/.test(line)) {
+      // Split after sentence-ending period followed by space + capital letter, avoiding common abbreviations (No., UU., dll., s.d., Hlm.)
+      const sentences = line.split(/(?<!\b(?:No|Hlm|UU|PP|Pasal|Ayat|dll|dsb|dkk|s\.d|a\.n|Rp|\d))\.\s+(?=[A-Z])/);
+      if (sentences.length > 1) {
+        sentences.forEach((s, idx) => {
+          const trimmed = s.trim();
+          if (!trimmed) return;
+          lines.push(idx < sentences.length - 1 && !/[.!?]$/.test(trimmed) ? `${trimmed}.` : trimmed);
+        });
+        continue;
+      }
+    }
+    lines.push(line);
+  }
+
+  return (
+    <div className="space-y-2">
+      {lines.map((line, idx) => {
+        const isAnswerKey = /^(Kunci Jawaban:|Skor Tertinggi)/i.test(line);
+        const isBullet = /^([-•]|\d+[.)])\s+/.test(line);
+
+        if (isAnswerKey) {
+          return (
+            <div
+              key={`exp-key-${idx}`}
+              className="mt-2 pt-2 border-t border-slate-200/70 font-semibold text-slate-800"
+            >
+              {renderFormattedText(line)}
+            </div>
+          );
+        }
+
+        if (isBullet) {
+          return (
+            <div key={`exp-b-${idx}`} className="pl-3 border-l-2 border-slate-200 text-slate-700">
+              {renderFormattedText(line)}
+            </div>
+          );
+        }
+
+        return (
+          <p key={`exp-p-${idx}`} className="leading-relaxed">
+            {renderFormattedText(line)}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Formats question prompts so inline numbered lists (1) ..., (1) ..., • ...),
+ * premises, and trailing question sentences render on clean separate lines.
+ */
+export function renderFormattedQuestion(text?: string): React.ReactNode {
+  if (!text) return null;
+
+  let formatted = text
+    .trim()
+    .replace(/\s*•\s*/g, '\n• ')
+    .replace(/\s+(\d+\)\s+)/g, '\n$1')
+    .replace(/\s+(\(\d+\)\s+)/g, '\n$1')
+    .replace(/\s+(Premis \d+\s*:|Baris \d+\s*:|Baris Atas\s*:|Baris Bawah\s*:)/gi, '\n$1');
+
+  // If a numbered list item is immediately followed by a trailing question sentence, break before the question
+  const lines = formatted.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const finalLines: string[] = [];
+
+  for (const line of lines) {
+    if (/^(\d+\)|\(\d+\)|•)\s+/.test(line)) {
+      const m = line.match(
+        /^(.+?)\s+((?:Tata urutan|Urutan yang|Manakah|Berdasarkan|Dari (?:unsur|pernyataan|data|kalimat)|Pernyataan yang|Kesimpulan yang|Yang (?:termasuk|merupakan|benar|tepat)|Berapakah|Siapakah|Apakah)\b[\s\S]*)$/
+      );
+      if (m) {
+        finalLines.push(m[1].trim());
+        finalLines.push(m[2].trim());
+        continue;
+      }
+    }
+    finalLines.push(line);
+  }
+
+  return (
+    <div className="space-y-2">
+      {finalLines.map((line, idx) => {
+        const isListItem = /^(\d+\)|\(\d+\)|[-•])\s+/.test(line);
+        if (isListItem) {
+          return (
+            <div key={`q-li-${idx}`} className="pl-3 border-l-2 border-slate-200 text-slate-800">
+              {renderFormattedText(line)}
+            </div>
+          );
+        }
+        return (
+          <p key={`q-p-${idx}`} className="leading-relaxed">
+            {renderFormattedText(line)}
+          </p>
+        );
+      })}
+    </div>
+  );
+}

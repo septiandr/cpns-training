@@ -22,7 +22,7 @@ import {
   X
 } from 'lucide-react';
 import { saveQuizResult, getCatSeenIds, addCatSeenIds, clearCatSeenIds } from '../utils/storage';
-import { renderFormattedText } from '../utils/formatText';
+import { renderFormattedText, renderFormattedExplanation, renderFormattedQuestion } from '../utils/formatText';
 
 interface CatSimulatorProps {
   questions: Question[];
@@ -652,9 +652,9 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                     </div>
                   </div>
 
-                  <p className="text-sm md:text-base text-slate-900 leading-relaxed font-medium">
-                    {q.question}
-                  </p>
+                  <div className="text-sm md:text-base text-slate-900 leading-relaxed font-medium">
+                    {renderFormattedQuestion(q.question)}
+                  </div>
 
                   <div className="space-y-2 pt-1">
                     {(['A', 'B', 'C', 'D', 'E'] as OptionKey[]).map(opt => {
@@ -700,8 +700,8 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                       {q.trapAnalysis}
                     </div>
                     <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
-                      <strong className="text-slate-900 font-mono block mb-1">📚 PEMBAHASAN RESMI:</strong>
-                      {renderFormattedText(q.explanation)}
+                      <strong className="text-slate-900 font-mono block mb-1.5">📚 PEMBAHASAN RESMI:</strong>
+                      {renderFormattedExplanation(q.explanation)}
                     </div>
                   </div>
                 </div>
@@ -780,8 +780,8 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
         {/* Main Question Interface (Left 3 cols) */}
         <div className="lg:col-span-3 min-w-0 bg-white border border-slate-200/90 rounded-3xl p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 shadow-sm">
           {/* Question Text */}
-          <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] whitespace-pre-line min-h-[80px]">
-            {renderFormattedText(activeQuestion?.question)}
+          <div className="text-[15px] md:text-[17px] text-slate-800 font-medium leading-[1.7] min-h-[80px]">
+            {renderFormattedQuestion(activeQuestion?.question)}
           </div>
 
           {activeQuestion?.figuralSvg && (
@@ -830,22 +830,24 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
             })}
           </div>
 
-          {/* Navigation Controls (Always single row: Prev | Flag (center, icon-only on mobile) | Next) */}
+          {/* Navigation Controls (Always single row: Prev | Flag | Next; icon-only on mobile) */}
           <div className="flex items-center justify-between gap-2 sm:gap-3 pt-5 sm:pt-6 border-t border-slate-200">
             <button
               disabled={currentIndex === 0}
               onClick={() => setCurrentIndex(prev => prev - 1)}
-              className="px-3 sm:px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 sm:gap-1.5 cursor-pointer active:scale-[0.96] transition-transform shrink-0 whitespace-nowrap"
+              title="Soal Sebelumnya"
+              aria-label="Soal Sebelumnya"
+              className="px-3.5 sm:px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer active:scale-[0.96] transition-transform shrink-0 whitespace-nowrap"
             >
               <ChevronLeft className="w-4 h-4 shrink-0" />
-              <span>Sebelumnya</span>
+              <span className="hidden sm:inline">Sebelumnya</span>
             </button>
 
             <button
               onClick={handleToggleDoubt}
               title={isCurrentDoubt ? 'Ditandai Ragu' : 'Tandai Ragu-Ragu [R]'}
               aria-label={isCurrentDoubt ? 'Ditandai Ragu' : 'Tandai Ragu-Ragu'}
-              className={`px-3 sm:px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 border active:scale-[0.96] transition-all cursor-pointer shrink-0 whitespace-nowrap ${
+              className={`px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 border active:scale-[0.96] transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                 isCurrentDoubt
                   ? 'bg-amber-100 text-amber-900 border-amber-300 font-extrabold'
                   : 'bg-slate-100 text-slate-600 border-slate-200 hover:text-slate-900'
@@ -858,9 +860,11 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
             <button
               disabled={currentIndex === examQuestions.length - 1}
               onClick={() => setCurrentIndex(prev => prev + 1)}
-              className="ps-3.5 sm:ps-5 pe-3 sm:pe-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 sm:gap-1.5 shadow-xs active:scale-[0.96] transition-transform cursor-pointer shrink-0 whitespace-nowrap"
+              title="Soal Selanjutnya"
+              aria-label="Soal Selanjutnya"
+              className="px-3.5 sm:ps-5 sm:pe-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 sm:gap-1.5 shadow-xs active:scale-[0.96] transition-transform cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <span>Selanjutnya</span>
+              <span className="hidden sm:inline">Selanjutnya</span>
               <ChevronRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
