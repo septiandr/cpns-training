@@ -232,6 +232,7 @@ export const App: React.FC = () => {
         {activeTab === 'RADAR' && (
           <AnalyticsView 
             results={results} 
+            questions={questions}
             onStartExam={() => handleSelectTab('SIMULASI')}
           />
         )}

@@ -1,5 +1,6 @@
-import React from 'react';
-import { QuizResult } from '../types/quiz';
+import React, { useMemo } from 'react';
+import { Question, QuizResult } from '../types/quiz';
+import { getDrillHistory } from '../utils/storage';
 import { 
   TrendingUp, 
   Target, 
@@ -18,10 +19,78 @@ import {
 
 interface AnalyticsViewProps {
   results: QuizResult[];
+  questions: Question[];
   onStartExam: () => void;
 }
 
-export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, onStartExam }) => {
+interface KisiStat {
+  category: string;
+  subCategory: string;
+  totalAttempts: number;
+  wrongCount: number;
+  errorRate: number;
+  totalTimeSec: number;
+  timedCount: number;
+}
+
+export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions, onStartExam }) => {
+  const drillHistory = useMemo(() => getDrillHistory(), []);
+
+  // Aggregate mistakes per Kisi-Kisi (category + subCategory) from CAT/Mini-CAT + Quick Drill
+  const kisiMistakes = useMemo<KisiStat[]>(() => {
+    const qMap = new Map<string, Question>();
+    questions.forEach(q => qMap.set(q.id, q));
+
+    const stats = new Map<string, { category: string; subCategory: string; total: number; wrong: number; timeSec: number; timed: number }>();
+
+    const record = (q: Question, isWrong: boolean, timeSec?: number) => {
+      const key = `${q.category}::${q.subCategory}`;
+      const cur = stats.get(key) || { category: q.category, subCategory: q.subCategory, total: 0, wrong: 0, timeSec: 0, timed: 0 };
+      cur.total += 1;
+      if (isWrong) cur.wrong += 1;
+      if (typeof timeSec === 'number' && timeSec > 0) {
+        cur.timeSec += timeSec;
+        cur.timed += 1;
+      }
+      stats.set(key, cur);
+    };
+
+    // 1. From CAT & Mini-CAT results
+    results.forEach(res => {
+      Object.values(res.answers || {}).forEach(ans => {
+        const q = qMap.get(ans.questionId);
+        if (!q || !ans.selectedOption) return;
+        let isWrong = false;
+        if (q.category === 'TKP') {
+          const score = q.optionScores?.[ans.selectedOption] ?? 0;
+          isWrong = score < 5; // Skor < 5 dianggap belum optimal pada TKP
+        } else {
+          isWrong = ans.selectedOption !== q.correctOption;
+        }
+        record(q, isWrong, ans.timeSpentSeconds);
+      });
+    });
+
+    // 2. From Quick Drill history
+    Object.entries(drillHistory).forEach(([qid, rec]) => {
+      const q = qMap.get(qid);
+      if (!q) return;
+      record(q, !rec.isCorrect);
+    });
+
+    return Array.from(stats.values())
+      .filter(s => s.wrong > 0)
+      .map(s => ({
+        category: s.category,
+        subCategory: s.subCategory,
+        totalAttempts: s.total,
+        wrongCount: s.wrong,
+        errorRate: Math.round((s.wrong / s.total) * 100),
+        totalTimeSec: s.timeSec,
+        timedCount: s.timed,
+      }))
+      .sort((a, b) => b.wrongCount - a.wrongCount || b.errorRate - a.errorRate);
+  }, [results, questions, drillHistory]);
   if (results.length === 0) {
     return (
       <div className="max-w-3xl mx-auto py-20 px-6 text-center bg-white border border-slate-200/90 rounded-3xl space-y-5 shadow-sm">
@@ -293,13 +362,29 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, onStartEx
               Langkah Selanjutnya untuk Amankan Ranking:
             </h4>
             <ul className="text-xs text-slate-600 space-y-2 leading-relaxed">
+              {kisiMistakes.length > 0 ? (
+                <li className="flex items-start gap-2">
+                  <span className="text-rose-600 font-bold">•</span>
+                  <span>
+                    Prioritas utama perbaiki kisi-kisi{' '}
+                    <strong className="text-rose-700">{kisiMistakes[0].subCategory}</strong> ({kisiMistakes[0].wrongCount}× salah/kurang optimal)
+                    {kisiMistakes[1] ? (
+                      <>
+                        {' '}dan <strong className="text-rose-700">{kisiMistakes[1].subCategory}</strong> ({kisiMistakes[1].wrongCount}×)
+                      </>
+                    ) : null}
+                    .
+                  </span>
+                </li>
+              ) : (
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold">•</span>
+                  <span>Fokus drill kilat pada <strong>Hitung Cepat & Deret Angka</strong> untuk memotong waktu berpikir menjadi di bawah 30 detik.</span>
+                </li>
+              )}
               <li className="flex items-start gap-2">
                 <span className="text-blue-600 font-bold">•</span>
-                <span>Fokus drill kilat pada <strong>Hitung Cepat & Deret Angka</strong> untuk memotong waktu berpikir menjadi di bawah 30 detik.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-blue-600 font-bold">•</span>
-                <span>Buka tab <strong>Modul Dokumen 2026</strong> untuk membaca 4 Kausa Pancasila Notonagoro dan 45 butir pengamalan resmi.</span>
+                <span>Buka tab <strong>Kisi-Kisi SKD</strong> dan <strong>Arsenal Taktik</strong> untuk melatih subkategori yang tingkat kesalahannya masih tinggi.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-blue-600 font-bold">•</span>
@@ -316,6 +401,77 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, onStartEx
             <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
           </button>
         </div>
+      </div>
+
+      {/* Kisi-Kisi Weakness Breakdown (Most Missed Topics) */}
+      <div className="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 space-y-5 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <AlertTriangle className="w-5 h-5 text-rose-600" /> Peta Soal Paling Banyak Salah (Berdasarkan Kisi-Kisi)
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Akumulasi kesalahan dari Simulasi CAT/Mini-CAT &amp; Quick Drill (untuk TKP dihitung jika skor &lt; 5).
+            </p>
+          </div>
+          {kisiMistakes.length > 0 && (
+            <span className="text-xs font-mono font-bold px-3 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 w-fit">
+              {kisiMistakes.length} Sub-Materi Perlu Penguatan
+            </span>
+          )}
+        </div>
+
+        {kisiMistakes.length === 0 ? (
+          <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>Belum ada catatan kesalahan pada kisi-kisi yang terekam. Pertahankan akurasi dan kecepatan Anda!</span>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {kisiMistakes.slice(0, 10).map((item, idx) => {
+              const avgSec = item.timedCount > 0 ? Math.round(item.totalTimeSec / item.timedCount) : null;
+              return (
+                <div
+                  key={`${item.category}-${item.subCategory}`}
+                  className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/90 space-y-2.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-slate-900 text-white">
+                          #{idx + 1}
+                        </span>
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                          {item.category}
+                        </span>
+                        {avgSec !== null && (
+                          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
+                            avgSec > 60
+                              ? 'bg-amber-50 text-amber-800 border-amber-200'
+                              : 'bg-white text-slate-600 border-slate-200'
+                          }`}>
+                            ⏱️ {avgSec}s/soal
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-sm font-bold text-slate-900">{item.subCategory}</div>
+                    </div>
+                    <div className="text-right shrink-0 font-mono">
+                      <div className="text-sm font-black text-rose-600">{item.wrongCount} Salah</div>
+                      <div className="text-[10px] text-slate-500">dari {item.totalAttempts} soal ({item.errorRate}%)</div>
+                    </div>
+                  </div>
+                  <div className="w-full bg-slate-200/80 rounded-full h-2 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${item.errorRate >= 50 ? 'bg-rose-500' : 'bg-amber-500'}`}
+                      style={{ width: `${Math.min(100, item.errorRate)}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* History Log Table */}

@@ -1,5 +1,6 @@
 {
   "name": "cpns-skd-tactical",
+  "homepage": "https://cpns-training.vercel.app/",
   "private": true,
   "version": "1.0.0",
   "type": "module",
