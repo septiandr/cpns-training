@@ -17,11 +17,15 @@ import {
   ArrowRight,
   TrendingDown,
   Layers,
-  HelpCircle
+  HelpCircle,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
+import { CategoryFlowchart, TacticInlineDiagram } from './TacticDiagrams';
 
 export const TacticGuides: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<Category>('TIU');
+  const [expandedExamples, setExpandedExamples] = useState<Record<number, boolean>>({});
   const [activeCalculator, setActiveCalculator] = useState<'ROOTS' | 'DISCOUNT' | 'ALLIGATION' | 'WORKERS' | 'SPEED' | 'SQUARES' | 'FRACTIONS' | 'CIDR' | 'HANDSHAKE' | 'BRUTO'>('ROOTS');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -867,63 +871,83 @@ export const TacticGuides: React.FC = () => {
               <h2 className="text-xl md:text-2xl font-black text-slate-900">{activeGuide.title}</h2>
               <p className="text-xs md:text-sm text-slate-600 mt-1">{activeGuide.summary}</p>
             </div>
-            <div className="text-xs font-mono text-blue-700 font-bold px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 w-fit">
+            <div className="text-xs font-mono text-blue-700 font-bold px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 w-fit shrink-0">
               Total {activeGuide.tactics.length} Taktik & Rumus Aktif
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6">
-            {activeGuide.tactics.map((tactic, i) => (
-              <div 
-                key={i} 
-                className="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 hover:border-slate-300 transition-all space-y-5 shadow-sm"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="text-[11px] font-mono font-bold text-blue-700 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200">
-                      Taktik #{i + 1}
-                    </span>
-                    <h3 className="text-lg md:text-xl font-bold text-slate-900 mt-2">{tactic.name}</h3>
-                    <p className="text-xs md:text-sm text-slate-600 mt-1 leading-relaxed">{tactic.description}</p>
-                  </div>
-                </div>
+          {/* Visual Decision Flowchart */}
+          <CategoryFlowchart category={selectedCategory} />
 
-                {tactic.formulaOrRule && (
-                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 font-mono text-xs text-slate-800 whitespace-pre-wrap leading-relaxed shadow-inner">
-                    {tactic.formulaOrRule}
-                  </div>
-                )}
-
-                <div className="flex items-start gap-3 p-4 rounded-2xl bg-blue-50/70 border border-blue-200 text-xs">
-                  <Lightbulb className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-blue-950 block mb-0.5 font-mono uppercase tracking-wide">
-                      Mindset & Pola Pikir Refleks:
-                    </span>
-                    <p className="text-blue-900 leading-relaxed font-medium">{tactic.mentalModel}</p>
-                  </div>
-                </div>
-
-                {/* Example Problem */}
-                <div className="pt-3 border-t border-slate-100 space-y-3">
-                  <div className="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold">
-                    Bedah Efisiensi Kasus Riil:
-                  </div>
-                  <div className="p-4 md:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
-                    <div className="font-semibold text-slate-900 text-sm">Soal: {tactic.example.question}</div>
-                    <div className="text-rose-700 pl-3 border-l-2 border-rose-400 py-0.5">
-                      <strong>Cara Standar (Lambat):</strong> {tactic.example.normalMethod}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {activeGuide.tactics.map((tactic, i) => {
+              const isExpanded = !!expandedExamples[i];
+              return (
+                <div
+                  key={i}
+                  className="bg-white border border-slate-200/90 rounded-3xl p-5 md:p-6 hover:border-blue-300 transition-all space-y-4 shadow-sm flex flex-col justify-between"
+                >
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-mono font-bold text-blue-700 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200">
+                        Taktik #{i + 1}
+                      </span>
+                      <span className="text-[11px] font-mono text-emerald-700 font-bold px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200">
+                        ⚡ {tactic.example.timeSaved}
+                      </span>
                     </div>
-                    <div className="text-emerald-900 pl-3 border-l-2 border-emerald-500 py-0.5 font-medium">
-                      <strong>Jalan Pintas Taktis:</strong> {tactic.example.tacticalShortcut}
+
+                    <div>
+                      <h3 className="text-base md:text-lg font-extrabold text-slate-900">{tactic.name}</h3>
+                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">{tactic.description}</p>
                     </div>
-                    <div className="text-right text-[11px] font-mono text-blue-700 font-bold pt-1">
-                      ⚡ {tactic.example.timeSaved}
+
+                    {/* Visual SVG Diagram if available */}
+                    <TacticInlineDiagram name={tactic.name} />
+
+                    {tactic.formulaOrRule && (
+                      <div className="bg-slate-900 text-emerald-300 rounded-2xl p-3.5 font-mono text-xs whitespace-pre-wrap leading-relaxed shadow-inner">
+                        {tactic.formulaOrRule}
+                      </div>
+                    )}
+
+                    <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200/80 text-xs">
+                      <Lightbulb className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                      <p className="text-blue-950 leading-relaxed font-medium">{tactic.mentalModel}</p>
                     </div>
                   </div>
+
+                  {/* Collapsible Example Comparison */}
+                  <div className="pt-3 border-t border-slate-100">
+                    <button
+                      onClick={() => setExpandedExamples(prev => ({ ...prev, [i]: !prev[i] }))}
+                      className="w-full flex items-center justify-between text-xs font-mono font-bold text-slate-600 hover:text-blue-700 py-1 cursor-pointer transition-colors"
+                    >
+                      <span>{isExpanded ? 'Tutup Contoh Kasus' : 'Lihat Contoh Kasus (Cara Lama vs Shortcut)'}</span>
+                      {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                    </button>
+
+                    {isExpanded && (
+                      <div className="mt-3 space-y-2.5 text-xs animate-fade-in">
+                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-900">
+                          Soal: {tactic.example.question}
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <div className="p-3 rounded-xl bg-rose-50/80 border border-rose-200 text-rose-900">
+                            <strong className="block text-[11px] font-mono uppercase text-rose-700 mb-1">🐢 Cara Lambat</strong>
+                            {tactic.example.normalMethod}
+                          </div>
+                          <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-950 font-medium">
+                            <strong className="block text-[11px] font-mono uppercase text-emerald-700 mb-1">⚡ Jalan Pintas</strong>
+                            {tactic.example.tacticalShortcut}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
