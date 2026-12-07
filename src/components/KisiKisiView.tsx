@@ -554,6 +554,8 @@ export const COMPREHENSIVE_KISI_KISI: KisiKisiTopic[] = [
 interface KisiKisiViewProps {
   questions: Question[];
   onStartDrill?: (category: Category) => void;
+  initialDrillTarget?: { category: Category; subCategory: string } | null;
+  onConsumedInitialTarget?: () => void;
 }
 
 const KISI_DRILL_SESSIONS_KEY = 'cpns_kisi_drill_sessions_v1';
@@ -575,7 +577,11 @@ function loadKisiSessions(): Record<string, KisiDrillSession> {
   }
 }
 
-export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
+export const KisiKisiView: React.FC<KisiKisiViewProps> = ({
+  questions,
+  initialDrillTarget,
+  onConsumedInitialTarget,
+}) => {
   const [selectedPillar, setSelectedPillar] = useState<'ALL' | Category>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeDrillTopic, setActiveDrillTopic] = useState<KisiKisiTopic | null>(null);
@@ -686,6 +692,7 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
   React.useEffect(() => {
     if (questions.length === 0 || hasRestoredTopicRef.current) return;
     hasRestoredTopicRef.current = true;
+    if (initialDrillTarget) return;
     try {
       const activeId = localStorage.getItem(KISI_ACTIVE_TOPIC_KEY);
       if (activeId) {
@@ -696,6 +703,24 @@ export const KisiKisiView: React.FC<KisiKisiViewProps> = ({ questions }) => {
       }
     } catch {}
   }, [questions]);
+
+  // Launch targeted drill directly when navigated from Radar weakness card
+  React.useEffect(() => {
+    if (!initialDrillTarget || questions.length === 0) return;
+    const matchedTopic = COMPREHENSIVE_KISI_KISI.find(
+      t =>
+        t.category === initialDrillTarget.category &&
+        t.matchingSubCategories.includes(initialDrillTarget.subCategory)
+    );
+    if (matchedTopic) {
+      handleLaunchDrill(matchedTopic, false);
+    } else {
+      setActiveDrillTopic(null);
+      setSelectedPillar(initialDrillTarget.category);
+      setSearchQuery(initialDrillTarget.subCategory);
+    }
+    onConsumedInitialTarget?.();
+  }, [initialDrillTarget, questions]);
 
   // Persist per-topic drill progress whenever index/streak/score changes
   React.useEffect(() => {

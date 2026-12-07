@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Question, QuizResult } from '../types/quiz';
+import { Category, Question, QuizResult } from '../types/quiz';
 import { getDrillHistory } from '../utils/storage';
 import { 
   TrendingUp, 
@@ -21,6 +21,7 @@ interface AnalyticsViewProps {
   results: QuizResult[];
   questions: Question[];
   onStartExam: () => void;
+  onPracticeKisiKisi?: (category: Category, subCategory: string) => void;
 }
 
 interface KisiStat {
@@ -33,7 +34,7 @@ interface KisiStat {
   timedCount: number;
 }
 
-export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions, onStartExam }) => {
+export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions, onStartExam, onPracticeKisiKisi }) => {
   const drillHistory = useMemo(() => getDrillHistory(), []);
 
   // Aggregate mistakes per Kisi-Kisi (category + subCategory) from CAT/Mini-CAT + Quick Drill
@@ -467,6 +468,18 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
                       style={{ width: `${Math.min(100, item.errorRate)}%` }}
                     />
                   </div>
+                  {onPracticeKisiKisi && (
+                    <div className="pt-1 flex justify-end">
+                      <button
+                        onClick={() => onPracticeKisiKisi(item.category as Category, item.subCategory)}
+                        className="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 hover:border-blue-600 text-[11px] font-mono font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>Latih Kisi-Kisi Ini</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               );
             })}

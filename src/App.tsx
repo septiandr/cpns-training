@@ -17,7 +17,7 @@ import {
   Sun
 } from 'lucide-react';
 import { getStoredQuestionsAsync, getStoredResults } from './utils/storage';
-import { Question, QuizResult } from './types/quiz';
+import { Category, Question, QuizResult } from './types/quiz';
 import { QuickDrill } from './components/QuickDrill';
 import { CatSimulator } from './components/CatSimulator';
 import { KisiKisiView } from './components/KisiKisiView';
@@ -41,6 +41,7 @@ export const App: React.FC = () => {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [isLoadingBank, setIsLoadingBank] = useState<boolean>(true);
   const [results, setResults] = useState<QuizResult[]>([]);
+  const [kisiTarget, setKisiTarget] = useState<{ category: Category; subCategory: string } | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -202,6 +203,8 @@ export const App: React.FC = () => {
               <KisiKisiView 
                 questions={questions}
                 onStartDrill={() => handleSelectTab('DRILL')}
+                initialDrillTarget={kisiTarget}
+                onConsumedInitialTarget={() => setKisiTarget(null)}
               />
             )}
 
@@ -234,6 +237,10 @@ export const App: React.FC = () => {
             results={results} 
             questions={questions}
             onStartExam={() => handleSelectTab('SIMULASI')}
+            onPracticeKisiKisi={(category, subCategory) => {
+              setKisiTarget({ category, subCategory });
+              handleSelectTab('KISI_KISI');
+            }}
           />
         )}
       </main>
