@@ -118,7 +118,7 @@ export function renderFormattedQuestion(text?: string): React.ReactNode {
     .trim()
     .replace(/\s*•\s*/g, '\n• ')
     .replace(/\s+(\d+\)\s+)/g, '\n$1')
-    .replace(/\s+(\(\d+\)\s+)/g, '\n$1')
+    .replace(/\s+(\(\d+\)\s+(?!dan\b|atau\b|berikut\b|saja\b|cukup\b|tidak\b|yang\b|pada\b))/gi, '\n$1')
     .replace(/\s+(Premis \d+\s*:|Baris \d+\s*:|Baris Atas\s*:|Baris Bawah\s*:)/gi, '\n$1');
 
   // If a numbered list item is immediately followed by a trailing question sentence, break before the question
