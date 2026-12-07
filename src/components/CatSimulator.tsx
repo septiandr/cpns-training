@@ -365,7 +365,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                   <span className="px-2.5 py-1 rounded-lg bg-blue-100/70 text-blue-800 text-[11px] font-mono font-bold uppercase">
                     Rekomendasi Latihan Harian
                   </span>
-                  <span className="text-xs font-mono font-bold text-slate-500">25 Menit</span>
+                  <span className="text-xs font-mono font-bold text-slate-500">27 Menit</span>
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
                   Mini-CAT Refleks (30 Soal)
@@ -373,6 +373,10 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                 <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
                   30 Soal SKD murni (8 TWK, 10 TIU, 12 TKP) sesuai proporsi KepmenPAN-RB 674/2026. Melatih eksekusi kilat dan insting eliminasi jawaban dalam durasi 54 detik per soal.
                 </p>
+                <div className="px-3 py-2 rounded-xl bg-white border border-slate-200/80 text-[11px] font-mono text-slate-700 flex flex-wrap items-center justify-between gap-2">
+                  <span>🏆 Maks: <strong className="text-blue-700">150 Poin</strong> (TWK 40 • TIU 50 • TKP 60)</span>
+                  <span className="text-emerald-700 font-bold">Target ≥ 115</span>
+                </div>
                 <div className="flex items-center gap-4 text-xs font-mono text-slate-500 pt-2 border-t border-slate-200/70">
                   <span>🎯 30 Soal SKD</span>
                   <span>⏱️ 54s / soal</span>
@@ -403,6 +407,10 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                 <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
                   100 Menit nonstop tanpa pause. Menguji ketahanan stamina otak agar tidak terjadi <em>cognitive exhaustion</em> saat menghitung soal TIU di nomor 60 ke atas.
                 </p>
+                <div className="px-3 py-2 rounded-xl bg-white border border-slate-200/80 text-[11px] font-mono text-slate-700 flex flex-wrap items-center justify-between gap-2">
+                  <span>🏆 Maks: <strong className="text-slate-900">550 Poin</strong> (TWK 150 • TIU 175 • TKP 225)</span>
+                  <span className="text-emerald-700 font-bold">Target ≥ 440</span>
+                </div>
                 <div className="flex items-center gap-4 text-xs font-mono text-slate-500 pt-2 border-t border-slate-200/70">
                   <span>🔥 110 Soal Penuh</span>
                   <span>⏱️ 54s / soal</span>
