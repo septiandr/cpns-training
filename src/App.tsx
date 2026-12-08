@@ -14,7 +14,8 @@ import {
   X,
   ChevronRight,
   Moon,
-  Sun
+  Sun,
+  Calendar
 } from 'lucide-react';
 import { getStoredQuestionsAsync, getStoredResults } from './utils/storage';
 import { Category, Question, QuizResult } from './types/quiz';
@@ -25,6 +26,13 @@ import { TacticGuides } from './components/TacticGuides';
 import { QuestionManager } from './components/QuestionManager';
 import { AnalyticsView } from './components/AnalyticsView';
 import { OfficialDocModule } from './components/OfficialDocModule';
+import {
+  ExamScheduleModal,
+  ExamScheduleConfig,
+  getCountdownParts,
+  loadExamSchedule,
+  saveExamSchedule,
+} from './components/ExamScheduleModal';
 
 type Tab = 'DRILL' | 'SIMULASI' | 'KISI_KISI' | 'DOC_2026' | 'TAKTIK' | 'BANK_SOAL' | 'RADAR';
 
@@ -42,6 +50,21 @@ export const App: React.FC = () => {
   const [isLoadingBank, setIsLoadingBank] = useState<boolean>(true);
   const [results, setResults] = useState<QuizResult[]>([]);
   const [kisiTarget, setKisiTarget] = useState<{ category: Category; subCategory: string } | null>(null);
+  const [examSchedule, setExamSchedule] = useState<ExamScheduleConfig>(() => loadExamSchedule());
+  const [scheduleModalOpen, setScheduleModalOpen] = useState<boolean>(false);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setNowMs(Date.now()), 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  const handleUpdateSchedule = (next: ExamScheduleConfig) => {
+    setExamSchedule(next);
+    saveExamSchedule(next);
+  };
+
+  const countdown = getCountdownParts(examSchedule.examDate, examSchedule.examTime, nowMs);
 
   useEffect(() => {
     let mounted = true;
@@ -146,6 +169,23 @@ export const App: React.FC = () => {
 
           {/* Right Action Elements */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Live Exam Countdown & Schedule Button */}
+            <button
+              onClick={() => setScheduleModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-mono font-bold active:scale-[0.96] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+              title="Lihat Countdown & Atur Jadwal Tes CPNS"
+            >
+              <Calendar className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              {countdown.isPast ? (
+                <span>Jadwal Tes</span>
+              ) : (
+                <span>
+                  H-{countdown.days}
+                  <span className="hidden xl:inline text-blue-600 font-normal"> • {String(countdown.hours).padStart(2, '0')}j</span>
+                </span>
+              )}
+            </button>
+
             {/* Eye-Comfort Mode Toggle (Warm Light / Low-Glare Night) */}
             <button
               onClick={() => setComfortDark(d => !d)}
@@ -393,6 +433,13 @@ export const App: React.FC = () => {
           Ambang Batas Umum: TWK 65, TIU 80, TKP 166 • Cum Laude/Diaspora: 311 (TIU ≥85) • Bobot Integrasi SKD 40% : SKB 60%.
         </div>
       </footer>
+
+      <ExamScheduleModal
+        isOpen={scheduleModalOpen}
+        onClose={() => setScheduleModalOpen(false)}
+        schedule={examSchedule}
+        onUpdateSchedule={handleUpdateSchedule}
+      />
     </div>
   );
 };
