@@ -1,6 +1,6 @@
 import { Question, QuizResult } from '../types/quiz';
 
-const STORAGE_KEY_QUESTIONS = 'cpns_drill_questions_v43_unique_1840';
+const STORAGE_KEY_QUESTIONS = 'cpns_drill_questions_v44_unique_1837';
 const STORAGE_KEY_RESULTS = 'cpns_drill_results_v4';
 const STORAGE_KEY_BOOKMARKS = 'cpns_drill_bookmarks_v4';
 const STORAGE_KEY_DRILL_HISTORY = 'cpns_drill_history_v1';
