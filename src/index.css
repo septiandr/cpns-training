@@ -109,43 +109,96 @@
 }
 
 /* Eye-Comfort Low-Glare Night Mode */
+html.dark-comfort {
+  color-scheme: dark;
+}
+
 html.dark-comfort body {
-  background-color: #111620;
+  background-color: #0F141D;
   color: #E2E8F0;
+}
+
+html.dark-comfort ::-webkit-scrollbar-track {
+  background: #111620;
+}
+html.dark-comfort ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark-comfort ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Main Page & Card Surfaces */
+html.dark-comfort .bg-\[\#F4F4F2\],
+html.dark-comfort .bg-\[\#F8FAFC\] {
+  background-color: #0F141D !important;
 }
 
 html.dark-comfort .bg-white,
 html.dark-comfort .bg-white\/95,
-html.dark-comfort .bg-white\/90 {
-  background-color: #1A212E !important;
-}
-
-html.dark-comfort .bg-\[\#F8FAFC\] {
-  background-color: #111620 !important;
+html.dark-comfort .bg-white\/90,
+html.dark-comfort .bg-white\/80,
+html.dark-comfort .card-elevation-sm {
+  background-color: #18202C !important;
 }
 
 html.dark-comfort .bg-slate-50,
+html.dark-comfort .bg-slate-50\/90,
 html.dark-comfort .bg-slate-50\/80,
 html.dark-comfort .bg-slate-50\/70,
-html.dark-comfort .bg-slate-50\/60 {
-  background-color: #151B26 !important;
+html.dark-comfort .bg-slate-50\/60,
+html.dark-comfort .bg-slate-50\/50 {
+  background-color: #131A24 !important;
 }
 
 html.dark-comfort .bg-slate-100,
+html.dark-comfort .bg-slate-100\/90,
 html.dark-comfort .bg-slate-100\/80,
-html.dark-comfort .bg-slate-100\/90 {
-  background-color: #232C3D !important;
+html.dark-comfort .bg-slate-100\/70 {
+  background-color: #202938 !important;
 }
 
+html.dark-comfort .bg-slate-200,
+html.dark-comfort .bg-slate-200\/80 {
+  background-color: #2A3548 !important;
+}
+
+html.dark-comfort .bg-slate-900 {
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+html.dark-comfort .hover\:bg-slate-800:hover {
+  background-color: #1D4ED8 !important;
+}
+
+/* Hover States */
+html.dark-comfort .hover\:bg-white\/50:hover,
+html.dark-comfort .hover\:bg-slate-50:hover,
+html.dark-comfort .hover\:bg-slate-50\/60:hover,
+html.dark-comfort .hover\:bg-slate-100:hover {
+  background-color: #222C3D !important;
+}
+html.dark-comfort .hover\:bg-slate-200:hover {
+  background-color: #2D394F !important;
+}
+
+/* Borders */
+html.dark-comfort .border-slate-300,
 html.dark-comfort .border-slate-200,
 html.dark-comfort .border-slate-200\/90,
 html.dark-comfort .border-slate-200\/80,
 html.dark-comfort .border-slate-200\/70,
 html.dark-comfort .border-slate-200\/60,
 html.dark-comfort .border-slate-100 {
-  border-color: #2B3548 !important;
+  border-color: #2A3548 !important;
 }
 
+html.dark-comfort .divide-slate-100 > :not(:last-child),
+html.dark-comfort .divide-slate-200 > :not(:last-child) {
+  border-color: #2A3548 !important;
+}
+
+/* Typography */
 html.dark-comfort .text-slate-900,
 html.dark-comfort .text-slate-950 {
   color: #F1F5F9 !important;
@@ -164,11 +217,38 @@ html.dark-comfort .text-slate-500 {
   color: #94A3B8 !important;
 }
 
+html.dark-comfort .text-slate-400 {
+  color: #7C8CA3 !important;
+}
+
+/* Form Controls & Code */
+html.dark-comfort input,
+html.dark-comfort select,
+html.dark-comfort textarea {
+  background-color: #131A24 !important;
+  color: #F1F5F9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark-comfort input::placeholder,
+html.dark-comfort textarea::placeholder {
+  color: #64748B !important;
+}
+
+html.dark-comfort code {
+  background-color: #202938 !important;
+  color: #93C5FD !important;
+}
+
+/* Semantic Accents */
 html.dark-comfort .bg-blue-50,
 html.dark-comfort .bg-blue-50\/80,
-html.dark-comfort .bg-blue-50\/60 {
-  background-color: rgba(37, 99, 235, 0.14) !important;
-  border-color: rgba(59, 130, 246, 0.3) !important;
+html.dark-comfort .bg-blue-50\/70,
+html.dark-comfort .bg-blue-50\/60,
+html.dark-comfort .bg-blue-50\/40,
+html.dark-comfort .bg-blue-100\/70 {
+  background-color: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
 }
 
 html.dark-comfort .text-blue-950,
@@ -180,9 +260,11 @@ html.dark-comfort .text-blue-700 {
 
 html.dark-comfort .bg-emerald-50,
 html.dark-comfort .bg-emerald-50\/90,
-html.dark-comfort .bg-emerald-50\/80 {
-  background-color: rgba(16, 185, 129, 0.14) !important;
-  border-color: rgba(16, 185, 129, 0.32) !important;
+html.dark-comfort .bg-emerald-50\/80,
+html.dark-comfort .bg-emerald-50\/70,
+html.dark-comfort .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
 }
 
 html.dark-comfort .text-emerald-950,
@@ -194,9 +276,12 @@ html.dark-comfort .text-emerald-700 {
 
 html.dark-comfort .bg-rose-50,
 html.dark-comfort .bg-rose-50\/90,
-html.dark-comfort .bg-rose-50\/80 {
-  background-color: rgba(244, 63, 94, 0.14) !important;
-  border-color: rgba(244, 63, 94, 0.32) !important;
+html.dark-comfort .bg-rose-50\/80,
+html.dark-comfort .bg-rose-50\/70,
+html.dark-comfort .bg-rose-100,
+html.dark-comfort .bg-rose-100\/70 {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+  border-color: rgba(244, 63, 94, 0.35) !important;
 }
 
 html.dark-comfort .text-rose-950,
@@ -209,9 +294,11 @@ html.dark-comfort .text-rose-700 {
 html.dark-comfort .bg-amber-50,
 html.dark-comfort .bg-amber-50\/90,
 html.dark-comfort .bg-amber-50\/80,
-html.dark-comfort .bg-amber-50\/60 {
-  background-color: rgba(245, 158, 11, 0.14) !important;
-  border-color: rgba(245, 158, 11, 0.32) !important;
+html.dark-comfort .bg-amber-50\/70,
+html.dark-comfort .bg-amber-50\/60,
+html.dark-comfort .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
 }
 
 html.dark-comfort .text-amber-950,
