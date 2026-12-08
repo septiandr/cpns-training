@@ -63,6 +63,8 @@ export const TacticGuides: React.FC = () => {
 
   // 7. Pecahan Sakti
   const [fractionInput, setFractionInput] = useState('');
+  const [fractionGroup, setFractionGroup] = useState<string>('ALL');
+  const [hideFractionCol, setHideFractionCol] = useState<boolean>(false);
 
   // 8. CIDR
   const [selectedCidr, setSelectedCidr] = useState<number>(27);
@@ -134,26 +136,67 @@ export const TacticGuides: React.FC = () => {
   const bungaDapat = Math.round((modalBank * bungaTahunan * bulanBank) / 1200);
   const totalAkhirBank = modalBank + bungaDapat;
 
-  // Fraction quick match list
-  const fractions = [
-    { dec: '0.125', frac: '1/8', pct: '12.5%' },
-    { dec: '0.166...', frac: '1/6', pct: '16.67%' },
-    { dec: '0.25', frac: '1/4', pct: '25%' },
-    { dec: '0.333...', frac: '1/3', pct: '33.33%' },
-    { dec: '0.375', frac: '3/8', pct: '37.5%' },
-    { dec: '0.50', frac: '1/2', pct: '50%' },
-    { dec: '0.625', frac: '5/8', pct: '62.5%' },
-    { dec: '0.666...', frac: '2/3', pct: '66.67%' },
-    { dec: '0.75', frac: '3/4', pct: '75%' },
-    { dec: '0.833...', frac: '5/6', pct: '83.33%' },
-    { dec: '0.875', frac: '7/8', pct: '87.5%' },
-    { dec: '0.888...', frac: '8/9', pct: '88.89%' },
-    { dec: '0.0625', frac: '1/16', pct: '6.25%' },
+  // Fraction quick match list grouped by denominator family
+  const fractionGroups = [
+    { id: 'ALL', label: 'Semua' },
+    { id: '248', label: 'Per-2, 4 & 8' },
+    { id: '510', label: 'Per-5, 10, 20, 25 & 50' },
+    { id: '36', label: 'Per-3 & 6' },
+    { id: '911', label: 'Per-9 & 11' },
+    { id: 'HOTS', label: 'Bonus HOTS' },
   ];
 
-  const filteredFractions = fractions.filter(f => 
-    f.dec.includes(fractionInput) || f.frac.includes(fractionInput) || f.pct.includes(fractionInput)
-  );
+  const fractions = [
+    // Per-2, 4, 8
+    { group: '248', groupLabel: 'Per-2, 4 & 8', dec: '0,5', frac: '1/2', pct: '50%' },
+    { group: '248', groupLabel: 'Per-2, 4 & 8', dec: '0,25', frac: '1/4', pct: '25%' },
+    { group: '248', groupLabel: 'Per-2, 4 & 8', dec: '0,75', frac: '3/4', pct: '75%' },
+    { group: '248', groupLabel: 'Per-2, 4 & 8', dec: '0,125', frac: '1/8', pct: '12,5%' },
+    { group: '248', groupLabel: 'Per-2, 4 & 8', dec: '0,375', frac: '3/8', pct: '37,5%' },
+    { group: '248', groupLabel: 'Per-2, 4 & 8', dec: '0,625', frac: '5/8', pct: '62,5%' },
+    { group: '248', groupLabel: 'Per-2, 4 & 8', dec: '0,875', frac: '7/8', pct: '87,5%' },
+    // Per-5, 10, 20, 25, 50
+    { group: '510', groupLabel: 'Per-5, 10, 20, 25 & 50', dec: '0,2', frac: '1/5', pct: '20%' },
+    { group: '510', groupLabel: 'Per-5, 10, 20, 25 & 50', dec: '0,4', frac: '2/5', pct: '40%' },
+    { group: '510', groupLabel: 'Per-5, 10, 20, 25 & 50', dec: '0,6', frac: '3/5', pct: '60%' },
+    { group: '510', groupLabel: 'Per-5, 10, 20, 25 & 50', dec: '0,8', frac: '4/5', pct: '80%' },
+    { group: '510', groupLabel: 'Per-5, 10, 20, 25 & 50', dec: '0,1', frac: '1/10', pct: '10%' },
+    { group: '510', groupLabel: 'Per-5, 10, 20, 25 & 50', dec: '0,05', frac: '1/20', pct: '5%' },
+    { group: '510', groupLabel: 'Per-5, 10, 20, 25 & 50', dec: '0,04', frac: '1/25', pct: '4%' },
+    { group: '510', groupLabel: 'Per-5, 10, 20, 25 & 50', dec: '0,02', frac: '1/50', pct: '2%' },
+    // Per-3 & 6
+    { group: '36', groupLabel: 'Per-3 & 6', dec: '0,333...', frac: '1/3', pct: '33,33%' },
+    { group: '36', groupLabel: 'Per-3 & 6', dec: '0,667...', frac: '2/3', pct: '66,67%' },
+    { group: '36', groupLabel: 'Per-3 & 6', dec: '0,167...', frac: '1/6', pct: '16,67%' },
+    { group: '36', groupLabel: 'Per-3 & 6', dec: '0,833...', frac: '5/6', pct: '83,33%' },
+    // Per-9 & 11
+    { group: '911', groupLabel: 'Per-9 & 11', dec: '0,111...', frac: '1/9', pct: '11,11%' },
+    { group: '911', groupLabel: 'Per-9 & 11', dec: '0,222...', frac: '2/9', pct: '22,22%' },
+    { group: '911', groupLabel: 'Per-9 & 11', dec: '0,444...', frac: '4/9', pct: '44,44%' },
+    { group: '911', groupLabel: 'Per-9 & 11', dec: '0,556...', frac: '5/9', pct: '55,56%' },
+    { group: '911', groupLabel: 'Per-9 & 11', dec: '0,778...', frac: '7/9', pct: '77,78%' },
+    { group: '911', groupLabel: 'Per-9 & 11', dec: '0,889...', frac: '8/9', pct: '88,89%' },
+    { group: '911', groupLabel: 'Per-9 & 11', dec: '0,0909...', frac: '1/11', pct: '9,09%' },
+    { group: '911', groupLabel: 'Per-9 & 11', dec: '0,1818...', frac: '2/11', pct: '18,18%' },
+    { group: '911', groupLabel: 'Per-9 & 11', dec: '0,2727...', frac: '3/11', pct: '27,27%' },
+    // Bonus HOTS
+    { group: 'HOTS', groupLabel: 'Bonus HOTS', dec: '0,1428...', frac: '1/7', pct: '14,28%' },
+    { group: 'HOTS', groupLabel: 'Bonus HOTS', dec: '0,0833...', frac: '1/12', pct: '8,33%' },
+    { group: 'HOTS', groupLabel: 'Bonus HOTS', dec: '0,0625', frac: '1/16', pct: '6,25%' },
+    { group: 'HOTS', groupLabel: 'Bonus HOTS', dec: '0,025', frac: '1/40', pct: '2,5%' },
+  ];
+
+  const normalizedFractionQuery = fractionInput.trim().toLowerCase().replace(/\./g, ',');
+  const filteredFractions = fractions.filter(f => {
+    const matchesGroup = fractionGroup === 'ALL' || f.group === fractionGroup;
+    if (!matchesGroup) return false;
+    if (!normalizedFractionQuery) return true;
+    return (
+      f.dec.toLowerCase().includes(normalizedFractionQuery) ||
+      f.frac.toLowerCase().includes(normalizedFractionQuery) ||
+      f.pct.toLowerCase().includes(normalizedFractionQuery)
+    );
+  });
 
   return (
     <div className="space-y-8 w-full pb-20 animate-fade-in">
@@ -779,34 +822,110 @@ export const TacticGuides: React.FC = () => {
         {/* 7. PECAHAN SAKTI MATCHER */}
         {activeCalculator === 'FRACTIONS' && (
           <div className="space-y-4 animate-fade-in">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-xs font-mono font-bold text-blue-700 uppercase">Tabel Matcher Pecahan Sakti BKN</span>
-              <div className="relative w-full sm:w-64">
-                <input
-                  type="text"
-                  placeholder="Ketik desimal / pecahan e.g. 0.875..."
-                  value={fractionInput}
-                  onChange={e => setFractionInput(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
-                />
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-2.5 pointer-events-none" />
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <span className="text-xs font-mono font-bold text-blue-700 uppercase">
+                  Tabel Hafalan Pecahan Sakti BKN ({filteredFractions.length} Entri)
+                </span>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  Konversi cepat Persen ↔ Desimal ↔ Pecahan agar hemat waktu di soal Berhitung Cepat TIU.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setHideFractionCol(prev => !prev)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer ${
+                    hideFractionCol
+                      ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
+                      : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                  }`}
+                >
+                  {hideFractionCol ? '👁️ Tampilkan Pecahan' : '🧠 Mode Hafalan (Tutup Pecahan)'}
+                </button>
+                <div className="relative w-full sm:w-64">
+                  <input
+                    type="text"
+                    placeholder="Cari e.g. 0,875 / 3/8 / 12,5%..."
+                    value={fractionInput}
+                    onChange={e => setFractionInput(e.target.value)}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
+                  />
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-2 pointer-events-none" />
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-              {filteredFractions.map((f, idx) => (
-                <div 
-                  key={idx} 
-                  className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 transition-all cursor-pointer group shadow-xs"
+            {/* Group filter pills */}
+            <div className="flex flex-wrap gap-1.5">
+              {fractionGroups.map(g => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setFractionGroup(g.id)}
+                  className={`px-3 py-1 rounded-xl text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                    fractionGroup === g.id
+                      ? 'bg-blue-600 text-white shadow-xs'
+                      : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200'
+                  }`}
                 >
-                  <div className="text-[10px] text-slate-400 font-mono uppercase font-semibold">Desimal</div>
-                  <div className="text-sm font-black text-slate-900 group-hover:text-blue-700 font-mono">{f.dec}</div>
-                  <div className="mt-2 flex items-center justify-between pt-1.5 border-t border-slate-200/80">
-                    <span className="text-xs font-black text-blue-700 font-mono">{f.frac}</span>
-                    <span className="text-[10px] text-slate-500 font-bold">{f.pct}</span>
-                  </div>
-                </div>
+                  {g.label}
+                </button>
               ))}
+            </div>
+
+            {/* Structured Table */}
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-mono uppercase text-slate-500">
+                    <th className="py-2.5 px-4 font-bold">Persen (%)</th>
+                    <th className="py-2.5 px-4 font-bold">Desimal</th>
+                    <th className="py-2.5 px-4 font-bold">Pecahan</th>
+                    <th className="py-2.5 px-4 font-bold hidden sm:table-cell">Keluarga</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredFractions.map((f, idx) => (
+                    <tr key={idx} className="hover:bg-blue-50/40 transition-colors">
+                      <td className="py-2.5 px-4 font-mono font-bold text-slate-900">{f.pct}</td>
+                      <td className="py-2.5 px-4 font-mono font-semibold text-slate-700">{f.dec}</td>
+                      <td className="py-2.5 px-4 font-mono font-black text-blue-700">
+                        {hideFractionCol ? (
+                          <span className="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-400 select-none">
+                            ?/?
+                          </span>
+                        ) : (
+                          f.frac
+                        )}
+                      </td>
+                      <td className="py-2.5 px-4 text-[11px] font-mono text-slate-500 hidden sm:table-cell">
+                        {f.groupLabel}
+                      </td>
+                    </tr>
+                  ))}
+                  {filteredFractions.length === 0 && (
+                    <tr>
+                      <td colSpan={4} className="py-6 text-center text-slate-400 font-mono">
+                        Tidak ada entri yang cocok dengan "{fractionInput}".
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Trik Cepat Menghafal */}
+            <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-200/80 space-y-1.5 text-xs text-slate-700">
+              <div className="font-mono font-bold text-blue-800 uppercase text-[11px]">
+                💡 Trik Cepat Menghafal Pecahan Sakti
+              </div>
+              <ul className="list-disc pl-4 space-y-1 text-[11px] leading-relaxed">
+                <li><strong>Per-8 = kelipatan 12,5%:</strong> cukup hafal <code>1/8 = 12,5%</code>, lalu kalikan pembilangnya (<code>3/8 = 37,5%</code>, <code>5/8 = 62,5%</code>, <code>7/8 = 87,5%</code>).</li>
+                <li><strong>Per-9 = angka kembar:</strong> <code>a/9</code> selalu <code>0,aaa...</code> (<code>1/9 = 11,11%</code>, <code>2/9 = 22,22%</code>, <code>5/9 = 55,56%</code>).</li>
+                <li><strong>Per-11 = kelipatan 9 berulang:</strong> <code>1/11 = 9,09%</code>, <code>2/11 = 18,18%</code>, <code>3/11 = 27,27%</code>.</li>
+                <li><strong>Saling tukar posisi:</strong> <code>1/4 = 25% ↔ 1/25 = 4%</code>, <code>1/5 = 20% ↔ 1/20 = 5%</code>, <code>1/2 = 50% ↔ 1/50 = 2%</code>.</li>
+              </ul>
             </div>
           </div>
         )}

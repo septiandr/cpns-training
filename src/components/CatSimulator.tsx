@@ -449,6 +449,50 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
     const isPassingGradeLolos = result.passingGradeStatus.overall;
     const isRankingSafe = result.passingGradeStatus.targetRankingAchieved;
 
+    const summaryStats = examQuestions.reduce(
+      (acc, q) => {
+        const userAns = answers[q.id];
+        const isTkp = q.category === 'TKP';
+        const isCorrect = isTkp ? (q.optionScores?.[userAns] === 5) : (userAns === q.correctOption);
+        const isDoubt = Boolean(doubtful[q.id]);
+
+        if (!userAns) acc.unanswered += 1;
+        if (isCorrect) acc.correct += 1;
+        else acc.wrong += 1;
+        if (isDoubt) acc.doubt += 1;
+
+        if (q.category === 'TWK') {
+          acc.twkTotal += 1;
+          if (isCorrect) acc.twkCorrect += 1;
+          else acc.twkWrong += 1;
+        } else if (q.category === 'TIU') {
+          acc.tiuTotal += 1;
+          if (isCorrect) acc.tiuCorrect += 1;
+          else acc.tiuWrong += 1;
+        } else if (q.category === 'TKP') {
+          acc.tkpTotal += 1;
+          if (isCorrect) acc.tkpMax += 1;
+          else acc.tkpBelowMax += 1;
+        }
+        return acc;
+      },
+      {
+        correct: 0,
+        wrong: 0,
+        unanswered: 0,
+        doubt: 0,
+        twkTotal: 0,
+        twkCorrect: 0,
+        twkWrong: 0,
+        tiuTotal: 0,
+        tiuCorrect: 0,
+        tiuWrong: 0,
+        tkpTotal: 0,
+        tkpMax: 0,
+        tkpBelowMax: 0
+      }
+    );
+
     return (
       <div className="w-full space-y-8 pb-20 animate-fade-in">
         {/* Results Banner */}
@@ -480,6 +524,22 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
               <p className="text-xs md:text-sm text-slate-600 mt-1">
                 Waktu pengerjaan: {formatTime(result.totalDurationSeconds)} • Mode: {result.mode}
               </p>
+              <div className="flex flex-wrap items-center gap-2 mt-3">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-100/90 text-emerald-800 border border-emerald-300 text-xs font-mono font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Benar: {summaryStats.correct}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-100/90 text-rose-800 border border-rose-300 text-xs font-mono font-bold">
+                  <AlertCircle className="w-3.5 h-3.5" /> Salah: {summaryStats.wrong}
+                </span>
+                {summaryStats.unanswered > 0 && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 text-slate-700 border border-slate-300 text-xs font-mono font-bold">
+                    Kosong: {summaryStats.unanswered}
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/80 text-slate-700 border border-slate-200 text-xs font-mono font-semibold">
+                  Total: {examQuestions.length} Soal
+                </span>
+              </div>
             </div>
 
             <div className="flex items-center gap-2.5">
@@ -544,6 +604,11 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                   style={{ width: `${Math.min(100, (result.scoreBreakdown.TWK / 150) * 100)}%` }}
                 />
               </div>
+              <div className="text-[11px] font-mono text-slate-600 mt-2 flex items-center gap-2">
+                <span className="text-emerald-700 font-bold">{summaryStats.twkCorrect} Benar</span>
+                <span>•</span>
+                <span className="text-rose-700 font-bold">{summaryStats.twkWrong} Salah</span>
+              </div>
             </div>
 
             <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
@@ -564,6 +629,11 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                   style={{ width: `${Math.min(100, (result.scoreBreakdown.TIU / 175) * 100)}%` }}
                 />
               </div>
+              <div className="text-[11px] font-mono text-slate-600 mt-2 flex items-center gap-2">
+                <span className="text-emerald-700 font-bold">{summaryStats.tiuCorrect} Benar</span>
+                <span>•</span>
+                <span className="text-rose-700 font-bold">{summaryStats.tiuWrong} Salah</span>
+              </div>
             </div>
 
             <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
@@ -583,6 +653,11 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                   className={`h-full ${result.passingGradeStatus.TKP ? 'bg-emerald-500' : 'bg-rose-500'}`} 
                   style={{ width: `${Math.min(100, (result.scoreBreakdown.TKP / 225) * 100)}%` }}
                 />
+              </div>
+              <div className="text-[11px] font-mono text-slate-600 mt-2 flex items-center gap-2">
+                <span className="text-emerald-700 font-bold">{summaryStats.tkpMax} Skor 5</span>
+                <span>•</span>
+                <span className="text-rose-700 font-bold">{summaryStats.tkpBelowMax} &lt;5</span>
               </div>
             </div>
 
@@ -618,7 +693,11 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {flt === 'ALL' ? 'Semua' : flt === 'WRONG' ? 'Salah Saja' : 'Ragu-Ragu'}
+                  {flt === 'ALL'
+                    ? `Semua (${examQuestions.length})`
+                    : flt === 'WRONG'
+                    ? `Salah Saja (${summaryStats.wrong})`
+                    : `Ragu-Ragu (${summaryStats.doubt})`}
                 </button>
               ))}
             </div>
