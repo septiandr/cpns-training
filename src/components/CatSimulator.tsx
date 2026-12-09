@@ -310,9 +310,10 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center shrink-0 min-w-[160px]">
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center shrink-0 min-w-[180px]">
               <span className="text-[11px] font-mono text-slate-500 font-semibold block uppercase">Target Kelulusan</span>
-              <span className="text-2xl font-black text-slate-900 font-mono">≥ 440 Poin</span>
+              <span className="text-xl font-black text-slate-900 font-mono">Full ≥ 440</span>
+              <span className="text-xs font-black text-blue-700 font-mono block">Mini ≥ 115</span>
               <span className="text-[10px] text-emerald-600 font-bold block mt-0.5">Ranking 3x Formasi Aman</span>
             </div>
           </div>
@@ -448,6 +449,15 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
   if (examCompleted && result) {
     const isPassingGradeLolos = result.passingGradeStatus.overall;
     const isRankingSafe = result.passingGradeStatus.targetRankingAchieved;
+    const isMiniMode = result.mode === 'MINI_CAT_30';
+    const twkThreshold = isMiniMode ? 20 : 65;
+    const tiuThreshold = isMiniMode ? 25 : 80;
+    const tkpThreshold = isMiniMode ? 40 : 166;
+    const twkMax = isMiniMode ? 40 : 150;
+    const tiuMax = isMiniMode ? 50 : 175;
+    const tkpMax = isMiniMode ? 60 : 225;
+    const targetRankingThreshold = isMiniMode ? 115 : 440;
+    const totalMaxScore = isMiniMode ? 150 : 550;
 
     const summaryStats = examQuestions.reduce(
       (acc, q) => {
@@ -519,17 +529,17 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                   : '💀 GAGAL PASSING GRADE — TERELIMINASI OTOMATIS'}
               </span>
               <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-2">
-                Total Perolehan: <span className="text-blue-700 font-mono">{result.totalScore}</span> Poin
+                Total Perolehan: <span className="text-blue-700 font-mono">{result.totalScore}</span> <span className="text-lg md:text-xl text-slate-500 font-mono font-bold">/ {totalMaxScore} Poin</span>
               </h2>
               <p className="text-xs md:text-sm text-slate-600 mt-1">
-                Waktu pengerjaan: {formatTime(result.totalDurationSeconds)} • Mode: {result.mode}
+                Waktu pengerjaan: {formatTime(result.totalDurationSeconds)} • Mode: {isMiniMode ? 'Mini-CAT 30 Soal' : 'Full CAT 110 Soal'} • Target Aman: ≥ {targetRankingThreshold} Poin
               </p>
               <div className="flex flex-wrap items-center gap-2 mt-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-100/90 text-emerald-800 border border-emerald-300 text-xs font-mono font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Benar: {summaryStats.correct}
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Benar Total: {summaryStats.correct}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-100/90 text-rose-800 border border-rose-300 text-xs font-mono font-bold">
-                  <AlertCircle className="w-3.5 h-3.5" /> Salah: {summaryStats.wrong}
+                  <AlertCircle className="w-3.5 h-3.5" /> Salah Total: {summaryStats.wrong}
                 </span>
                 {summaryStats.unanswered > 0 && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 text-slate-700 border border-slate-300 text-xs font-mono font-bold">
@@ -538,6 +548,18 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                 )}
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/80 text-slate-700 border border-slate-200 text-xs font-mono font-semibold">
                   Total: {examQuestions.length} Soal
+                </span>
+              </div>
+              <div className="mt-2.5 inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-white/85 border border-slate-200/90 text-[11px] font-mono text-slate-700">
+                <span className="font-bold text-slate-900">Salah per Pilar ({summaryStats.wrong}):</span>
+                <span className="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-bold">
+                  TWK: {summaryStats.twkWrong} salah <span className="text-slate-500 font-normal">({summaryStats.twkCorrect}/{summaryStats.twkTotal} benar)</span>
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-bold">
+                  TIU: {summaryStats.tiuWrong} salah <span className="text-slate-500 font-normal">({summaryStats.tiuCorrect}/{summaryStats.tiuTotal} benar)</span>
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 font-bold">
+                  TKP (&lt;5): {summaryStats.tkpBelowMax} soal <span className="text-slate-500 font-normal">({summaryStats.tkpMax}/{summaryStats.tkpTotal} skor 5)</span>
                 </span>
               </div>
             </div>
@@ -569,12 +591,12 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
             )}
             {!result.passingGradeStatus.TKP && (
               <p className="text-rose-700 font-medium">
-                ❌ <strong>TKP Kurang Tajam ({result.scoreBreakdown.TKP}):</strong> Skor TKP Anda di bawah batas standar 166. Anda memilih jawaban yang egois atau menghindari tanggung jawab dinas. Terapkan pola pikir ASN berintegritas tinggi.
+                ❌ <strong>TKP Kurang Tajam ({result.scoreBreakdown.TKP}):</strong> Skor TKP Anda di bawah batas standar {tkpThreshold}. Anda memilih jawaban yang egois atau menghindari tanggung jawab dinas. Terapkan pola pikir ASN berintegritas tinggi.
               </p>
             )}
             {isPassingGradeLolos && !isRankingSafe && (
               <p className="text-amber-800 font-medium">
-                ⚠️ <strong>Peringatan Realistis:</strong> Skor {result.totalScore} Anda lolos passing grade, tetapi di formasi sengit seperti Pranata Komputer, hanya peringkat 1 sampai 3 yang berhak maju ke SKB. Tingkatkan target latihan hingga minimal 440 poin!
+                ⚠️ <strong>Peringatan Realistis:</strong> Skor {result.totalScore} Anda lolos passing grade, tetapi di formasi sengit seperti Pranata Komputer, hanya peringkat 1 sampai 3 yang berhak maju ke SKB. Tingkatkan target latihan hingga minimal {targetRankingThreshold} poin!
               </p>
             )}
             {isRankingSafe && (
@@ -588,7 +610,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
             <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
               <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono">
-                <span>TWK (Ambang 65)</span>
+                <span>TWK (Ambang {twkThreshold})</span>
                 {result.passingGradeStatus.TWK ? (
                   <span className="text-emerald-600 font-bold">Lolos</span>
                 ) : (
@@ -596,12 +618,12 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                 )}
               </div>
               <div className={`text-2xl font-black font-mono mt-1 ${result.passingGradeStatus.TWK ? 'text-emerald-600' : 'text-rose-600'}`}>
-                {result.scoreBreakdown.TWK} <span className="text-xs text-slate-400 font-normal">Pts</span>
+                {result.scoreBreakdown.TWK} <span className="text-xs text-slate-400 font-normal">/ {twkMax}</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
                 <div 
                   className={`h-full ${result.passingGradeStatus.TWK ? 'bg-emerald-500' : 'bg-rose-500'}`} 
-                  style={{ width: `${Math.min(100, (result.scoreBreakdown.TWK / 150) * 100)}%` }}
+                  style={{ width: `${Math.min(100, (result.scoreBreakdown.TWK / twkMax) * 100)}%` }}
                 />
               </div>
               <div className="text-[11px] font-mono text-slate-600 mt-2 flex items-center gap-2">
@@ -613,7 +635,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
 
             <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
               <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono">
-                <span>TIU (Ambang 80)</span>
+                <span>TIU (Ambang {tiuThreshold})</span>
                 {result.passingGradeStatus.TIU ? (
                   <span className="text-emerald-600 font-bold">Lolos</span>
                 ) : (
@@ -621,12 +643,12 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                 )}
               </div>
               <div className={`text-2xl font-black font-mono mt-1 ${result.passingGradeStatus.TIU ? 'text-emerald-600' : 'text-rose-600'}`}>
-                {result.scoreBreakdown.TIU} <span className="text-xs text-slate-400 font-normal">Pts</span>
+                {result.scoreBreakdown.TIU} <span className="text-xs text-slate-400 font-normal">/ {tiuMax}</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
                 <div 
                   className={`h-full ${result.passingGradeStatus.TIU ? 'bg-emerald-500' : 'bg-rose-500'}`} 
-                  style={{ width: `${Math.min(100, (result.scoreBreakdown.TIU / 175) * 100)}%` }}
+                  style={{ width: `${Math.min(100, (result.scoreBreakdown.TIU / tiuMax) * 100)}%` }}
                 />
               </div>
               <div className="text-[11px] font-mono text-slate-600 mt-2 flex items-center gap-2">
@@ -638,7 +660,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
 
             <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
               <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono">
-                <span>TKP (Ambang 166)</span>
+                <span>TKP (Ambang {tkpThreshold})</span>
                 {result.passingGradeStatus.TKP ? (
                   <span className="text-emerald-600 font-bold">Lolos</span>
                 ) : (
@@ -646,12 +668,12 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
                 )}
               </div>
               <div className={`text-2xl font-black font-mono mt-1 ${result.passingGradeStatus.TKP ? 'text-emerald-600' : 'text-rose-600'}`}>
-                {result.scoreBreakdown.TKP} <span className="text-xs text-slate-400 font-normal">Pts</span>
+                {result.scoreBreakdown.TKP} <span className="text-xs text-slate-400 font-normal">/ {tkpMax}</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
                 <div 
                   className={`h-full ${result.passingGradeStatus.TKP ? 'bg-emerald-500' : 'bg-rose-500'}`} 
-                  style={{ width: `${Math.min(100, (result.scoreBreakdown.TKP / 225) * 100)}%` }}
+                  style={{ width: `${Math.min(100, (result.scoreBreakdown.TKP / tkpMax) * 100)}%` }}
                 />
               </div>
               <div className="text-[11px] font-mono text-slate-600 mt-2 flex items-center gap-2">
