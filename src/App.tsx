@@ -15,7 +15,9 @@ import {
   ChevronRight,
   Moon,
   Sun,
-  Calendar
+  Calendar,
+  AlertTriangle,
+  CheckCircle2
 } from 'lucide-react';
 import { getStoredQuestionsAsync, getStoredResults } from './utils/storage';
 import { Category, Question, QuizResult } from './types/quiz';
@@ -32,7 +34,13 @@ import {
   getCountdownParts,
   loadExamSchedule,
   saveExamSchedule,
+  toggleCompletedPhase,
 } from './components/ExamScheduleModal';
+import {
+  getDaysRemainingInclusive,
+  getLocalTodayYmd,
+  getOfficialPhaseSummary,
+} from './data/schedulePhases';
 
 type Tab = 'DRILL' | 'SIMULASI' | 'KISI_KISI' | 'DOC_2026' | 'TAKTIK' | 'BANK_SOAL' | 'RADAR';
 
@@ -65,6 +73,8 @@ export const App: React.FC = () => {
   };
 
   const countdown = getCountdownParts(examSchedule.examDate, examSchedule.examTime, nowMs);
+  const todayYmd = getLocalTodayYmd(nowMs);
+  const phaseSummary = getOfficialPhaseSummary(todayYmd, examSchedule.completedPhaseIds);
 
   useEffect(() => {
     let mounted = true;
@@ -222,6 +232,84 @@ export const App: React.FC = () => {
 
       {/* Main Content Area with full responsive width & bottom safe padding for mobile dock */}
       <main className="flex-1 min-w-0 max-w-[1600px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 pb-24 lg:pb-12 animate-fade-in">
+        {/* Persistent Phase Status & Action Warning Bar */}
+        {phaseSummary.pendingWarningPhase ? (
+          <div className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-amber-50/90 border border-amber-300 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-2.5 text-xs">
+              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <div className="space-y-0.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="px-2 py-0.5 rounded-md bg-amber-600 text-white font-mono text-[10px] font-bold uppercase">
+                    Warning Fase Aktif
+                  </span>
+                  <span className="font-bold text-amber-950">
+                    {phaseSummary.pendingWarningPhase.title} ({phaseSummary.pendingWarningPhase.dateLabel})
+                  </span>
+                  <span className="font-mono text-[11px] font-bold text-rose-700">
+                    • Sisa {getDaysRemainingInclusive(phaseSummary.pendingWarningPhase.endDate, todayYmd)} hari
+                  </span>
+                </div>
+                <p className="text-amber-900 font-medium">
+                  {phaseSummary.pendingWarningPhase.warningText}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  handleUpdateSchedule(
+                    toggleCompletedPhase(examSchedule, phaseSummary.pendingWarningPhase!.id)
+                  )
+                }
+                className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>{phaseSummary.pendingWarningPhase.actionLabel || 'Tandai Selesai'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setScheduleModalOpen(true)}
+                className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-mono font-bold cursor-pointer transition-colors"
+              >
+                Jadwal Lengkap
+              </button>
+            </div>
+          </div>
+        ) : (
+          (phaseSummary.primaryActivePhase || phaseSummary.nextPhase) && (
+            <div className="mb-5 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2 text-slate-700">
+                <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-mono text-[10px] font-bold uppercase">
+                  Fase Saat Ini
+                </span>
+                {phaseSummary.primaryActivePhase ? (
+                  <span className="font-semibold text-slate-900">
+                    {phaseSummary.primaryActivePhase.title}{' '}
+                    <span className="font-mono text-[11px] text-slate-500 font-normal">
+                      ({phaseSummary.primaryActivePhase.dateLabel})
+                    </span>
+                  </span>
+                ) : (
+                  <span className="font-semibold text-slate-900">Jeda Antar Tahapan</span>
+                )}
+                {phaseSummary.nextPhase && (
+                  <span className="text-[11px] text-slate-500 font-mono hidden md:inline">
+                    • Berikutnya: <b className="text-slate-700">{phaseSummary.nextPhase.title}</b> ({phaseSummary.nextPhase.dateLabel})
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setScheduleModalOpen(true)}
+                className="text-[11px] font-mono font-bold text-blue-700 hover:text-blue-800 cursor-pointer"
+              >
+                Lihat 27 Fase →
+              </button>
+            </div>
+          )
+        )}
+
         {isLoadingBank && activeTab !== 'DOC_2026' && activeTab !== 'TAKTIK' ? (
           <div className="max-w-md mx-auto my-12 bg-white border border-slate-200/90 rounded-3xl p-8 text-center space-y-3 shadow-sm">
             <div className="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto animate-pulse">

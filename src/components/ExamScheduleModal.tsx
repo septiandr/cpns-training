@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, MapPin, Plus, Trash2, X, CheckCircle2, Sparkles } from 'lucide-react';
+import { Calendar, Clock, MapPin, Plus, Trash2, X, CheckCircle2, Sparkles, AlertTriangle } from 'lucide-react';
+import {
+  CPNS_OFFICIAL_PHASES,
+  getLocalTodayYmd,
+  getOfficialPhaseSummary,
+} from '../data/schedulePhases';
 
 const SCHEDULE_STORAGE_KEY = 'cpns_exam_schedule_v1';
+const DEFAULT_SKD_DATE = '2027-02-02';
 
 export interface CustomMilestone {
   id: string;
@@ -11,17 +17,13 @@ export interface CustomMilestone {
 }
 
 export interface ExamScheduleConfig {
+  schemaVersion?: number;
   examName: string;
   examDate: string; // YYYY-MM-DD
   examTime: string; // HH:mm
   location: string;
   milestones: CustomMilestone[];
-}
-
-function getDefaultDatePlusDays(days: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  completedPhaseIds: string[];
 }
 
 export function loadExamSchedule(): ExamScheduleConfig {
@@ -30,33 +32,50 @@ export function loadExamSchedule(): ExamScheduleConfig {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<ExamScheduleConfig>;
       if (parsed.examDate && parsed.examTime) {
-        return {
-          examName: parsed.examName || 'SKD CPNS 2026',
-          examDate: parsed.examDate,
+        const isV2 = parsed.schemaVersion === 2;
+        const next: ExamScheduleConfig = {
+          schemaVersion: 2,
+          examName: parsed.examName || 'SKD CPNS 2026/2027',
+          examDate: isV2 ? parsed.examDate : DEFAULT_SKD_DATE,
           examTime: parsed.examTime,
-          location: parsed.location || '',
+          location: parsed.location || 'Titik Lokasi BKN',
           milestones: Array.isArray(parsed.milestones) ? parsed.milestones : [],
+          completedPhaseIds: Array.isArray(parsed.completedPhaseIds) ? parsed.completedPhaseIds : [],
         };
+        if (!isV2) {
+          saveExamSchedule(next);
+        }
+        return next;
       }
     }
   } catch {}
   return {
-    examName: 'SKD CPNS 2026',
-    examDate: getDefaultDatePlusDays(30),
+    schemaVersion: 2,
+    examName: 'SKD CPNS 2026/2027',
+    examDate: DEFAULT_SKD_DATE,
     examTime: '08:00',
     location: 'Titik Lokasi BKN',
     milestones: [
-      { id: 'm1', date: getDefaultDatePlusDays(7), title: 'Tuntaskan Drill Kelemahan Kisi-Kisi di Radar', done: false },
-      { id: 'm2', date: getDefaultDatePlusDays(20), title: 'Simulasi Full CAT 110 Soal (Target ≥ 440)', done: false },
-      { id: 'm3', date: getDefaultDatePlusDays(28), title: 'Cetak Kartu Peserta & Cek Dokumen Asli (KTP)', done: false },
+      { id: 'm1', date: '2026-12-21', title: 'Selesaikan Pendaftaran Seleksi CPNS (Maks. 21 Des 2026)', done: false },
+      { id: 'm2', date: '2027-01-20', title: 'Simulasi Full CAT 110 Soal (Target ≥ 440)', done: false },
+      { id: 'm3', date: '2027-01-30', title: 'Cetak Kartu Peserta & Cek Dokumen Asli (KTP)', done: false },
     ],
+    completedPhaseIds: [],
   };
 }
 
 export function saveExamSchedule(cfg: ExamScheduleConfig): void {
   try {
-    localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(cfg));
+    localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify({ ...cfg, schemaVersion: 2 }));
   } catch {}
+}
+
+export function toggleCompletedPhase(cfg: ExamScheduleConfig, phaseId: string): ExamScheduleConfig {
+  const exists = cfg.completedPhaseIds.includes(phaseId);
+  const completedPhaseIds = exists
+    ? cfg.completedPhaseIds.filter(id => id !== phaseId)
+    : [...cfg.completedPhaseIds, phaseId];
+  return { ...cfg, completedPhaseIds };
 }
 
 export function getCountdownParts(examDate: string, examTime: string, nowMs: number) {
@@ -328,6 +347,106 @@ export const ExamScheduleModal: React.FC<ExamScheduleModalProps> = ({
               </button>
             </form>
           </div>
+
+          {/* Official 27-Stage CPNS 2026/2027 Schedule */}
+          {(() => {
+            const todayYmd = getLocalTodayYmd(nowMs);
+            const { activePhases, pendingWarningPhase } = getOfficialPhaseSummary(
+              todayYmd,
+              schedule.completedPhaseIds
+            );
+
+            return (
+              <div className="space-y-3 pt-2 border-t border-slate-200">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+                    Timeline Resmi Seleksi CPNS 2026/2027 ({CPNS_OFFICIAL_PHASES.length} Fase)
+                  </span>
+                  {activePhases.length > 0 && (
+                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                      {activePhases.length} Fase Aktif Hari Ini
+                    </span>
+                  )}
+                </div>
+
+                {pendingWarningPhase && (
+                  <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start gap-2.5 text-xs text-amber-950">
+                      <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-bold">{pendingWarningPhase.title}</div>
+                        <div className="text-amber-800 mt-0.5">{pendingWarningPhase.warningText}</div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onUpdateSchedule(toggleCompletedPhase(schedule, pendingWarningPhase.id))}
+                      className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0 cursor-pointer"
+                    >
+                      ✓ {pendingWarningPhase.actionLabel || 'Tandai Selesai'}
+                    </button>
+                  </div>
+                )}
+
+                <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+                  {CPNS_OFFICIAL_PHASES.map(phase => {
+                    const isActive = phase.startDate <= todayYmd && todayYmd <= phase.endDate;
+                    const isPast = phase.endDate < todayYmd;
+                    const isDone = schedule.completedPhaseIds.includes(phase.id);
+
+                    return (
+                      <div
+                        key={phase.id}
+                        className={`p-3 rounded-xl border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                          isActive
+                            ? 'bg-blue-50/80 border-blue-300 text-slate-900'
+                            : isPast
+                            ? 'bg-slate-50/70 border-slate-200/80 text-slate-500'
+                            : 'bg-white border-slate-200 text-slate-800'
+                        }`}
+                      >
+                        <div className="space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span
+                              className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md ${
+                                isActive
+                                  ? 'bg-blue-600 text-white'
+                                  : isPast
+                                  ? 'bg-slate-200 text-slate-600'
+                                  : 'bg-slate-100 text-slate-600'
+                              }`}
+                            >
+                              {isActive ? 'BERLANGSUNG' : isPast ? 'SELESAI' : 'AKAN DATANG'}
+                            </span>
+                            <span className="text-[11px] font-mono text-slate-500 font-semibold">
+                              {phase.dateLabel}
+                            </span>
+                          </div>
+                          <div className="font-bold">{phase.title}</div>
+                        </div>
+
+                        {phase.requiresAction && (
+                          <button
+                            type="button"
+                            onClick={() => onUpdateSchedule(toggleCompletedPhase(schedule, phase.id))}
+                            className={`px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold border shrink-0 cursor-pointer transition-colors ${
+                              isDone
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100'
+                                : isActive
+                                ? 'bg-amber-500 text-white border-amber-500 hover:bg-amber-600'
+                                : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
+                            }`}
+                          >
+                            {isDone ? `✓ ${phase.actionLabel || 'Selesai'}` : phase.actionLabel || 'Tandai Selesai'}
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </div>
     </div>
