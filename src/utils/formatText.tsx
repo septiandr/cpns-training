@@ -117,18 +117,19 @@ export function renderFormattedQuestion(text?: string): React.ReactNode {
   let formatted = text
     .trim()
     .replace(/\s*•\s*/g, '\n• ')
+    .replace(/(?<=[:;.!?a-zA-Z0-9])\s+-\s+(?=[A-Z][a-z])/g, '\n- ')
     .replace(/\s+(\d+\)\s+)/g, '\n$1')
     .replace(/\s+(\(\d+\)\s+(?!dan\b|atau\b|berikut\b|saja\b|cukup\b|tidak\b|yang\b|pada\b))/gi, '\n$1')
     .replace(/\s+(Premis \d+\s*:|Baris \d+\s*:|Baris Atas\s*:|Baris Bawah\s*:)/gi, '\n$1');
 
-  // If a numbered list item is immediately followed by a trailing question sentence, break before the question
+  // If a numbered/bulleted list item is immediately followed by a trailing question sentence, break before the question
   const lines = formatted.split(/\n+/).map(l => l.trim()).filter(Boolean);
   const finalLines: string[] = [];
 
   for (const line of lines) {
-    if (/^(\d+\)|\(\d+\)|•)\s+/.test(line)) {
+    if (/^(\d+\)|\(\d+\)|[-•])\s+/.test(line)) {
       const m = line.match(
-        /^(.+?)\s+((?:Tata urutan|Urutan yang|Manakah|Berdasarkan|Dari (?:unsur|pernyataan|data|kalimat)|Pernyataan yang|Kesimpulan yang|Yang (?:termasuk|merupakan|benar|tepat)|Berapakah|Siapakah|Apakah)\b[\s\S]*)$/
+        /^(.+?)\s+((?:Tata urutan|Urutan yang|Manakah|Berdasarkan|Dari (?:unsur|pernyataan|data|kalimat)|Pernyataan yang|Kesimpulan yang|Penulisan|Yang (?:termasuk|merupakan|benar|tepat)|Berapakah|Siapakah|Apakah)\b[\s\S]*)$/
       );
       if (m) {
         finalLines.push(m[1].trim());
