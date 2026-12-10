@@ -1,8 +1,60 @@
 import React from 'react';
 
+const SUPERSCRIPT_MAP: Record<string, string> = {
+  '⁰': '0',
+  '¹': '1',
+  '²': '2',
+  '³': '3',
+  '⁴': '4',
+  '⁵': '5',
+  '⁶': '6',
+  '⁷': '7',
+  '⁸': '8',
+  '⁹': '9',
+  '⁺': '+',
+  '⁻': '-',
+  'ᵐ': 'm',
+  'ⁿ': 'n',
+  'ᵃ': 'a',
+  'ᵇ': 'b',
+  'ᶜ': 'c',
+  'ˣ': 'x',
+  'ʸ': 'y',
+};
+
+function renderSuperscripts(text: string, keyPrefix: string): React.ReactNode {
+  const supRegex = /([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵐⁿᵃᵇᶜˣʸ]+)/g;
+  const out: React.ReactNode[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+
+  while ((m = supRegex.exec(text)) !== null) {
+    if (m.index > last) {
+      out.push(text.slice(last, m.index));
+    }
+    const normalized = m[1]
+      .split('')
+      .map(ch => SUPERSCRIPT_MAP[ch] ?? ch)
+      .join('');
+    out.push(
+      <sup key={`${keyPrefix}-sup-${i++}`} className="text-[0.72em] font-semibold leading-none align-super ml-[0.5px]">
+        {normalized}
+      </sup>
+    );
+    last = supRegex.lastIndex;
+  }
+
+  if (last < text.length) {
+    out.push(text.slice(last));
+  }
+  return out.length > 0 ? out : text;
+}
+
 /**
  * Safely renders inline *italic* spans (used for EYD V foreign-term italics)
- * without using dangerouslySetInnerHTML and without affecting math like `2 * 3`.
+ * and elevated <sup> exponents without using dangerouslySetInnerHTML
+ * and without affecting math like `2 * 3`.
  */
 export function renderFormattedText(text?: string): React.ReactNode {
   if (!text) return null;
@@ -14,21 +66,21 @@ export function renderFormattedText(text?: string): React.ReactNode {
 
   while ((match = regex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      parts.push(text.slice(lastIndex, match.index));
+      parts.push(renderSuperscripts(text.slice(lastIndex, match.index), `seg-${key}`));
     }
     parts.push(
       <em key={`em-${key++}`} className="italic">
-        {match[1]}
+        {renderSuperscripts(match[1], `em-${key}`)}
       </em>
     );
     lastIndex = regex.lastIndex;
   }
 
   if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
+    parts.push(renderSuperscripts(text.slice(lastIndex), `tail-${key}`));
   }
 
-  return parts.length > 0 ? parts : text;
+  return parts.length > 0 ? parts : renderSuperscripts(text, 'root');
 }
 
 /**
