@@ -32,7 +32,7 @@ export interface QuizAnswer {
 export interface QuizResult {
   id: string;
   timestamp: number;
-  mode: 'CAT_FULL_110' | 'MINI_CAT_30' | 'DRILL_TWK' | 'DRILL_TIU' | 'DRILL_TKP' | 'DRILL_SKB';
+  mode: 'CAT_FULL_110' | 'MEDIUM_CAT_60' | 'MINI_CAT_30' | 'DRILL_TWK' | 'DRILL_TIU' | 'DRILL_TKP' | 'DRILL_SKB';
   totalDurationSeconds: number;
   totalScore: number;
   scoreBreakdown: {

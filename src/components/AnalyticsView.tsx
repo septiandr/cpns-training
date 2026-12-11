@@ -37,8 +37,12 @@ interface KisiStat {
 
 export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions, onStartExam, onPracticeKisiKisi }) => {
   const drillHistory = useMemo(() => getDrillHistory(), []);
-  const [modeFilter, setModeFilter] = useState<'CAT_FULL_110' | 'MINI_CAT_30'>(() =>
-    results[0]?.mode === 'MINI_CAT_30' ? 'MINI_CAT_30' : 'CAT_FULL_110'
+  const [modeFilter, setModeFilter] = useState<'CAT_FULL_110' | 'MEDIUM_CAT_60' | 'MINI_CAT_30'>(() =>
+    results[0]?.mode === 'MINI_CAT_30'
+      ? 'MINI_CAT_30'
+      : results[0]?.mode === 'MEDIUM_CAT_60'
+      ? 'MEDIUM_CAT_60'
+      : 'CAT_FULL_110'
   );
   const [wrongCatFilter, setWrongCatFilter] = useState<'ALL' | 'TWK' | 'TIU' | 'TKP'>('ALL');
   const [showAllWrongCat, setShowAllWrongCat] = useState(false);
@@ -178,18 +182,20 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
   }
 
   const isMiniView = modeFilter === 'MINI_CAT_30';
+  const isMediumView = modeFilter === 'MEDIUM_CAT_60';
   const fullResults = results.filter(r => r.mode === 'CAT_FULL_110');
+  const mediumResults = results.filter(r => r.mode === 'MEDIUM_CAT_60');
   const miniResults = results.filter(r => r.mode === 'MINI_CAT_30');
-  const filteredResults = isMiniView ? miniResults : fullResults;
+  const filteredResults = isMiniView ? miniResults : isMediumView ? mediumResults : fullResults;
 
-  const targetThreshold = isMiniView ? 115 : 440;
-  const pgTotalThreshold = isMiniView ? 85 : 311;
-  const twkMin = isMiniView ? 20 : 65;
-  const twkMax = isMiniView ? 40 : 150;
-  const tiuMin = isMiniView ? 25 : 80;
-  const tiuMax = isMiniView ? 50 : 175;
-  const tkpMin = isMiniView ? 40 : 166;
-  const tkpMax = isMiniView ? 60 : 225;
+  const targetThreshold = isMiniView ? 115 : isMediumView ? 240 : 440;
+  const pgTotalThreshold = isMiniView ? 85 : isMediumView ? 175 : 311;
+  const twkMin = isMiniView ? 20 : isMediumView ? 35 : 65;
+  const twkMax = isMiniView ? 40 : isMediumView ? 80 : 150;
+  const tiuMin = isMiniView ? 25 : isMediumView ? 45 : 80;
+  const tiuMax = isMiniView ? 50 : isMediumView ? 95 : 175;
+  const tkpMin = isMiniView ? 40 : isMediumView ? 95 : 166;
+  const tkpMax = isMiniView ? 60 : isMediumView ? 125 : 225;
 
   const totalExams = filteredResults.length;
   const highestScore = totalExams > 0 ? Math.max(...filteredResults.map(r => r.totalScore)) : 0;
@@ -209,17 +215,23 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
 
   if (totalExams === 0) {
     zoneColor = 'text-slate-900 border-slate-300 bg-slate-50/90';
-    zoneTitle = isMiniView ? 'BELUM ADA SESI MINI-CAT 30 SOAL' : 'BELUM ADA SESI FULL CAT 110 SOAL';
+    zoneTitle = isMiniView
+      ? 'BELUM ADA SESI MINI-CAT 30 SOAL'
+      : isMediumView
+      ? 'BELUM ADA SESI MEDIUM-CAT 60 SOAL'
+      : 'BELUM ADA SESI FULL CAT 110 SOAL';
     zoneBadge = 'SIAP DIUJI';
     zoneDescription = isMiniView
       ? 'Anda belum memiliki riwayat simulasi Mini-CAT (30 soal, target aman ≥ 115 poin). Mulai latihan refleks cepat untuk melihat statistik di sini.'
+      : isMediumView
+      ? 'Anda belum memiliki riwayat simulasi Medium-CAT (60 soal, target aman ≥ 240 poin). Mulai latihan menengah untuk menguji transisi fokus antar pilar.'
       : 'Anda belum memiliki riwayat simulasi Full CAT (110 soal, target aman ≥ 440 poin). Mulai simulasi penuh untuk menguji ketahanan stamina dan perang ranking.';
   } else if (highestScore >= targetThreshold) {
     zoneColor = 'text-emerald-950 border-emerald-300 bg-emerald-50/80';
     zoneTitle = 'ZONA KURSI PNS (TOP TIER)';
     zoneBadge = 'KOMPETITIF 3X FORMASI';
-    zoneDescription = `Skor Anda sudah menembus target aman ${targetThreshold} poin (${isMiniView ? 'Mini-CAT' : 'Full CAT'}). Untuk formasi Pranata Komputer / TI, perolehan ini menempatkan Anda di peringkat atas untuk melaju ke tahap SKB!`;
-  } else if (highestScore >= (isMiniView ? 95 : 360)) {
+    zoneDescription = `Skor Anda sudah menembus target aman ${targetThreshold} poin (${isMiniView ? 'Mini-CAT' : isMediumView ? 'Medium-CAT' : 'Full CAT'}). Untuk formasi Pranata Komputer / TI, perolehan ini menempatkan Anda di peringkat atas untuk melaju ke tahap SKB!`;
+  } else if (highestScore >= (isMiniView ? 95 : isMediumView ? 200 : 360)) {
     zoneColor = 'text-amber-950 border-amber-300 bg-amber-50/80';
     zoneTitle = 'ZONA REMAH RENGGINANG (RAWAN GUGUR RANKING)';
     zoneBadge = 'LOLOS PG RAWAN RANKING';
@@ -228,26 +240,37 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
 
   // Reverse list for recent charts (show up to last 10)
   const recentResults = [...filteredResults].slice(0, 10).reverse();
-  const maxChartScore = isMiniView ? 150 : Math.max(500, highestScore + 20);
+  const maxChartScore = isMiniView ? 150 : isMediumView ? 300 : Math.max(500, highestScore + 20);
 
   return (
     <div className="w-full space-y-8 pb-20 animate-fade-in">
-      {/* Mode Switcher: Full CAT vs Mini-CAT */}
+      {/* Mode Switcher: Full CAT vs Medium-CAT vs Mini-CAT */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200/90 rounded-2xl p-3 shadow-xs">
         <div className="text-xs font-mono text-slate-600 font-semibold px-2">
           Pilih Mode Evaluasi Target:
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setModeFilter('CAT_FULL_110')}
             className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
-              !isMiniView
+              modeFilter === 'CAT_FULL_110'
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
             }`}
           >
             Full CAT 110 ({fullResults.length}) • Target ≥ 440
+          </button>
+          <button
+            type="button"
+            onClick={() => setModeFilter('MEDIUM_CAT_60')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
+              isMediumView
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+            }`}
+          >
+            Medium-CAT 60 ({mediumResults.length}) • Target ≥ 240
           </button>
           <button
             type="button"
@@ -674,7 +697,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
                             {q.category} • {q.subCategory}
                           </span>
                           <span className="px-2 py-0.5 rounded bg-white text-slate-600 border border-slate-200">
-                            {item.mode === 'MINI_CAT_30' ? 'Mini-CAT' : 'Full CAT'} • {new Date(item.sessionDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
+                            {item.mode === 'MINI_CAT_30' ? 'Mini-CAT' : item.mode === 'MEDIUM_CAT_60' ? 'Medium-CAT' : 'Full CAT'} • {new Date(item.sessionDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
                           </span>
                           <span className="px-2 py-0.5 rounded bg-white text-slate-600 border border-slate-200">
                             ⏱️ {item.timeSpentSeconds}s

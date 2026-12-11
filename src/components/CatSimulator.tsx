@@ -41,7 +41,7 @@ function shuffleArray<T>(array: T[]): T[] {
 
 export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish }) => {
   const [examStarted, setExamStarted] = useState(false);
-  const [examMode, setExamMode] = useState<'FULL_110' | 'MINI_30'>('MINI_30');
+  const [examMode, setExamMode] = useState<'FULL_110' | 'MEDIUM_60' | 'MINI_30'>('MINI_30');
   const [examQuestions, setExamQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -89,7 +89,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
   };
 
   // Start exam handler with authentic BKN composition and full randomization
-  const startExam = (mode: 'FULL_110' | 'MINI_30') => {
+  const startExam = (mode: 'FULL_110' | 'MEDIUM_60' | 'MINI_30') => {
     setExamMode(mode);
     let selected: Question[] = [];
     const usedCores = new Set<string>();
@@ -108,6 +108,15 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
 
       setRemainingSeconds(27 * 60);
       setInitialTotalSeconds(27 * 60);
+    } else if (mode === 'MEDIUM_60') {
+      // Proportional Medium SKD: 16 TWK, 19 TIU, 25 TKP = 60 Soal (55 Menit / ~55s per soal)
+      const sampleTwk = pickUniqueQuestions(twkPool, 16, usedCores, seenSet);
+      const sampleTiu = pickUniqueQuestions(tiuPool, 19, usedCores, seenSet);
+      const sampleTkp = pickUniqueQuestions(tkpPool, 25, usedCores, seenSet);
+      selected = [...sampleTwk, ...sampleTiu, ...sampleTkp];
+
+      setRemainingSeconds(55 * 60);
+      setInitialTotalSeconds(55 * 60);
     } else {
       // Authentic Full CAT BKN composition: Exactly 30 TWK, 35 TIU, 45 TKP = 110 Soal
       const sampleTwk = pickUniqueQuestions(twkPool, 30, usedCores, seenSet);
@@ -237,17 +246,17 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
 
     const total = scoreTWK + scoreTIU + scoreTKP + scoreSKB;
 
-    // Standard BKN Passing Grade thresholds
-    const passedTWK = scoreTWK >= (examMode === 'MINI_30' ? 20 : 65);
-    const passedTIU = scoreTIU >= (examMode === 'MINI_30' ? 25 : 80);
-    const passedTKP = scoreTKP >= (examMode === 'MINI_30' ? 40 : 166);
+    // Standard BKN Passing Grade thresholds (scaled proportionally for Mini 30 & Medium 60)
+    const passedTWK = scoreTWK >= (examMode === 'MINI_30' ? 20 : examMode === 'MEDIUM_60' ? 35 : 65);
+    const passedTIU = scoreTIU >= (examMode === 'MINI_30' ? 25 : examMode === 'MEDIUM_60' ? 45 : 80);
+    const passedTKP = scoreTKP >= (examMode === 'MINI_30' ? 40 : examMode === 'MEDIUM_60' ? 95 : 166);
     const passedOverall = passedTWK && passedTIU && passedTKP;
-    const targetRankingAchieved = examMode === 'MINI_30' ? total >= 115 : total >= 440;
+    const targetRankingAchieved = examMode === 'MINI_30' ? total >= 115 : examMode === 'MEDIUM_60' ? total >= 240 : total >= 440;
 
     const quizResult: QuizResult = {
       id: `sim-${Date.now()}`,
       timestamp: Date.now(),
-      mode: examMode === 'FULL_110' ? 'CAT_FULL_110' : 'MINI_CAT_30',
+      mode: examMode === 'FULL_110' ? 'CAT_FULL_110' : examMode === 'MEDIUM_60' ? 'MEDIUM_CAT_60' : 'MINI_CAT_30',
       totalDurationSeconds: initialTotalSeconds - remainingSeconds,
       totalScore: total,
       scoreBreakdown: {
@@ -358,13 +367,13 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
           })()}
 
           {/* Mode Selection Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Mode 1: Mini Drill */}
             <div className="p-6 md:p-7 rounded-2xl bg-slate-50/80 border border-slate-200/90 hover:border-blue-500 hover:shadow-md transition-all flex flex-col justify-between group">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="px-2.5 py-1 rounded-lg bg-blue-100/70 text-blue-800 text-[11px] font-mono font-bold uppercase">
-                    Rekomendasi Latihan Harian
+                    Latihan Harian Cepat
                   </span>
                   <span className="text-xs font-mono font-bold text-slate-500">27 Menit</span>
                 </div>
@@ -393,7 +402,41 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
               </button>
             </div>
 
-            {/* Mode 2: Full CAT Marathon */}
+            {/* Mode 2: Medium CAT */}
+            <div className="p-6 md:p-7 rounded-2xl bg-slate-50/80 border border-slate-200/90 hover:border-emerald-500 hover:shadow-md transition-all flex flex-col justify-between group">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-100/80 text-emerald-800 text-[11px] font-mono font-bold uppercase">
+                    Simulasi Menengah
+                  </span>
+                  <span className="text-xs font-mono font-bold text-slate-500">55 Menit</span>
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                  Medium-CAT Fokus (60 Soal)
+                </h3>
+                <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
+                  60 Soal SKD proporsional (16 TWK, 19 TIU, 25 TKP). Ideal untuk melatih transisi fokus antar pilar tanpa menghabiskan 100 menit penuh.
+                </p>
+                <div className="px-3 py-2 rounded-xl bg-white border border-slate-200/80 text-[11px] font-mono text-slate-700 flex flex-wrap items-center justify-between gap-2">
+                  <span>🏆 Maks: <strong className="text-emerald-700">300 Poin</strong> (TWK 80 • TIU 95 • TKP 125)</span>
+                  <span className="text-emerald-700 font-bold">Target ≥ 240</span>
+                </div>
+                <div className="flex items-center gap-4 text-xs font-mono text-slate-500 pt-2 border-t border-slate-200/70">
+                  <span>🎯 60 Soal SKD</span>
+                  <span>⏱️ 55s / soal</span>
+                  <span>📈 Uji Ketahanan</span>
+                </div>
+              </div>
+
+              <button
+                onClick={() => startExam('MEDIUM_60')}
+                className="mt-6 w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl transition-all text-sm shadow-sm shadow-emerald-600/30 cursor-pointer flex items-center justify-center gap-2 group-hover:scale-[1.01]"
+              >
+                Mulai Medium-CAT (55 Menit) <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Mode 3: Full CAT Marathon */}
             <div className="p-6 md:p-7 rounded-2xl bg-slate-50/80 border border-slate-200/90 hover:border-slate-400 hover:shadow-md transition-all flex flex-col justify-between group">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -450,14 +493,15 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
     const isPassingGradeLolos = result.passingGradeStatus.overall;
     const isRankingSafe = result.passingGradeStatus.targetRankingAchieved;
     const isMiniMode = result.mode === 'MINI_CAT_30';
-    const twkThreshold = isMiniMode ? 20 : 65;
-    const tiuThreshold = isMiniMode ? 25 : 80;
-    const tkpThreshold = isMiniMode ? 40 : 166;
-    const twkMax = isMiniMode ? 40 : 150;
-    const tiuMax = isMiniMode ? 50 : 175;
-    const tkpMax = isMiniMode ? 60 : 225;
-    const targetRankingThreshold = isMiniMode ? 115 : 440;
-    const totalMaxScore = isMiniMode ? 150 : 550;
+    const isMediumMode = result.mode === 'MEDIUM_CAT_60';
+    const twkThreshold = isMiniMode ? 20 : isMediumMode ? 35 : 65;
+    const tiuThreshold = isMiniMode ? 25 : isMediumMode ? 45 : 80;
+    const tkpThreshold = isMiniMode ? 40 : isMediumMode ? 95 : 166;
+    const twkMax = isMiniMode ? 40 : isMediumMode ? 80 : 150;
+    const tiuMax = isMiniMode ? 50 : isMediumMode ? 95 : 175;
+    const tkpMax = isMiniMode ? 60 : isMediumMode ? 125 : 225;
+    const targetRankingThreshold = isMiniMode ? 115 : isMediumMode ? 240 : 440;
+    const totalMaxScore = isMiniMode ? 150 : isMediumMode ? 300 : 550;
 
     const summaryStats = examQuestions.reduce(
       (acc, q) => {
