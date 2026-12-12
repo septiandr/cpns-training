@@ -447,7 +447,7 @@ NEW_QUESTIONS = [
         "category": "TIU",
         "subCategory": "Deret Angka",
         "difficulty": "HOTS / Hard",
-        "question": "Perhatikan susunan angka berikut:\nBaris 1: 2, 5, 14\nBaris 2: 5, 6, 15\nBaris 3: 6, 15, 45\nBaris 4: 18, 54, ?\n\nBilangan yang tepat untuk mengisi tanda tanya (?) adalah...",
+        "question": "Perhatikan pola bilangan pada setiap baris berikut:\nBaris 1: 2, 5, 15\nBaris 2: 5, 6, 18\nBaris 3: 6, 15, 45\nBaris 4: 18, 54, ?\n\nBilangan yang tepat untuk mengisi tanda tanya (?) adalah...",
         "options": {
             "A": "162",
             "B": "108",
@@ -456,9 +456,9 @@ NEW_QUESTIONS = [
             "E": "180"
         },
         "correctOption": "A",
-        "explanation": "Pada baris ke-3 dan ke-4 (serta rasio kolom ke-2 ke kolom ke-3 pada baris terkait), angka pada kolom ketiga diperoleh dengan mengalikan angka kolom kedua dengan 3: 15 × 3 = 45 dan 54 × 3 = 162.\n\nKunci Jawaban: A (162).",
-        "trapAnalysis": "Mencoba menjumlahkan 18 + 54 atau mengalikan dengan 2 (108).",
-        "speedHack": "Lihat pola kelipatan 3 pada baris akhir: 18 × 3 = 54, maka 54 × 3 = 162.",
+        "explanation": "Pada setiap baris, angka ketiga adalah angka kedua dikali 3:\n- Baris 1: 5 × 3 = 15\n- Baris 2: 6 × 3 = 18\n- Baris 3: 15 × 3 = 45\n- Baris 4: 54 × 3 = 162\n\nKunci Jawaban: A (162).",
+        "trapAnalysis": "Jangan menerapkan operasi yang tidak didukung pola pada setiap baris, seperti 18 + 54 atau 54 × 2.",
+        "speedHack": "Angka ketiga = angka kedua × 3. Jadi, 54 × 3 = 162.",
         "sourceNote": "Video Pembahasan Soal CPNS 2026"
     },
     # 14. TIU - Perbandingan Kuantitatif
@@ -717,14 +717,16 @@ def main():
         raise RuntimeError("Could not find rawBankJson in megaBank.ts")
 
     existing = json.loads(json.loads(m.group(1)))
+    updates = {q["id"]: q for q in NEW_QUESTIONS if q["id"] == "vid2026-tiu-8"}
+    merged = [updates.get(q["id"], q) for q in existing]
     existing_ids = {q["id"] for q in existing}
 
     to_add = [q for q in NEW_QUESTIONS if q["id"] not in existing_ids]
-    if not to_add:
+    if not to_add and merged == existing:
         print("All 24 questions already present. Nothing to add.")
         return
 
-    merged = existing + to_add
+    merged.extend(to_add)
     new_json_str = json.dumps(json.dumps(merged, ensure_ascii=False))
 
     header = (
