@@ -19,6 +19,8 @@ export interface Question {
   explanation: string;
   trapAnalysis: string; // Kenapa opsi pengecoh mematikan
   speedHack: string; // Trik kilat tembus < 30 detik
+  keywordNote?: string; // Kata kunci soal yang sering terlewat
+  optionAnalysis?: Partial<Record<OptionKey, string>>; // Alasan spesifik per opsi A-E
   sourceNote?: string;
 }
 
