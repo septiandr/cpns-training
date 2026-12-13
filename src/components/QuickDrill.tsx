@@ -27,6 +27,7 @@ import {
   DrillHistoryRecord 
 } from '../utils/storage';
 import { renderFormattedText, renderFormattedExplanation, renderFormattedQuestion } from '../utils/formatText';
+import { QuestionOptionBreakdown } from './QuestionOptionBreakdown';
 
 interface QuickDrillProps {
   questions: Question[];
@@ -623,6 +624,7 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
         {/* In-depth Review Drawer with Tactile Editorial Cards */}
         {isAnswered && (
           <div className="space-y-4 pt-6 border-t border-slate-100 animate-fade-in">
+            <QuestionOptionBreakdown question={currentQ} selectedOption={selectedOption ?? undefined} />
             {/* Speedhack Card */}
             <div className="bg-slate-50 border-l-3 border-blue-600 rounded-r-2xl p-4 md:p-5 border-y border-r border-slate-200/80 shadow-2xs">
               <div className="flex items-center gap-2 text-blue-900 font-mono text-xs font-extrabold uppercase tracking-wide mb-1.5">

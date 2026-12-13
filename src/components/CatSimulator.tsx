@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { saveQuizResult, getCatSeenIds, addCatSeenIds, clearCatSeenIds } from '../utils/storage';
 import { renderFormattedText, renderFormattedExplanation, renderFormattedQuestion } from '../utils/formatText';
+import { QuestionOptionBreakdown } from './QuestionOptionBreakdown';
 
 interface CatSimulatorProps {
   questions: Question[];
@@ -840,6 +841,7 @@ export const CatSimulator: React.FC<CatSimulatorProps> = ({ questions, onFinish 
 
                   {/* Deep Pedagogical Corrections */}
                   <div className="pt-3 border-t border-slate-100 space-y-2.5 text-xs">
+                    <QuestionOptionBreakdown question={q} selectedOption={userAns} />
                     <div className="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 text-blue-950">
                       <strong className="text-blue-800 font-mono block mb-1 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-blue-600" /> TRIK KILAT & SHORTCUT:
