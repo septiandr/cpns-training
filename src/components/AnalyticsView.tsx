@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Category, OptionKey, Question, QuizResult } from '../types/quiz';
-import { getDrillHistory } from '../utils/storage';
 import { renderFormattedExplanation, renderFormattedQuestion } from '../utils/formatText';
 import { 
   TrendingUp, 
@@ -10,12 +9,10 @@ import {
   CheckCircle2, 
   AlertTriangle, 
   Clock, 
-  Flame, 
   Zap, 
   BookOpen, 
   ArrowUpRight,
-  ShieldCheck,
-  RotateCcw
+  ShieldCheck
 } from 'lucide-react';
 
 interface AnalyticsViewProps {
@@ -25,18 +22,23 @@ interface AnalyticsViewProps {
   onPracticeKisiKisi?: (category: Category, subCategory: string) => void;
 }
 
-interface KisiStat {
+type KisiTrendStatus = 'NEW_THREAT' | 'STILL_BAD' | 'IMPROVED' | 'STABLE_OK';
+
+interface KisiProgressItem {
   category: string;
   subCategory: string;
-  totalAttempts: number;
-  wrongCount: number;
-  errorRate: number;
-  totalTimeSec: number;
-  timedCount: number;
+  latestWrong: number;
+  latestTotal: number;
+  latestErrorRate: number;
+  prevWrong: number;
+  prevTotal: number;
+  prevErrorRate: number | null;
+  deltaRate: number | null; // latestErrorRate - prevErrorRate (negative = improved)
+  avgTimeSec: number | null;
+  status: KisiTrendStatus;
 }
 
 export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions, onStartExam, onPracticeKisiKisi }) => {
-  const drillHistory = useMemo(() => getDrillHistory(), []);
   const [modeFilter, setModeFilter] = useState<'CAT_FULL_110' | 'MEDIUM_CAT_60' | 'MINI_CAT_30'>(() =>
     results[0]?.mode === 'MINI_CAT_30'
       ? 'MINI_CAT_30'
@@ -106,61 +108,138 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
     return items;
   }, [results, questions]);
 
-  // Aggregate mistakes per Kisi-Kisi (category + subCategory) from CAT/Mini-CAT + Quick Drill
-  const kisiMistakes = useMemo<KisiStat[]>(() => {
+  // Compare latest CAT test (results[0]) against the previous 2 CAT tests (results[1], results[2])
+  const kisiProgress = useMemo(() => {
     const qMap = new Map<string, Question>();
     questions.forEach(q => qMap.set(q.id, q));
 
-    const stats = new Map<string, { category: string; subCategory: string; total: number; wrong: number; timeSec: number; timed: number }>();
+    const latestExam = results[0] || null;
+    const prevExams = results.slice(1, 3); // Strictly 2 previous tests
 
-    const record = (q: Question, isWrong: boolean, timeSec?: number) => {
-      const key = `${q.category}::${q.subCategory}`;
-      const cur = stats.get(key) || { category: q.category, subCategory: q.subCategory, total: 0, wrong: 0, timeSec: 0, timed: 0 };
-      cur.total += 1;
-      if (isWrong) cur.wrong += 1;
-      if (typeof timeSec === 'number' && timeSec > 0) {
-        cur.timeSec += timeSec;
-        cur.timed += 1;
+    const map = new Map<
+      string,
+      {
+        category: string;
+        subCategory: string;
+        latestTotal: number;
+        latestWrong: number;
+        prevTotal: number;
+        prevWrong: number;
+        timeSec: number;
+        timed: number;
       }
-      stats.set(key, cur);
-    };
+    >();
 
-    // 1. From CAT & Mini-CAT results
-    results.forEach(res => {
+    const collectExam = (res: QuizResult, isLatest: boolean) => {
       Object.values(res.answers || {}).forEach(ans => {
         const q = qMap.get(ans.questionId);
-        if (!q || !ans.selectedOption) return;
+        if (!q) return;
+        const key = `${q.category}::${q.subCategory}`;
+        const cur = map.get(key) || {
+          category: q.category,
+          subCategory: q.subCategory,
+          latestTotal: 0,
+          latestWrong: 0,
+          prevTotal: 0,
+          prevWrong: 0,
+          timeSec: 0,
+          timed: 0,
+        };
+
         let isWrong = false;
         if (q.category === 'TKP') {
-          const score = q.optionScores?.[ans.selectedOption] ?? 0;
-          isWrong = score < 5; // Skor < 5 dianggap belum optimal pada TKP
+          const score = ans.selectedOption ? (q.optionScores?.[ans.selectedOption] ?? 1) : 0;
+          isWrong = score < 5;
         } else {
           isWrong = ans.selectedOption !== q.correctOption;
         }
-        record(q, isWrong, ans.timeSpentSeconds);
+
+        if (isLatest) {
+          cur.latestTotal += 1;
+          if (isWrong) cur.latestWrong += 1;
+          if (typeof ans.timeSpentSeconds === 'number' && ans.timeSpentSeconds > 0) {
+            cur.timeSec += ans.timeSpentSeconds;
+            cur.timed += 1;
+          }
+        } else {
+          cur.prevTotal += 1;
+          if (isWrong) cur.prevWrong += 1;
+        }
+        map.set(key, cur);
+      });
+    };
+
+    if (latestExam) collectExam(latestExam, true);
+    prevExams.forEach(ex => collectExam(ex, false));
+
+    const items: KisiProgressItem[] = [];
+    map.forEach(s => {
+      if (s.latestTotal === 0) return; // Only track kisi-kisi tested in the latest exam
+      const latestErrorRate = Math.round((s.latestWrong / s.latestTotal) * 100);
+      const prevErrorRate = s.prevTotal > 0 ? Math.round((s.prevWrong / s.prevTotal) * 100) : null;
+      const deltaRate = prevErrorRate !== null ? latestErrorRate - prevErrorRate : null;
+
+      let status: KisiTrendStatus = 'STABLE_OK';
+      if (prevErrorRate === null) {
+        status = latestErrorRate >= 30 ? 'NEW_THREAT' : 'STABLE_OK';
+      } else if (
+        (prevErrorRate < 25 && latestErrorRate >= 30) ||
+        (deltaRate !== null && deltaRate >= 20 && latestErrorRate >= 25)
+      ) {
+        status = 'NEW_THREAT';
+      } else if (latestErrorRate >= 30 && prevErrorRate >= 30 && (deltaRate === null || deltaRate > -10)) {
+        status = 'STILL_BAD';
+      } else if (deltaRate !== null && deltaRate <= -10) {
+        status = 'IMPROVED';
+      } else if (latestErrorRate > 0 && deltaRate !== null && deltaRate > 0) {
+        status = 'NEW_THREAT';
+      } else if (latestErrorRate >= 35) {
+        status = 'STILL_BAD';
+      }
+
+      // Skip topics that were 0% wrong both before and now to keep focus on meaningful changes/issues
+      if (s.latestWrong === 0 && (s.prevWrong === 0 || prevErrorRate === null)) {
+        return;
+      }
+
+      items.push({
+        category: s.category,
+        subCategory: s.subCategory,
+        latestWrong: s.latestWrong,
+        latestTotal: s.latestTotal,
+        latestErrorRate,
+        prevWrong: s.prevWrong,
+        prevTotal: s.prevTotal,
+        prevErrorRate,
+        deltaRate,
+        avgTimeSec: s.timed > 0 ? Math.round(s.timeSec / s.timed) : null,
+        status,
       });
     });
 
-    // 2. From Quick Drill history
-    Object.entries(drillHistory).forEach(([qid, rec]) => {
-      const q = qMap.get(qid);
-      if (!q) return;
-      record(q, !rec.isCorrect);
-    });
+    const priority: Record<KisiTrendStatus, number> = {
+      NEW_THREAT: 0,
+      STILL_BAD: 1,
+      IMPROVED: 2,
+      STABLE_OK: 3,
+    };
 
-    return Array.from(stats.values())
-      .filter(s => s.wrong > 0)
-      .map(s => ({
-        category: s.category,
-        subCategory: s.subCategory,
-        totalAttempts: s.total,
-        wrongCount: s.wrong,
-        errorRate: Math.round((s.wrong / s.total) * 100),
-        totalTimeSec: s.timeSec,
-        timedCount: s.timed,
-      }))
-      .sort((a, b) => b.wrongCount - a.wrongCount || b.errorRate - a.errorRate);
-  }, [results, questions, drillHistory]);
+    items.sort(
+      (a, b) =>
+        priority[a.status] - priority[b.status] ||
+        b.latestErrorRate - a.latestErrorRate ||
+        b.latestWrong - a.latestWrong
+    );
+
+    return {
+      latestExam,
+      prevCount: prevExams.length,
+      items,
+      newThreats: items.filter(i => i.status === 'NEW_THREAT'),
+      stillBad: items.filter(i => i.status === 'STILL_BAD'),
+      improved: items.filter(i => i.status === 'IMPROVED'),
+    };
+  }, [results, questions]);
   if (results.length === 0) {
     return (
       <div className="max-w-3xl mx-auto py-20 px-6 text-center bg-white border border-slate-200/90 rounded-3xl space-y-5 shadow-sm">
@@ -503,24 +582,27 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
               Langkah Selanjutnya untuk Amankan Ranking:
             </h4>
             <ul className="text-xs text-slate-600 space-y-2 leading-relaxed">
-              {kisiMistakes.length > 0 ? (
+              {kisiProgress.newThreats.length > 0 || kisiProgress.stillBad.length > 0 ? (
                 <li className="flex items-start gap-2">
                   <span className="text-rose-600 font-bold">•</span>
                   <span>
-                    Prioritas utama perbaiki kisi-kisi{' '}
-                    <strong className="text-rose-700">{kisiMistakes[0].subCategory}</strong> ({kisiMistakes[0].wrongCount}× salah/kurang optimal)
-                    {kisiMistakes[1] ? (
+                    {kisiProgress.newThreats[0] ? (
                       <>
-                        {' '}dan <strong className="text-rose-700">{kisiMistakes[1].subCategory}</strong> ({kisiMistakes[1].wrongCount}×)
+                        Waspadai momok baru pada tes terakhir:{' '}
+                        <strong className="text-rose-700">{kisiProgress.newThreats[0].subCategory}</strong> ({kisiProgress.newThreats[0].latestErrorRate}% salah).
                       </>
-                    ) : null}
-                    .
+                    ) : (
+                      <>
+                        Prioritas utama perbaiki kisi-kisi yang masih lemah:{' '}
+                        <strong className="text-rose-700">{kisiProgress.stillBad[0].subCategory}</strong> ({kisiProgress.stillBad[0].latestErrorRate}% salah).
+                      </>
+                    )}
                   </span>
                 </li>
               ) : (
                 <li className="flex items-start gap-2">
                   <span className="text-blue-600 font-bold">•</span>
-                  <span>Fokus drill kilat pada <strong>Hitung Cepat & Deret Angka</strong> untuk memotong waktu berpikir menjadi di bawah 30 detik.</span>
+                  <span>Fokus drill kilat pada <strong>Hitung Cepat &amp; Deret Angka</strong> untuk memotong waktu berpikir menjadi di bawah 30 detik.</span>
                 </li>
               )}
               <li className="flex items-start gap-2">
@@ -544,33 +626,49 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
         </div>
       </div>
 
-      {/* Kisi-Kisi Weakness Breakdown (Most Missed Topics) */}
+      {/* Kisi-Kisi Progress Tracker: Latest Test vs 2 Previous Tests */}
       <div className="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 space-y-5 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-rose-600" /> Peta Soal Paling Banyak Salah (Berdasarkan Kisi-Kisi)
+              <TrendingUp className="w-5 h-5 text-blue-600" /> Tracking Perkembangan Kisi-Kisi (Tes Terakhir vs 2 Tes Sebelumnya)
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Akumulasi kesalahan dari Simulasi CAT/Mini-CAT &amp; Quick Drill (untuk TKP dihitung jika skor &lt; 5).
+              {kisiProgress.prevCount > 0
+                ? `Membandingkan tes terakhir (${kisiProgress.latestExam?.mode}) dengan ${kisiProgress.prevCount} tes sebelumnya untuk melihat mana yang membaik, tetap jelek, atau jadi momok baru.`
+                : 'Baru ada 1 riwayat tes. Selesaikan tes berikutnya agar tren perbaikan per kisi-kisi bisa dibandingkan.'}
             </p>
           </div>
-          {kisiMistakes.length > 0 && (
-            <span className="text-xs font-mono font-bold px-3 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 w-fit">
-              {kisiMistakes.length} Sub-Materi Perlu Penguatan
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-bold">
+            <span className="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Membaik: {kisiProgress.improved.length}
             </span>
-          )}
+            <span className="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
+              Tetap Jelek: {kisiProgress.stillBad.length}
+            </span>
+            <span className="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-300">
+              Momok Baru: {kisiProgress.newThreats.length}
+            </span>
+          </div>
         </div>
 
-        {kisiMistakes.length === 0 ? (
+        {kisiProgress.items.length === 0 ? (
           <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Belum ada catatan kesalahan pada kisi-kisi yang terekam. Pertahankan akurasi dan kecepatan Anda!</span>
+            <span>Semua kisi-kisi pada tes terakhir bersih tanpa kesalahan (0% salah). Pertahankan!</span>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {kisiMistakes.slice(0, 10).map((item, idx) => {
-              const avgSec = item.timedCount > 0 ? Math.round(item.totalTimeSec / item.timedCount) : null;
+            {kisiProgress.items.map(item => {
+              const statusBadge =
+                item.status === 'NEW_THREAT'
+                  ? { label: '🚨 Momok Baru', cls: 'bg-amber-100 text-amber-900 border-amber-300' }
+                  : item.status === 'STILL_BAD'
+                  ? { label: '🔴 Tetap Jelek', cls: 'bg-rose-100 text-rose-800 border-rose-300' }
+                  : item.status === 'IMPROVED'
+                  ? { label: '📈 Membaik', cls: 'bg-emerald-100 text-emerald-800 border-emerald-300' }
+                  : { label: '• Stabil', cls: 'bg-slate-100 text-slate-700 border-slate-200' };
+
               return (
                 <div
                   key={`${item.category}-${item.subCategory}`}
@@ -578,38 +676,64 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded bg-slate-900 text-white">
-                          #{idx + 1}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className={`text-[10px] font-mono font-extrabold px-2 py-0.5 rounded border ${statusBadge.cls}`}>
+                          {statusBadge.label}
                         </span>
                         <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
                           {item.category}
                         </span>
-                        {avgSec !== null && (
-                          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
-                            avgSec > 60
-                              ? 'bg-amber-50 text-amber-800 border-amber-200'
-                              : 'bg-white text-slate-600 border-slate-200'
-                          }`}>
-                            ⏱️ {avgSec}s/soal
+                        {item.avgTimeSec !== null && (
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border bg-white text-slate-600 border-slate-200">
+                            ⏱️ {item.avgTimeSec}s/soal
                           </span>
                         )}
                       </div>
                       <div className="text-sm font-bold text-slate-900">{item.subCategory}</div>
                     </div>
+
                     <div className="text-right shrink-0 font-mono">
-                      <div className="text-sm font-black text-rose-600">{item.wrongCount} Salah</div>
-                      <div className="text-[10px] text-slate-500">dari {item.totalAttempts} soal ({item.errorRate}%)</div>
+                      <div className={`text-sm font-black ${item.status === 'IMPROVED' ? 'text-emerald-700' : 'text-rose-600'}`}>
+                        {item.latestErrorRate}% salah
+                      </div>
+                      <div className="text-[10px] text-slate-500">
+                        Terakhir: {item.latestWrong}/{item.latestTotal} soal
+                      </div>
                     </div>
                   </div>
-                  <div className="w-full bg-slate-200/80 rounded-full h-2 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${item.errorRate >= 50 ? 'bg-rose-500' : 'bg-amber-500'}`}
-                      style={{ width: `${Math.min(100, item.errorRate)}%` }}
-                    />
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono bg-white px-3 py-1.5 rounded-xl border border-slate-200/80">
+                    <span className="text-slate-600">
+                      2 Tes Sebelumnya:{' '}
+                      {item.prevErrorRate !== null ? (
+                        <strong className="text-slate-900">
+                          {item.prevErrorRate}% ({item.prevWrong}/{item.prevTotal})
+                        </strong>
+                      ) : (
+                        <span className="text-slate-400">Belum muncul</span>
+                      )}
+                    </span>
+                    {item.deltaRate !== null && (
+                      <span
+                        className={`font-extrabold ${
+                          item.deltaRate < 0
+                            ? 'text-emerald-700'
+                            : item.deltaRate > 0
+                            ? 'text-rose-700'
+                            : 'text-slate-600'
+                        }`}
+                      >
+                        {item.deltaRate < 0
+                          ? `↓ Turun ${Math.abs(item.deltaRate)}%`
+                          : item.deltaRate > 0
+                          ? `↑ Naik +${item.deltaRate}%`
+                          : 'Tetap 0%'}
+                      </span>
+                    )}
                   </div>
+
                   {onPracticeKisiKisi && (
-                    <div className="pt-1 flex justify-end">
+                    <div className="pt-0.5 flex justify-end">
                       <button
                         onClick={() => onPracticeKisiKisi(item.category as Category, item.subCategory)}
                         className="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 hover:border-blue-600 text-[11px] font-mono font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
