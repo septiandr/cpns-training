@@ -673,9 +673,9 @@ export const QuickDrill: React.FC<QuickDrillProps> = ({ questions }) => {
         )}
       </div>
 
-      {/* Mobile Sticky Quick Next Bar (Thumb Zone) */}
+      {/* Mobile Sticky Quick Next Bar (Thumb Zone, positioned cleanly above bottom nav dock) */}
       {isAnswered && (
-        <div className="fixed bottom-14 left-0 right-0 z-30 lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 p-3 px-4 flex items-center justify-between shadow-xl animate-fade-in pb-safe">
+        <div className="fixed bottom-[calc(62px+env(safe-area-inset-bottom,0px))] left-0 right-0 z-30 lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-4 py-2.5 flex items-center justify-between shadow-lg animate-fade-in">
           <div className="flex items-center gap-2">
             <span className={`text-xs font-mono font-bold px-2.5 py-1 rounded-lg ${
               isTkp
