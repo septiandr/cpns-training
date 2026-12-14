@@ -77,6 +77,30 @@ function extractKeywords(q: Question): string[] {
     }
   }
 
+  if (q.category === 'TIU') {
+    if (/\bsemua\b|\bsebagian\b|\bbeberapa\b|\bjika\b.*\bmaka\b/i.test(lower)) {
+      keywords.push('Logika Kuantor & Implikasi (Cek Semua vs Sebagian & Kontraposisi)');
+    }
+    if (/\bpernyataan \(1\)\b|\bcukup untuk menjawab\b/i.test(lower)) {
+      keywords.push('Kecukupan Data: Uji (1) saja dan (2) saja secara terpisah dulu');
+    }
+    if (/\bhubungan\b.*\bp\b.*\bq\b|\bhubungan kuantitatif\b/i.test(lower)) {
+      keywords.push('Perbandingan Kuantitatif: Bandingkan nilai akhir P vs Q');
+    }
+    if (/\bderet\b|\bpola\b|,\s*\d+,\s*\d+/i.test(lower)) {
+      keywords.push('Cek Selisih Bertingkat / Larik Loncat 1–2 / Perkalian');
+    }
+  }
+
+  if (q.category === 'SKB_TI') {
+    if (/\bcidr\b|\/\d{2}\b|\bsubnet\b/i.test(lower)) {
+      keywords.push('Subnetting IPv4: Hitung bit host (32 − prefix)');
+    }
+    if (/\bsql\b|\bselect\b|\bjoin\b|\bnormalisasi\b|\bindex\b/i.test(lower)) {
+      keywords.push('Basis Data / SQL: Cek relasi, kunci, dan klausa query');
+    }
+  }
+
   if (keywords.length === 0) {
     keywords.push(`Fokus Sub-Materi: ${q.subCategory}`);
   }
@@ -149,6 +173,20 @@ function getSmartOptionReason(q: Question, opt: OptionKey): string {
     return `Salah: rujukan pasal/ayat/sila/alinea ini mengatur substansi lain, bukan yang dijelaskan pada soal.`;
   }
 
+  if (q.category === 'TIU') {
+    if (/\bsemua\b/i.test(optLower) && /\bsebagian\b|\bbeberapa\b/i.test(qLower)) {
+      return `Salah: memakai kuantor "Semua", padahal salah satu premis hanya berlaku "Sebagian/Beberapa".`;
+    }
+    if (/\btidak dapat disimpulkan\b|\btidak dapat ditentukan\b/i.test(optLower)) {
+      return `Salah: informasi pada soal sebenarnya cukup untuk menarik kesimpulan/nilai yang pasti.`;
+    }
+    return `Salah: hasil logika/perhitungan tidak sesuai dengan syarat dan nilai pada soal (${q.subCategory}).`;
+  }
+
+  if (q.category === 'SKB_TI') {
+    return `Salah: tidak sesuai dengan spesifikasi teknis/konsep ${q.subCategory} yang ditanyakan.`;
+  }
+
   return `Salah: tidak sesuai dengan kata kunci dan konteks yang diminta soal (${q.subCategory}).`;
 }
 
@@ -161,10 +199,6 @@ export const QuestionOptionBreakdown: React.FC<QuestionOptionBreakdownProps> = (
   question,
   selectedOption,
 }) => {
-  if (question.category !== 'TWK' && question.category !== 'TKP') {
-    return null;
-  }
-
   const isTkp = question.category === 'TKP';
   const keywords = extractKeywords(question);
   const optionKeys: OptionKey[] = ['A', 'B', 'C', 'D', 'E'];
