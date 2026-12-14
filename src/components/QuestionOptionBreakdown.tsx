@@ -95,25 +95,34 @@ function getSmartOptionReason(q: Question, opt: OptionKey): string {
   if (q.category === 'TKP') {
     const score = q.optionScores?.[opt] ?? 1;
     if (score === 5) {
-      return `Paling tepat (Skor 5): menunjukkan sikap paling proaktif, solutif, dan selaras dengan nilai ${q.subCategory}.`;
+      return `Skor 5 (Paling Ideal): menunjukkan sikap paling proaktif, solutif, dan selaras dengan aspek ${q.subCategory}.`;
+    }
+    if (/\bdiam\b|\bmenunggu\b|\bbiarkan\b|\babaikan\b|\bpura-pura\b|\btidak berbuat\b/i.test(optLower)) {
+      return `Skor ${score}: bersikap pasif/acuh dan membiarkan masalah tanpa komunikasi atau solusi.`;
+    }
+    if (/\bmenyerahkan\b|\bmeminta (?:rekan|teman|orang lain|bagian it)\b|\bmenyuruh\b/i.test(optLower)) {
+      return `Skor ${score}: cenderung melimpahkan tanggung jawab ke pihak lain alih-alih menyelesaikannya secara mandiri/kolaboratif.`;
+    }
+    if (/\bmeninggalkan\b|\bmenunda\b|\bbesok\b|\bnanti\b/i.test(optLower)) {
+      return `Skor ${score}: menunda penyelesaian atau meninggalkan tanggung jawab utama saat dibutuhkan.`;
+    }
+    if (/\bemosional\b|\bmarah\b|\bnada tinggi\b|\bmembalas\b/i.test(optLower)) {
+      return `Skor ${score}: respons emosional dan tidak profesional dalam menghadapi konflik.`;
     }
     if (score === 4) {
-      return `Sudah baik (Skor 4), namun masih kurang optimal dibanding opsi skor 5 (belum menyentuh solusi/koordinasi yang paling menyeluruh).`;
+      return `Skor 4: arahnya sudah baik, namun masih kurang tuntas/proaktif dibanding opsi skor 5.`;
     }
     if (score === 3) {
-      return `Cukup/moderat (Skor 3): niatnya baik tetapi masih pasif, setengah hati, atau kurang menyelesaikan akar masalah.`;
+      return `Skor 3: masih moderat/setengah hati dan belum menyentuh akar penyelesaian masalah.`;
     }
-    if (score === 2) {
-      return `Lemah (Skor 2): cenderung menghindar, menunda, atau melimpahkan tanggung jawab tanpa solusi konkret.`;
-    }
-    return `Hindari (Skor 1): sikap pasif, egois, atau bertentangan langsung dengan etika pelayanan dan ${q.subCategory}.`;
+    return `Skor ${score}: belum mencerminkan sikap ASN yang profesional dan solutif pada aspek ${q.subCategory}.`;
   }
 
   // TWK per-option diagnostic
   const isCorrect = q.correctOption === opt;
   if (isCorrect) {
     if (isNegated) {
-      return `Benar: opsi ini justru yang menyimpang/tidak sesuai dengan kriteria yang diminta soal (karena soal memakai kata KECUALI/BUKAN).`;
+      return `Benar: opsi ini justru yang menyimpang/tidak sesuai kriteria soal (karena soal memakai kata KECUALI/BUKAN).`;
     }
     return `Benar: paling tepat menjawab kata kunci utama pada soal (${q.subCategory}).`;
   }
@@ -121,19 +130,26 @@ function getSmartOptionReason(q: Question, opt: OptionKey): string {
   if (isNegated) {
     return `Salah sebagai jawaban karena pernyataan ini justru termasuk sikap/unsur yang benar, padahal soal meminta pengecualian (KECUALI/BUKAN).`;
   }
-
+  if (/\bsauvinisme\b|\bchauvinisme\b|\bfanatisme\b/i.test(optLower)) {
+    return `Salah: sauvinisme/fanatisme sempit adalah sikap mengagung-agungkan kelompok sendiri dan merendahkan pihak lain (bertentangan dengan Bhinneka Tunggal Ika).`;
+  }
+  if (/\bmemaksakan\b/i.test(optLower)) {
+    return `Salah: memaksakan pendapat/kehendak melanggar prinsip musyawarah (Sila ke-4) dan toleransi.`;
+  }
+  if (/\bwajib militer\b|\bperbatasan\b|\bserangan luar\b|\bmiliter\b|\bperang\b/i.test(optLower)) {
+    return `Salah: opsi ini lebih mengarah pada pertahanan fisik/keamanan negara (Bela Negara), bukan fokus persatuan/toleransi sosial yang ditanyakan.`;
+  }
   if (q.subCategory === 'Bahasa Indonesia') {
-    if (/\bhaturkan\b|\bterimakasih\b|\bdi\s+(?:mana|dalam|atas)\b|\bagar supaya\b/i.test(optLower)) {
-      return `Salah: mengandung kata tidak baku/tidak efektif atau penulisan yang melanggar EYD V / KBBI.`;
+    if (/\bhaturkan\b|\bterimakasih\b|\bmeminimalisir\b|\bpensebaran\b|\bagar supaya\b|\bdemi untuk\b/i.test(optLower)) {
+      return `Salah: mengandung kata tidak baku, pemborosan kata, atau penulisan yang melanggar EYD V / KBBI.`;
     }
     return `Salah: belum memenuhi kaidah keefektifan kalimat, ejaan EYD V, atau maksud pertanyaan teks.`;
   }
-
   if (/\bpasal\b|\bayat\b|\bsila\b|\balinea\b/i.test(qLower)) {
-    return `Salah: bukan rujukan pasal/ayat/sila/alinea yang sesuai dengan isi pernyataan pada soal.`;
+    return `Salah: rujukan pasal/ayat/sila/alinea ini mengatur substansi lain, bukan yang dijelaskan pada soal.`;
   }
 
-  return `Salah: kurang tepat atau tidak langsung menjawab fokus kata kunci yang ditanyakan pada soal (${q.subCategory}).`;
+  return `Salah: tidak sesuai dengan kata kunci dan konteks yang diminta soal (${q.subCategory}).`;
 }
 
 interface QuestionOptionBreakdownProps {
