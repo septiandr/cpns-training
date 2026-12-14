@@ -282,10 +282,12 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
   const passedPassingGradeCount = filteredResults.filter(r => r.passingGradeStatus.overall).length;
   const passedRankingTargetCount = filteredResults.filter(r => r.passingGradeStatus.targetRankingAchieved).length;
 
-  // Calculate pillar averages
-  const avgTWK = totalExams > 0 ? Math.round(filteredResults.reduce((acc, r) => acc + (r.scoreBreakdown.TWK || 0), 0) / totalExams) : 0;
-  const avgTIU = totalExams > 0 ? Math.round(filteredResults.reduce((acc, r) => acc + (r.scoreBreakdown.TIU || 0), 0) / totalExams) : 0;
-  const avgTKP = totalExams > 0 ? Math.round(filteredResults.reduce((acc, r) => acc + (r.scoreBreakdown.TKP || 0), 0) / totalExams) : 0;
+  // Calculate pillar averages from strictly the last 3 tests of the selected mode
+  const recentThreeResults = filteredResults.slice(0, 3);
+  const recentThreeCount = recentThreeResults.length;
+  const avgTWK = recentThreeCount > 0 ? Math.round(recentThreeResults.reduce((acc, r) => acc + (r.scoreBreakdown.TWK || 0), 0) / recentThreeCount) : 0;
+  const avgTIU = recentThreeCount > 0 ? Math.round(recentThreeResults.reduce((acc, r) => acc + (r.scoreBreakdown.TIU || 0), 0) / recentThreeCount) : 0;
+  const avgTKP = recentThreeCount > 0 ? Math.round(recentThreeResults.reduce((acc, r) => acc + (r.scoreBreakdown.TKP || 0), 0) / recentThreeCount) : 0;
 
   let zoneColor = 'text-rose-950 border-rose-300 bg-rose-50/80';
   let zoneTitle = 'ZONA GUGUR PASSING GRADE';
@@ -514,9 +516,14 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ results, questions
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Pillar Progress (Left 2 cols) */}
         <div className="lg:col-span-2 bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 space-y-6 shadow-sm">
-          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Award className="w-5 h-5 text-blue-600" /> Rata-Rata Perolehan Pilar SKD
-          </h3>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <Award className="w-5 h-5 text-blue-600" /> Rata-Rata Perolehan Pilar SKD
+            </h3>
+            <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">
+              {recentThreeCount > 0 ? `Dari ${recentThreeCount} Tes Terakhir` : 'Belum ada data'}
+            </span>
+          </div>
 
           <div className="space-y-5">
             {/* TWK */}
